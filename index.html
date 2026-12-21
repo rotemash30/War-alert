@@ -88,7 +88,7 @@
   .bbtn .q{position:absolute;top:6px;inset-inline-end:6px;background:var(--red);color:#fff;font-weight:900;
     font-size:12px;min-width:21px;height:21px;border-radius:11px;display:none;align-items:center;justify-content:center;padding:0 5px}
   .bbtn:only-child{grid-column:1/-1}
-  .bbtn.ready{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(242,184,59,.45)}
+  .bbtn.placing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(242,184,59,.45)}
   #queueBar{display:flex;gap:6px;align-items:center;padding:9px 12px 0;font-size:12.5px;color:var(--muted);font-weight:700;flex-wrap:wrap}
   #queueBar button{background:#1a2436;border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700}
   #superWrap{padding:12px}
@@ -353,7 +353,7 @@
       <h2 data-i18n="howTitle">How to play</h2>
       <ul class="how">
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
-        <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, wait for it to be built, then place it on the map near your base. Watch your power — without enough power plants, production slows and turrets go silent.</span></li>
+        <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows and turrets go silent.</span></li>
         <li><span class="n">3</span><span data-i18n-html="how3"><b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).</span></li>
         <li><span class="n">4</span><span data-i18n-html="how4"><b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.</span></li>
         <li><span class="n">5</span><span data-i18n-html="how5"><b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!</span></li>
@@ -421,7 +421,7 @@ en:{
   about4:"And the rivals are smarter: destroy their harvester truck when they are broke and they will sell base buildings to fund a new truck, rebuild factories and refineries you destroyed, guard their trucks — and hold the giant missile until there is a target worth it.",
   about5:"And the maps grew again: the bases are far apart, each base has its own gold field near home — and rich gold in the center is worth fighting over.",
   how1:"<b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.",
-  how2:"<b>Building:</b> Pick a building from the side menu, wait for it to be built, then place it on the map near your base. Watch your power — without enough power plants, production slows and turrets go silent.",
+  how2:"<b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows and turrets go silent.",
   how3:"<b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).",
   how4:"<b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.",
   how5:"<b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!",
@@ -465,12 +465,14 @@ en:{
   mapReadyLog:"{0} is ready for a {1}-player battle. Your truck is harvesting gold — build a factory or helipad and raise an army!",
   battleStartLog:"The battle has begun on {0} with {1} players! Difficulty: {2}. Good luck, Commander.",
   mapBtnAria:"{0} map — {1}",
-  placeHint:"Place the {0} near your base — click to place, Esc to cancel",
+  placeHint:"Place the {0} near your base — it will be built right there on the map. Click to place, Esc to cancel",
   placeInvalid:"Cannot place here — needs open ground near your buildings",
-  placedLog:"{0} placed at the base.",
+  notEnoughFunds:"Not enough funds — harvest more gold first",
+  constructionStartedLog:"Construction started: {0} is being built on the map.",
+  constructionDoneLog:"{0} construction complete!",
+  constructionCancelledLog:"Construction of {0} cancelled — {1} refunded.",
   newTruckLog:"A new harvester truck rolled out to work.",
   siloPlacedLog:"The missile silo will be loaded in 20 seconds — one launch press fires every ready silo together.",
-  readyToPlaceLog:"{0} is ready to place!",
   heliFirstLog:"First attack helicopter in the air! Select it and send it to attack.",
   heliMoreLog:"Another attack helicopter is ready at the pad.",
   bazookaFirstLog:"First bazooka soldier ready — send him against tanks and helicopters!",
@@ -513,22 +515,25 @@ en:{
   lowPower:"Low power! Build a power plant",
   superLocked:"Missile Launcher — build a Radar and a Silo",
   superNeedSilo:"Missile Launcher — build a Silo from Buildings",
+  superBuilding:"Missile silo under construction…",
   superLoadingMany:"Missiles loading… {0}s", superLoadingOne:"Missile loading… {0}s",
   superPickTarget:"Pick a target on the map! ({0} missiles will launch together)",
   superLaunchMany:"Launch {0} giant missiles together", superLaunchOne:"Launch giant missile",
   superLoadingMore:" · {0} more loading",
   superArmHintMany:"Pick a target on the map — all {0} ready silos will launch together",
   superArmHintOne:"Pick a target for the giant missile on the map",
-  queueCat_building:"Buildings", queueCat_infantry:"Soldiers",
+  queueCat_infantry:"Soldiers",
   queueCat_vehicles:"Vehicles", queueCat_air:"Helicopters",
   queueIn:"{0} queue: {1}", cancelLast:"Cancel last",
   queueEmpty:"Nothing in production — pick a building or unit above",
+  constructingBar:"Under construction on the map: {0}",
   requires:"Requires {0}", powerSuffix:" · Power {0}",
-  readyPlaceSuffix:" — ready! Click to place",
+  placingSuffix:" — pick a spot on the map",
   selHp:"{0} · HP {1}/{2}", selOwned:" · owned by {0}",
+  selConstructing:"{0} · building {1}% · HP {2}/{3}",
+  cancelConstruction:"Cancel construction",
   grenadeHint:"Grenadiers cannot hit helicopters — send bazooka or rifle soldiers!",
   repairOnWay:"Repair vehicle on its way to repair",
-  readyHint:"The building is ready — click it in the menu to place it",
   launchedManyLog:"{0} giant missiles launched — from every ready silo!",
   launchedOneLog:"Giant missile launched!",
   attackMoveHint:"Pick a target for attack-move",
@@ -540,7 +545,7 @@ en:{
   overWinMany:"Every rival was eliminated — you are the last one left with buildings on {0}. The land is yours, Commander.",
   overWinOne:"All enemy buildings were destroyed. The land is yours.",
   overLose:"The enemy destroyed all your buildings. Next time: more turrets, a repair vehicle at home, and an army at home.",
-  overStats:" Battle time: {0} · Buildings placed: {1} · Gold harvested: {2} · Enemies destroyed: {3}"
+  overStats:" Battle time: {0} · Buildings built: {1} · Gold harvested: {2} · Enemies destroyed: {3}"
 },
 he:{
   docTitle:"אסטרטגיה בלייב — בסיסים, רובוטים וטילים",
@@ -575,7 +580,7 @@ he:{
   about4:"והיריבים חכמים יותר: אם תשמיד להם את משאית הקציר ואין להם כסף, הם ימכרו מבנים מהבסיס כדי לממן משאית חדשה, יבנו מחדש מפעלים ובתי זיקוק שהרסת, יגנו על המשאיות שלהם — ויחכו עם הטיל הענק עד שתהיה מטרה שווה.",
   about5:"והמפות גדלו עוד: הבסיסים רחוקים זה מזה, לכל בסיס שדה זהב משלו ליד הבית — ובמרכז מחכה זהב עשיר ששווה להילחם עליו.",
   how1:"<b>כלכלה:</b> המשאית שלך כבר קוצרת זהב מהשדה הקרוב ומחזירה אותו לבית הזיקוק. עוד בתי זיקוק ומשאיות = עוד כסף.",
-  how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, חכה שייבנה, ואז הצב אותו על המפה ליד הבסיס. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט והמגדלים שותקים.",
+  how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, הצב אותו על המפה ליד הבסיס, והוא ייבנה שם מול העיניים. מבנה עובד רק כשהבנייה מסתיימת — ואפשר לתקוף אותו באמצע הבנייה, אז שמור על אתרי הבנייה. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט והמגדלים שותקים.",
   how3:"<b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).",
   how4:"<b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו! והרס משאית קציר לא מספיק — היריב ימכור מגדלים ומבנים כדי לקנות משאית חדשה, אז פגע גם במפעל ובבית הזיקוק שלו.",
   how5:"<b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. המפות גדולות והבסיסים רחוקים זה מזה, עם שדה זהב ליד כל בסיס. בקרב של 3–4 שחקנים המפה גדלה עוד יותר, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!",
@@ -619,12 +624,14 @@ he:{
   mapReadyLog:"מפת {0} מוכנה לקרב של {1} שחקנים. המשאית קוצרת זהב — בנה מפעל או מנחת מסוקים והקם צבא!",
   battleStartLog:"הקרב התחיל במפת {0} עם {1} שחקנים! רמת קושי: {2}. בהצלחה, מפקד.",
   mapBtnAria:"מפת {0} — {1}",
-  placeHint:"הצב את ה{0} ליד הבסיס — לחיצה להצבה, Esc לביטול",
+  placeHint:"הצב את ה{0} ליד הבסיס — הוא ייבנה שם על המפה. לחיצה להצבה, Esc לביטול",
   placeInvalid:"אי אפשר להציב כאן — צריך שטח פנוי ליד מבנים שלך",
-  placedLog:"{0} הוצב בבסיס.",
+  notEnoughFunds:"אין מספיק כסף — קצור עוד זהב קודם",
+  constructionStartedLog:"החלה הבנייה: {0} נבנה על המפה.",
+  constructionDoneLog:"{0} נבנה ומוכן!",
+  constructionCancelledLog:"בניית {0} בוטלה — הוחזרו {1}.",
   newTruckLog:"משאית קציר חדשה יצאה לעבודה.",
   siloPlacedLog:"משגר הטילים ייטען בעוד 20 שניות — בלחיצת שיגור אחת כל המשגרים המוכנים ישגרו יחד.",
-  readyToPlaceLog:"{0} מוכן להצבה!",
   heliFirstLog:"מסוק קרב ראשון באוויר! בחר אותו ושלח אותו לתקוף.",
   heliMoreLog:"מסוק קרב נוסף מוכן במנחת.",
   bazookaFirstLog:"חייל בזוקה ראשון מוכן — שלח אותו נגד טנקים ומסוקים!",
@@ -667,22 +674,25 @@ he:{
   lowPower:"חשמל נמוך! בנה תחנת כוח",
   superLocked:"משגר טילים — בנה מכ״ם ומשגר",
   superNeedSilo:"משגר טילים — בנה משגר מהמבנים",
+  superBuilding:"משגר הטילים בבנייה…",
   superLoadingMany:"טילים נטענים… {0} שניות", superLoadingOne:"טיל נטען… {0} שניות",
   superPickTarget:"בחר מטרה על המפה! ({0} טילים ישוגרו יחד)",
   superLaunchMany:"שגר {0} טילים ענקיים יחד", superLaunchOne:"שגר טיל ענק",
   superLoadingMore:" · עוד {0} נטענים",
   superArmHintMany:"בחר מטרה על המפה — כל {0} המשגרים המוכנים ישגרו יחד",
   superArmHintOne:"בחר מטרה לטיל הענק על המפה",
-  queueCat_building:"מבנים", queueCat_infantry:"חיילים",
+  queueCat_infantry:"חיילים",
   queueCat_vehicles:"רכבים", queueCat_air:"מסוקים",
   queueIn:"בתור {0}: {1}", cancelLast:"בטל אחרון",
   queueEmpty:"אין ייצור בתור — בחר מבנה או יחידה למעלה",
+  constructingBar:"בבנייה על המפה: {0}",
   requires:"דורש {0}", powerSuffix:" · חשמל {0}",
-  readyPlaceSuffix:" — מוכן! לחץ להצבה",
+  placingSuffix:" — בחר מקום על המפה",
   selHp:"{0} · חיים {1}/{2}", selOwned:" · של {0}",
+  selConstructing:"{0} · בבנייה {1}% · חיים {2}/{3}",
+  cancelConstruction:"בטל בנייה",
   grenadeHint:"חיילי רימונים לא פוגעים במסוקים — שלח חיילי בזוקה או רובה!",
   repairOnWay:"רכב התיקון בדרך לתקן",
-  readyHint:"המבנה מוכן — לחץ עליו בתפריט כדי להציב",
   launchedManyLog:"שוגרו {0} טילים ענקיים — מכל המשגרים המוכנים!",
   launchedOneLog:"טיל ענק שוגר!",
   attackMoveHint:"בחר יעד לתקיפה תוך תנועה",
@@ -694,7 +704,7 @@ he:{
   overWinMany:"כל היריבים הודחו — אתה האחרון שנשאר עם מבנים על מפת {0}. השטח שלך, מפקד.",
   overWinOne:"כל מבני האויב הושמדו. השטח שלך.",
   overLose:"האויב השמיד את כל המבנים שלך. בפעם הבאה: עוד מגדלים, רכב תיקון בבית, וצבא בבית.",
-  overStats:" זמן קרב: {0} · מבנים שהצבת: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}"
+  overStats:" זמן קרב: {0} · מבנים שבנית: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}"
 }};
 function t(key){
   var s=(STR[lang]&&STR[lang][key])||STR.en[key]||key;
@@ -2771,6 +2781,14 @@ function hpBar(w){
 }
 function setHpBar(e){
   var bar=e.bar; if(!bar) return;
+  /* a building site shows a gold construction-progress bar instead */
+  if(e.constructing){
+    var pf=clamp(e.buildT/BUILDINGS[e.type].time,0,1);
+    bar.visible=true;
+    bar.userData.fg.scale.x=Math.max(0.02,bar.userData.w*pf);
+    bar.userData.fg.material.color.set(0xf2b83b);
+    return;
+  }
   var f=clamp(e.hp/e.maxHp,0,1);
   bar.visible = f<0.999 || e.selected;
   bar.userData.fg.scale.x=Math.max(0.01,bar.userData.w*f);
@@ -3659,7 +3677,10 @@ var G=null, nextId=1;
 function newGame(){
   /* clear old entities */
   if(G){
-    G.buildings.concat(G.units).forEach(function(e){ scene.remove(e.group); });
+    G.buildings.concat(G.units).forEach(function(e){
+      scene.remove(e.group);
+      if(e.scaffold) scene.remove(e.scaffold);
+    });
     G.ore.forEach(function(o){ scene.remove(o.group); });
     projectiles.forEach(function(p){ scene.remove(p.mesh); });
     particles.forEach(function(p){ scene.remove(p.mesh); });
@@ -3671,9 +3692,9 @@ function newGame(){
     time:0, started:false, over:false, paused:false, speed:1,
     credits:{me:2600, foe:2600, foe2:2600, foe3:2600},
     buildings:[], units:[], ore:[], selected:[], selBuilding:null,
-    queues:{building:[], infantry:[], vehicles:[], air:[]},
-    buildProgress:{building:0, infantry:0, vehicles:0, air:0},
-    readyBuilding:null, placement:null, attackMoveArm:false, superArm:false,
+    queues:{infantry:[], vehicles:[], air:[]},
+    buildProgress:{infantry:0, vehicles:0, air:0},
+    placement:null, attackMoveArm:false, superArm:false,
     alarmT:0, lastAlert:{}, log:[], eliminated:{}, lastRepairLog:-99,
     ais:{},
     stats:{kills:0, earned:0, built:0, heli:0}
@@ -3754,6 +3775,60 @@ function hintMsg(m){
   else el.style.display="none";
 }
 
+/* ================= Construction sites =================
+   Buildings are placed first and built on the map itself: a site
+   rises inside scaffolding over the building's build time, can be
+   attacked while it goes up, and only starts working (power,
+   production, turret fire, missile loading) once it is complete. */
+function buildFrac(b){
+  return b.constructing?clamp(b.buildT/BUILDINGS[b.type].time,0,1):1;
+}
+function sitesOf(side,type){
+  return G.buildings.filter(function(b){
+    return b.side===side&&b.hp>0&&b.constructing&&(!type||b.type===type);
+  });
+}
+/* finished, working buildings only — sites do not count */
+function workingBuildingsOf(side,type){
+  return G.buildings.filter(function(b){
+    return b.side===side&&b.hp>0&&!b.constructing&&(!type||b.type===type);
+  });
+}
+function hasSiteOrBuilding(side,type){
+  return G.buildings.some(function(b){
+    return b.side===side&&b.hp>0&&b.type===type;
+  });
+}
+/* foundation slab, corner poles and rails around a rising building */
+function scaffoldModel(type,topY){
+  var def=BUILDINGS[type], W=def.fw*WORLD.cell, D=def.fd*WORLD.cell;
+  var g=new THREE.Group();
+  var yellow=M(0xf2b83b,0.5,0.35,null,0,"metal"),
+      steel=M(0x8fa3ba,0.4,0.7,null,0,"metal"),
+      concrete=M(0x9aa3ad,0.9,0.05,null,0,"concrete");
+  var slab=box(g,W+0.9,0.24,D+0.9,0,0.12,0,concrete); slab.castShadow=false;
+  var h=Math.min((topY||4)+0.9,8.2), hx=W/2+0.45, hz=D/2+0.45;
+  [[-hx,-hz],[hx,-hz],[-hx,hz],[hx,hz]].forEach(function(p){
+    cyl(g,0.09,0.09,h,p[0],h/2,p[1],yellow,8);
+    box(g,0.5,0.16,0.5,p[0],0.3,p[1],steel);
+  });
+  [0.45,0.78].forEach(function(f){
+    var y=h*f;
+    box(g,W+1.05,0.11,0.11,0,y,-hz,steel);
+    box(g,W+1.05,0.11,0.11,0,y,hz,steel);
+    box(g,0.11,0.11,D+1.05,-hx,y,0,steel);
+    box(g,0.11,0.11,D+1.05,hx,y,0,steel);
+  });
+  box(g,W+1.05,0.13,0.13,0,h,-hz,yellow);
+  box(g,W+1.05,0.13,0.13,0,h,hz,yellow);
+  box(g,0.13,0.13,D+1.05,-hx,h,0,yellow);
+  box(g,0.13,0.13,D+1.05,hx,h,0,yellow);
+  /* hazard-striped corner markers so the plot reads at a glance */
+  [[-hx,-hz],[hx,hz]].forEach(function(p){
+    box(g,0.62,0.5,0.14,p[0],0.55,p[1],M(0xe86a2c,0.6,0.1,null,0,"hazard"));
+  });
+  return g;
+}
 function spawnBuilding(type,side,x,z,instant){
   var def=BUILDINGS[type];
   var grp=buildingModel(type,side);
@@ -3761,17 +3836,54 @@ function spawnBuilding(type,side,x,z,instant){
   grp.rotation.y=baseFrame(side).rot;
   scene.add(grp);
   var e={id:nextId++,kind:"building",type:type,side:side,x:x,z:z,
-    hp:def.hp,maxHp:def.hp,group:grp,radius:Math.max(def.fw,def.fd)*WORLD.cell*0.42,
+    hp:instant?def.hp:Math.round(def.hp*0.15),maxHp:def.hp,group:grp,
+    radius:Math.max(def.fw,def.fd)*WORLD.cell*0.42,
     fw:def.fw,fd:def.fd,cooldown:rand(0,0.4),smokeT:rand(0,0.5),selected:false,
-    readyAt:type==="silo"?(G?G.time:0)+(side==="me"?20:55):0,
+    constructing:!instant,buildT:0,dustT:rand(0,0.15),scaffold:null,
+    readyAt:type==="silo"
+      ?(instant?(G?G.time:0)+(side==="me"?20:55):Infinity):0,
     born:G?G.time:0};
   e.bar=hpBar(Math.max(2.6,def.fw*1.5));
   e.bar.position.set(0,(grp.userData.topY||4)+1.1,0); grp.add(e.bar);
   e.ring=selRing(Math.max(def.fw,def.fd)*WORLD.cell*0.62,0x5eead4); grp.add(e.ring);
   grp.add(contactShadow(def.fw*WORLD.cell+2.6,def.fd*WORLD.cell+2.6,0.34));
-  if(!instant){ grp.scale.set(0.2,0.05,0.2); e.grow=0; }
+  if(!instant){
+    grp.scale.set(0.94,0.06,0.94);
+    e.scaffold=scaffoldModel(type,grp.userData.topY);
+    e.scaffold.position.set(x,0,z);
+    e.scaffold.rotation.y=grp.rotation.y;
+    scene.add(e.scaffold);
+  }
   G.buildings.push(e);
+  setHpBar(e);
   return e;
+}
+/* the scaffolding comes down and the building starts working */
+function completeConstruction(b){
+  var def=BUILDINGS[b.type];
+  b.constructing=false; b.buildT=def.time;
+  b.group.scale.set(1,1,1);
+  if(b.scaffold){ scene.remove(b.scaffold); b.scaffold=null; }
+  if(b.type==="silo") b.readyAt=G.time+(b.side==="me"?20:55);
+  setHpBar(b);
+  spawnParticles(b.x,0.6,b.z,{n:16,color:0xcbb98a,speed:3.4,up:2.2,
+    s0:0.9,s1:2.0,life:0.9,grav:-0.4,grow:2.4});
+  if(def.freeTruck){
+    var spot=clearSpotNear(b);
+    spawnUnit("truck",b.side,spot.x,spot.z);
+    if(b.side==="me") logMsg(t("newTruckLog"));
+  }
+  if(b.side==="me"){
+    G.stats.built++;
+    readySound(); eva("Construction complete","build",4500);
+    logMsg(t("constructionDoneLog",def.name));
+    if(b.type==="silo") logMsg(t("siloPlacedLog"));
+    refreshBuildGrid();
+  }else if(b.type==="helipad"){
+    alertMsg(t("helipadAlert",SIDE_INFO[b.side].name),"helipad-"+b.side,5);
+    logMsg(t("helipadLog",SIDE_INFO[b.side].name));
+  }
+  updateHUD();
 }
 function spawnUnit(type,side,x,z){
   var def=UNITS[type];
@@ -3809,13 +3921,15 @@ function buildingsOf(side,type){
 function unitsOf(side){ return G.units.filter(function(u){ return u.side===side && u.hp>0; }); }
 function powerOf(side){
   var cap=0,use=0;
-  buildingsOf(side).forEach(function(b){
+  /* sites neither generate nor draw power until they are finished */
+  workingBuildingsOf(side).forEach(function(b){
     var p=BUILDINGS[b.type].power;
     if(p>0) cap+=p; else use+=-p;
   });
   return {cap:cap,use:use,low:use>cap};
 }
-function hasBuilding(side,type){ return buildingsOf(side,type).length>0; }
+/* a finished, working building of this type (sites do not count) */
+function hasBuilding(side,type){ return workingBuildingsOf(side,type).length>0; }
 
 /* ================= Placement ================= */
 function cellOf(v){ return Math.round(v/WORLD.cell); }
@@ -3850,44 +3964,78 @@ function snapPos(type,x,z){
   var sz=cellOf(z)*WORLD.cell + (def.fd%2?0:WORLD.cell/2);
   return {x:sx,z:sz};
 }
+/* Picking a building goes straight to choosing its plot on the map;
+   the building itself is then constructed there. Nothing is paid
+   until the plot is confirmed. */
 function startPlacement(type){
-  cancelPlacement(false);
+  cancelPlacement();
   G.placement=type;
+  /* the ghost model must not register its animated bits */
+  var animMark={radars:animBits.radars.length,blinkers:animBits.blinkers.length,
+    flags:animBits.flags.length,gears:animBits.gears.length};
   ghost=buildingModel(type,"me");
+  animBits.radars.length=animMark.radars;
+  animBits.blinkers.length=animMark.blinkers;
+  animBits.flags.length=animMark.flags;
+  animBits.gears.length=animMark.gears;
   ghost.rotation.y=baseFrame("me").rot;
   ghost.traverse(function(o){
     if(o.isMesh){ o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.62; o.castShadow=false; }
+  });
+  var def=BUILDINGS[type];
+  var ring=selRing(Math.max(def.fw,def.fd)*WORLD.cell*0.62,0xf2b83b);
+  ring.visible=true; ghost.add(ring);
+  /* start the ghost on a valid plot near the base so it reads
+     green on touch screens too, before any pointer move */
+  var start=null;
+  var plots=[[11,5],[11,-8],[-8,6],[-8,-8],[13,0],[4,11],[4,-13],
+             [-11,0],[16,7],[16,-11],[-13,9],[-13,-11],[7,13],[7,-15]];
+  for(var pi=0;pi<plots.length&&!start;pi++){
+    var wp=mapPoint("me",plots[pi][0],plots[pi][1]);
+    var cand=snapPos(type,wp.x,wp.z);
+    if(placementValid(type,"me",cand.x,cand.z)) start=cand;
+  }
+  if(!start) start=snapPos(type,cam.x,cam.z);
+  ghost.position.set(start.x,0,start.z);
+  var ok=placementValid(type,"me",start.x,start.z);
+  ghost.traverse(function(o){
+    if(o.isMesh&&o.material.emissive) o.material.emissive.set(ok?0x0b6e60:0x8c1a10);
   });
   scene.add(ghost);
   hintMsg(t("placeHint",BUILDINGS[type].name));
   refreshBuildGrid();
 }
-function cancelPlacement(keepReady){
+function cancelPlacement(){
   if(ghost){ scene.remove(ghost); ghost=null; }
   G.placement=null;
-  if(!keepReady) hintMsg(null);
+  hintMsg(null);
   refreshBuildGrid();
 }
-function tryPlace(x,z){
+function tryPlace(x,z,keepPlacing){
   var type=G.placement; if(!type) return;
+  var def=BUILDINGS[type];
   var p=snapPos(type,x,z);
   if(!placementValid(type,"me",p.x,p.z)){
     deniedSound();
     hintMsg(t("placeInvalid"));
     return;
   }
-  var b=spawnBuilding(type,"me",p.x,p.z,false);
-  G.readyBuilding=null;
-  cancelPlacement(false);
-  hintMsg(null);
-  placeSound();
-  logMsg(t("placedLog",BUILDINGS[type].name));
-  G.stats.built++;
-  if(BUILDINGS[type].freeTruck){
-    var spot=clearSpotNear(b); spawnUnit("truck","me",spot.x,spot.z);
-    logMsg(t("newTruckLog"));
+  if(!prereqMet("me",def)||!canAfford("me",def.cost)){
+    deniedSound();
+    hintMsg(t("notEnoughFunds"));
+    return;
   }
-  if(type==="silo") logMsg(t("siloPlacedLog"));
+  G.credits.me-=def.cost;
+  var b=spawnBuilding(type,"me",p.x,p.z,false);
+  placeSound();
+  logMsg(t("constructionStartedLog",def.name));
+  if(keepPlacing&&canAfford("me",def.cost)){
+    /* shift-click chains plots of the same building */
+    hintMsg(t("placeHint",def.name));
+  }else{
+    cancelPlacement();
+    setSelection([],b); /* show the construction progress */
+  }
   refreshBuildGrid(); updateHUD();
 }
 
@@ -3898,11 +4046,10 @@ function canAfford(side,cost){ return G.credits[side]>=cost; }
 function prereqMet(side,def){ return !def.need || hasBuilding(side,def.need); }
 function orderBuilding(type){
   var def=BUILDINGS[type];
-  if(G.readyBuilding===type){ startPlacement(type); return; }
-  if(!prereqMet("me",def)||!canAfford("me",def.cost)||G.queues.building.length>=3) { deniedSound(); return; }
-  G.credits.me-=def.cost;
-  G.queues.building.push(type);
-  buildOrderSound(); refreshBuildGrid(); updateHUD();
+  if(G.placement===type){ cancelPlacement(); return; }
+  if(!prereqMet("me",def)||!canAfford("me",def.cost)){ deniedSound(); return; }
+  buildOrderSound();
+  startPlacement(type);
 }
 function orderUnit(type){
   var def=UNITS[type];
@@ -3924,19 +4071,8 @@ function cancelQueue(cat){
 function updateProduction(dt){
   var low=powerOf("me").low;
   var rate=low?0.45:1;
-  /* buildings */
-  if(G.queues.building.length && !G.readyBuilding){
-    var bt=G.queues.building[0];
-    G.buildProgress.building+=dt*rate;
-    if(G.buildProgress.building>=BUILDINGS[bt].time){
-      G.queues.building.shift(); G.buildProgress.building=0;
-      G.readyBuilding=bt;
-      readySound(); eva("Construction complete","build",4500);
-      logMsg(t("readyToPlaceLog",BUILDINGS[bt].name));
-      if(!G.placement) startPlacement(bt);
-      refreshBuildGrid();
-    }
-  }
+  /* buildings are constructed on the map (see updateBuildings);
+     only units are produced in the side menu */
   ["infantry","vehicles","air"].forEach(function(cat){
     var q=G.queues[cat]; if(!q.length) return;
     var type=q[0], def=UNITS[type];
@@ -3944,7 +4080,7 @@ function updateProduction(dt){
     G.buildProgress[cat]+=dt*rate;
     if(G.buildProgress[cat]>=def.time){
       q.shift(); G.buildProgress[cat]=0;
-      var src=buildingsOf("me",def.from)[0];
+      var src=workingBuildingsOf("me",def.from)[0];
       var u;
       if(def.fly){ u=spawnUnit(type,"me",src.x,src.z); }
       else if(type==="truck"){ var tspot=clearSpotNear(src);
@@ -4052,6 +4188,7 @@ function killEntity(e,attackerSide){
   var big=e.kind==="building"||e.type==="heavy";
   explosion(e.x,e.kind==="building"?2.2:(e.fly?FLY_ALT:1.2),e.z,big);
   scene.remove(e.group);
+  if(e.scaffold){ scene.remove(e.scaffold); e.scaffold=null; }
   if(e.kind==="building"){
     G.buildings=G.buildings.filter(function(b){return b!==e;});
     if(attackerSide==="me"){ G.stats.kills++;
@@ -4059,6 +4196,7 @@ function killEntity(e,attackerSide){
     else if(e.side!=="me"&&attackerSide&&attackerSide!=="me")
       logMsg(t("buildingKilledOther",SIDE_INFO[attackerSide].name,BUILDINGS[e.type].name,SIDE_INFO[e.side].name));
     if(e.side==="me"){ logMsg(t("lostBuildingLog",BUILDINGS[e.type].name)); alertMsg(t("lostBuildingAlert"),"lostB",6); }
+    if(G.selBuilding===e) setSelection([],null);
     checkWin();
     refreshBuildGrid();
   }else{
@@ -4409,7 +4547,7 @@ function chooseDock(u,ref,avoid){
 }
 var lastDockWarn=-99;
 function pickDock(u,avoid){
-  var refs=buildingsOf(u.side,"refinery");
+  var refs=workingBuildingsOf(u.side,"refinery");
   if(!refs.length) refs=buildingsOf(u.side,"hq");
   if(!refs.length) return null;
   refs.sort(function(a,b){ return dist2(u.x,u.z,a.x,a.z)-dist2(u.x,u.z,b.x,b.z); });
@@ -4626,7 +4764,7 @@ function collideBuildings(u,dt){
 function findRepairTarget(u){
   var best=null, bs=1e12;
   G.units.concat(G.buildings).forEach(function(e){
-    if(e===u||e.side!==u.side||e.hp<=0||e.fly) return;
+    if(e===u||e.side!==u.side||e.hp<=0||e.fly||e.constructing) return;
     if(e.hp>=e.maxHp*0.985) return;
     var d=Math.sqrt(dist2(u.x,u.z,e.x,e.z));
     if(d>34) return;
@@ -4778,12 +4916,35 @@ function updateUnit(u,dt){
   }
 }
 function updateBuildings(dt){
+  var lowBySide={};
   G.buildings.forEach(function(b){
-    if(b.grow!=null&&b.grow<1){
-      b.grow=Math.min(1,b.grow+dt*1.5);
-      var s=0.2+0.8*b.grow;
-      b.group.scale.set(s,0.05+0.95*b.grow,s);
-      if(b.grow>=1) b.group.scale.set(1,1,1);
+    /* under construction on the map: rise inside the scaffolding,
+       gain health as the structure goes up, work only when done.
+       Low power slows construction, just like production. */
+    if(b.constructing){
+      if(lowBySide[b.side]==null) lowBySide[b.side]=powerOf(b.side).low;
+      var rate=lowBySide[b.side]?0.45:1;
+      var total=BUILDINGS[b.type].time;
+      b.buildT+=dt*rate;
+      b.hp=Math.min(b.maxHp,b.hp+b.maxHp*0.85/total*dt*rate);
+      var f=buildFrac(b);
+      b.group.scale.set(0.94+0.06*f,0.06+0.94*f,0.94+0.06*f);
+      setHpBar(b);
+      if(G.selBuilding===b&&b._selPct!==Math.floor(f*100)){
+        b._selPct=Math.floor(f*100); updateSelPanel();
+      }
+      b.dustT-=dt;
+      if(b.dustT<=0){
+        b.dustT=0.16;
+        var hw=b.fw*WORLD.cell/2, hd=b.fd*WORLD.cell/2;
+        spawnParticles(b.x+rand(-hw,hw),0.5+2.2*f,b.z+rand(-hd,hd),
+          {n:2,color:0xcbb98a,speed:1.1,up:1.1,s0:0.7,s1:1.5,life:0.8,grav:-0.5,grow:2.2});
+        if(Math.random()<0.4)
+          spawnParticles(b.x+rand(-hw,hw)*0.7,0.8+3*f,b.z+rand(-hd,hd)*0.7,
+            {n:1,color:0xffd968,speed:1.4,up:1.6,s0:0.25,s1:0.5,life:0.4,grav:2});
+      }
+      if(b.buildT>=total) completeConstruction(b);
+      return;
     }
     /* smoke when damaged / chimneys */
     b.smokeT-=dt;
@@ -4904,6 +5065,7 @@ function aiSellBuilding(side,b,reason){
   G.credits[side]+=refund;
   explosion(b.x,1.4,b.z,false);
   scene.remove(b.group);
+  if(b.scaffold){ scene.remove(b.scaffold); b.scaffold=null; }
   G.buildings=G.buildings.filter(function(x){ return x!==b; });
   G.units.forEach(function(u){
     if(u.target===b) u.target=null;
@@ -4918,7 +5080,8 @@ function aiSellBuilding(side,b,reason){
    before essentials, never the HQ, never the last refinery, and
    the last factory only when the goal does not need it. */
 function aiSellCandidate(side,keepFactory,keepPower){
-  var bs=buildingsOf(side), power=powerOf(side);
+  /* never sell a building that is still going up */
+  var bs=workingBuildingsOf(side), power=powerOf(side);
   var helis=unitsOf(side).filter(function(u){ return u.type==="heli"; }).length;
   function count(t){ return bs.filter(function(b){ return b.type===t; }).length; }
   var best=null, bestScore=1e9;
@@ -4969,18 +5132,15 @@ function aiBuildNow(side,type,planSpot){
   var p=aiBuildSpot(side,type,planSpot);
   if(!p) return false;
   G.credits[side]-=def.cost;
-  var nb=spawnBuilding(type,side,p.x,p.z,false);
-  if(type==="helipad"){
-    alertMsg(t("helipadAlert",SIDE_INFO[side].name),"helipad-"+side,5);
-    logMsg(t("helipadLog",SIDE_INFO[side].name));
-  }
-  if(def.freeTruck){ var fspot=clearSpotNear(nb); spawnUnit("truck",side,fspot.x,fspot.z); }
+  /* the AI places first and builds on the map too; the free truck
+     and the helipad warning arrive when construction completes */
+  spawnBuilding(type,side,p.x,p.z,false);
   return true;
 }
 function aiBuyTruck(side){
   if(!hasBuilding(side,"factory")||G.credits[side]<UNITS.truck.cost) return false;
   G.credits[side]-=UNITS.truck.cost;
-  var spot=clearSpotNear(buildingsOf(side,"factory")[0]);
+  var spot=clearSpotNear(workingBuildingsOf(side,"factory")[0]);
   spawnUnit("truck",side,spot.x,spot.z);
   return true;
 }
@@ -4995,8 +5155,11 @@ function aiBuyTruck(side){
 function aiRecover(side){
   var ai=G.ais[side], credits=G.credits[side];
   var trucks=aiTrucks(side).length;
-  var hasRef=hasBuilding(side,"refinery"), hasFac=hasBuilding(side,"factory"),
-      hasPow=hasBuilding(side,"power");
+  /* a site already going up counts as on its way — never build or
+     sell toward a second copy while the first is under construction */
+  var hasRef=hasSiteOrBuilding(side,"refinery"),
+      hasFac=hasSiteOrBuilding(side,"factory"),
+      hasPow=hasSiteOrBuilding(side,"power");
   var emergency=trucks===0||!hasRef;
   if(!emergency){
     if(ai.emergency&&ai.emergencyLogged)
@@ -5020,6 +5183,13 @@ function aiRecover(side){
       goal="power"; goalCost=BUILDINGS.power.cost; keepFactory=false;
       reason=t("reasonPowerRefinery");
     }
+    /* the recovery building (or its prerequisite) is already rising
+       on the map — wait for it instead of selling toward a copy */
+    if(goal!=="truck"&&sitesOf(side,goal).length) return;
+    if(goal==="truck"&&!hasBuilding(side,"factory")&&sitesOf(side,"factory").length) return;
+    if(goal==="truck"&&!hasBuilding(side,"refinery")&&sitesOf(side,"refinery").length) return;
+    if(goal==="refinery"&&!hasBuilding(side,"power")&&sitesOf(side,"power").length) return;
+    if(goal==="factory"&&!hasBuilding(side,"refinery")&&sitesOf(side,"refinery").length) return;
     if(credits>=goalCost){
       var done=goal==="truck"?aiBuyTruck(side):aiBuildNow(side,goal);
       if(done){
@@ -5045,14 +5215,14 @@ function aiRecover(side){
       /* desperation: liquidate a core building when that alone funds
          the restart — a sold refinery or factory becomes a fresh
          refinery, which arrives with a free harvester */
-      if(goal==="truck"&&hasFac&&hasPow&&
-         credits+aiSellValue(buildingsOf(side,"factory")[0])>=
-           BUILDINGS.refinery.cost)
-        cand=buildingsOf(side,"factory")[0];
-      else if(goal==="refinery"&&hasRef&&
-              credits+aiSellValue(buildingsOf(side,"refinery")[0])>=
-                BUILDINGS.refinery.cost)
-        cand=buildingsOf(side,"refinery")[0];
+      var facDone=workingBuildingsOf(side,"factory")[0];
+      var refDone=workingBuildingsOf(side,"refinery")[0];
+      if(goal==="truck"&&facDone&&hasPow&&
+         credits+aiSellValue(facDone)>=BUILDINGS.refinery.cost)
+        cand=facDone;
+      else if(goal==="refinery"&&refDone&&
+              credits+aiSellValue(refDone)>=BUILDINGS.refinery.cost)
+        cand=refDone;
     }
     if(cand){
       if(!ai.sellWarned){
@@ -5078,15 +5248,17 @@ function aiRecover(side){
       return;
     }
   }
-  /* low power silences the turrets — fix it before more army */
-  if(powerOf(side).low&&credits>=BUILDINGS.power.cost+reserve){
+  /* low power silences the turrets — fix it before more army,
+     unless a power plant is already going up */
+  if(powerOf(side).low&&!sitesOf(side,"power").length&&
+     credits>=BUILDINGS.power.cost+reserve){
     if(aiBuildNow(side,"power")) return;
   }
   /* no production building at all: cheapest way back into the fight */
-  if(!hasFac&&!hasBuilding(side,"barracks")&&!hasBuilding(side,"helipad")){
+  if(!hasFac&&!hasSiteOrBuilding(side,"barracks")&&!hasSiteOrBuilding(side,"helipad")){
     if(!hasPow&&credits>=BUILDINGS.power.cost+reserve){
       if(aiBuildNow(side,"power")) return;
-    }else if(hasPow&&credits>=BUILDINGS.barracks.cost+reserve){
+    }else if(hasBuilding(side,"power")&&credits>=BUILDINGS.barracks.cost+reserve){
       if(aiBuildNow(side,"barracks")){
         logMsg(t("builtBarracksLog",SIDE_INFO[side].name));
         return;
@@ -5098,10 +5270,10 @@ function aiRecover(side){
   if(ai.buildIdx>=AI_PLAN.length){
     var restore=["barracks","radar","helipad","silo","turret"];
     for(var i=0;i<restore.length;i++){
-      var t=restore[i];
-      if(!hasBuilding(side,t)&&prereqMet(side,BUILDINGS[t])&&
-         credits>=BUILDINGS[t].cost+700){
-        if(aiBuildNow(side,t)) return;
+      var rt=restore[i]; /* not "t" — that would shadow the translator */
+      if(!hasSiteOrBuilding(side,rt)&&prereqMet(side,BUILDINGS[rt])&&
+         credits>=BUILDINGS[rt].cost+700){
+        if(aiBuildNow(side,rt)) return;
       }
     }
     if(credits>3000&&buildingsOf(side,"silo").length<3&&
@@ -5146,7 +5318,7 @@ function aiDefend(side){
     });
     if(!attackers.length) return;
     if(truck.hp<truck.maxHp*0.45&&hasBuilding(side,"refinery")){
-      var ref=buildingsOf(side,"refinery")[0];
+      var ref=workingBuildingsOf(side,"refinery")[0];
       if(dist2(truck.x,truck.z,ref.x,ref.z)>11*11){
         var spot=clearSpotNear(ref);
         truck.tx=spot.x; truck.tz=spot.z; truck.target=null;
@@ -5163,7 +5335,7 @@ function aiDefend(side){
       });
   });
   var hurt=unitsOf(side).concat(bs).filter(function(e){
-    return e.type!=="repair"&&!e.fly&&e.hp<e.maxHp*0.5;
+    return e.type!=="repair"&&!e.fly&&!e.constructing&&e.hp<e.maxHp*0.5;
   }).sort(function(a,c){ return a.hp/a.maxHp-c.hp/c.maxHp; })[0];
   if(hurt){
     unitsOf(side).filter(function(u){ return u.type==="repair"; })
@@ -5223,7 +5395,12 @@ function updateAI(dt,side){
     ai.timer=3.5*D.aiBuild;
     while(ai.buildIdx<AI_PLAN.length){
       var step=AI_PLAN[ai.buildIdx], def=BUILDINGS[step.type];
-      if(!prereqMet(side,def)){ ai.buildIdx++; continue; }
+      if(!prereqMet(side,def)){
+        /* prerequisite still under construction — wait for it
+           instead of skipping this plan step for good */
+        if(def.need&&hasSiteOrBuilding(side,def.need)) break;
+        ai.buildIdx++; continue;
+      }
       if(G.credits[side]<def.cost) break;
       var economyStep=step.type==="power"||step.type==="refinery"||
                       step.type==="factory";
@@ -5273,7 +5450,7 @@ function updateAI(dt,side){
       if(hasBuilding(side,udef.from)&&G.credits[side]>=udef.cost&&
          G.credits[side]-udef.cost>=aiReserve(side)){
         G.credits[side]-=udef.cost;
-        var src=buildingsOf(side,udef.from)[0];
+        var src=workingBuildingsOf(side,udef.from)[0];
         var af=sideFwd(side);
         var u=udef.fly
           ? spawnUnit(mix,side,src.x,src.z)
@@ -5353,7 +5530,7 @@ function updateAI(dt,side){
 /* Each missile silo loads on its own clock; one launch press fires
    every silo that is ready, all at the chosen target. */
 function readySilos(side){
-  return buildingsOf(side,"silo").filter(function(b){ return G.time>=b.readyAt; });
+  return workingBuildingsOf(side,"silo").filter(function(b){ return G.time>=b.readyAt; });
 }
 function launchSuper(side,x,z){
   var silos=readySilos(side);
@@ -5390,10 +5567,11 @@ function updateHUD(){
   $("clock").textContent=fmtTime(G.time);
   /* superweapon button */
   var sb=$("superBtn");
-  var mySilos=buildingsOf("me","silo");
+  var mySilos=workingBuildingsOf("me","silo");
   if(!mySilos.length){
     sb.disabled=true; sb.classList.remove("armed");
-    sb.textContent=hasBuilding("me","radar")?t("superNeedSilo"):t("superLocked");
+    sb.textContent=sitesOf("me","silo").length?t("superBuilding")
+      :(hasBuilding("me","radar")?t("superNeedSilo"):t("superLocked"));
   }else{
     var readyCount=readySilos("me").length;
     if(!readyCount){
@@ -5411,9 +5589,12 @@ function updateHUD(){
       sb.classList.toggle("armed",G.superArm);
     }
   }
-  /* queue bar */
+  /* queue bar: unit production queues, plus buildings currently
+     under construction on the map */
   var qb=$("queueBar"), parts=[];
-  ["building","infantry","vehicles","air"].forEach(function(cat){
+  var siteCount=sitesOf("me").length;
+  if(siteCount) parts.push("<span>"+t("constructingBar",siteCount)+"</span>");
+  ["infantry","vehicles","air"].forEach(function(cat){
     var q=G.queues[cat];
     if(q.length) parts.push("<span>"+t("queueIn",t("queueCat_"+cat),q.length)+"</span><button data-cancel=\""+cat+"\">"+t("cancelLast")+"</button>");
   });
@@ -5435,21 +5616,24 @@ function refreshBuildGrid(){
     var needOk=prereqMet("me",def);
     var fromOk=it.cat==="building"||hasBuilding("me",def.from);
     var afford=canAfford("me",def.cost);
-    var isReady=G.readyBuilding===it.type;
-    if(isReady) btn.classList.add("ready");
-    var q=G.queues[it.cat].filter(function(t){return t===it.type;}).length;
+    var isPlacing=it.cat==="building"&&G.placement===it.type;
+    if(isPlacing) btn.classList.add("placing");
+    /* badge: sites of this type under construction, or queued units */
+    var q=it.cat==="building"
+      ?sitesOf("me",it.type).length
+      :G.queues[it.cat].filter(function(t){return t===it.type;}).length;
     var lock="";
     if(!needOk) lock=t("requires",BUILDINGS[def.need].name);
     else if(!fromOk) lock=t("requires",BUILDINGS[def.from].name);
     var extra=it.cat==="building"&&def.power?t("powerSuffix",(def.power>0?"+":"")+def.power):"";
-    btn.innerHTML="<span class=\"nm\">"+def.name+(isReady?t("readyPlaceSuffix"):"")+"</span>"+
+    btn.innerHTML="<span class=\"nm\">"+def.name+(isPlacing?t("placingSuffix"):"")+"</span>"+
       "<span class=\"ds\">"+def.desc+extra+"</span>"+
       (def.role?"<span class=\"role\">"+def.role+"</span><br>":"")+
       "<span class=\"pr\">"+money(def.cost)+"</span>"+
       (lock?"<span class=\"lock\">"+lock+"</span>":"")+
       "<span class=\"q\""+(q?" style=\"display:flex\"":"")+">"+q+"</span>"+
       "<span class=\"prog\"></span>";
-    btn.disabled=!isReady&&(!needOk||!fromOk||!afford);
+    btn.disabled=!isPlacing&&(!needOk||!fromOk||!afford);
     btn.setAttribute("data-type",it.type);
     btn.setAttribute("data-cat",it.cat);
     btn.addEventListener("click",function(){
@@ -5465,15 +5649,21 @@ function updateQueueProgress(){
   document.querySelectorAll("#buildGrid .bbtn").forEach(function(btn){
     var type=btn.getAttribute("data-type"), cat=btn.getAttribute("data-cat");
     var prog=btn.querySelector(".prog");
-    var q=G.queues[cat];
-    if(q.length&&q[0]===type){
-      var total=cat==="building"?BUILDINGS[type].time:UNITS[type].time;
-      prog.style.width=clamp(G.buildProgress[cat]/total*100,0,100)+"%";
-    }else prog.style.width="0%";
+    if(cat==="building"){
+      /* progress of the furthest-along site of this type */
+      var sites=sitesOf("me",type), best=0;
+      sites.forEach(function(s){ best=Math.max(best,buildFrac(s)); });
+      prog.style.width=(best*100)+"%";
+    }else{
+      var q=G.queues[cat];
+      if(q.length&&q[0]===type)
+        prog.style.width=clamp(G.buildProgress[cat]/UNITS[type].time*100,0,100)+"%";
+      else prog.style.width="0%";
+    }
     /* affordability refresh without full rebuild */
     var def=cat==="building"?BUILDINGS[type]:UNITS[type];
-    var isReady=G.readyBuilding===type;
-    btn.disabled=!isReady&&(!prereqMet("me",def)||(cat!=="building"&&!hasBuilding("me",def.from))||!canAfford("me",def.cost));
+    var isPlacing=cat==="building"&&G.placement===type;
+    btn.disabled=!isPlacing&&(!prereqMet("me",def)||(cat!=="building"&&!hasBuilding("me",def.from))||!canAfford("me",def.cost));
   });
 }
 function setSelection(units,building){
@@ -5491,9 +5681,13 @@ function updateSelPanel(){
   var title;
   if(G.selBuilding){
     var b=G.selBuilding;
-    title=t("selHp",BUILDINGS[b.type].name,Math.ceil(b.hp),b.maxHp)+
+    title=(b.constructing
+      ?t("selConstructing",BUILDINGS[b.type].name,
+          Math.floor(buildFrac(b)*100),Math.ceil(b.hp),b.maxHp)
+      :t("selHp",BUILDINGS[b.type].name,Math.ceil(b.hp),b.maxHp))+
       (b.side!=="me"?t("selOwned",SIDE_INFO[b.side].name):"");
     $("sellBtn").hidden=b.side!=="me"||b.type==="hq";
+    $("sellBtn").textContent=b.constructing?t("cancelConstruction"):t("sellBuilding");
     $("attackMoveBtn").style.display="none"; $("stopBtn").style.display="none";
   }else{
     var counts={};
@@ -5543,9 +5737,13 @@ function drawMinimap(){
   G.buildings.forEach(function(b){
     x.fillStyle=SIDE_INFO[b.side].mini;
     var w=b.fw*WORLD.cell/WORLD.w*W, h=b.fd*WORLD.cell/WORLD.d*H;
+    /* construction sites show faded until the building is finished */
+    x.globalAlpha=b.constructing?0.45:1;
     x.fillRect(mx(b.x)-w/2,mz(b.z)-h/2,Math.max(w,5),Math.max(h,5));
-    x.strokeStyle="rgba(255,255,255,.65)"; x.lineWidth=1;
+    x.strokeStyle=b.constructing?"rgba(242,184,59,.95)":"rgba(255,255,255,.65)";
+    x.lineWidth=1;
     x.strokeRect(mx(b.x)-w/2,mz(b.z)-h/2,Math.max(w,5),Math.max(h,5));
+    x.globalAlpha=1;
   });
   G.units.forEach(function(u){
     x.fillStyle=SIDE_INFO[u.side].unit;
@@ -5610,7 +5808,7 @@ function commandSelected(gp,attackMove){
     var ang=(i/Math.max(n,1))*Math.PI*2;
     var spread=n>1?Math.min(2.2+Math.sqrt(n)*0.9,6):0;
     var ox=Math.cos(ang)*spread*(i?1:0), oz=Math.sin(ang)*spread*(i?1:0);
-    if(friendly&&u.type==="repair"&&friendly!==u){
+    if(friendly&&u.type==="repair"&&friendly!==u&&!friendly.constructing){
       /* repair order: drive to the friendly and fix it */
       u.repairTarget=friendly; u.target=null; u.tx=null; u.tz=null;
       u.attackMove=false; u.holdT=0; u.path=null; u.pathGoal=null;
@@ -5635,7 +5833,7 @@ function commandSelected(gp,attackMove){
       if(!G.placement&&!G.superArm&&!G.attackMoveArm) hintMsg(null);
     },2600);
   }
-  if(friendly&&hasRepair&&friendly.hp<friendly.maxHp)
+  if(friendly&&hasRepair&&!friendly.constructing&&friendly.hp<friendly.maxHp)
     hintMsg(t("repairOnWay"));
   if(friendly&&hasRepair) setTimeout(function(){
     if(!G.placement&&!G.superArm&&!G.attackMoveArm) hintMsg(null);
@@ -5662,8 +5860,8 @@ function initInput(){
     }
     var gp=groundPoint(ev);
     if(G.placement){
-      if(ev.button===2){ cancelPlacement(true); hintMsg(t("readyHint")); }
-      else if(gp) tryPlace(gp.x,gp.z);
+      if(ev.button===2) cancelPlacement();
+      else if(gp) tryPlace(gp.x,gp.z,ev.shiftKey);
       return;
     }
     if(G.superArm){
@@ -5783,7 +5981,7 @@ function initInput(){
     var hit=entityAt(gp,false);
     var repairSelected=G.selected.some(function(u){return u.type==="repair";});
     if(hit&&hit.side==="me"&&repairSelected&&!start.shift&&
-       hit.hp<hit.maxHp&&G.selected.indexOf(hit)<0){
+       !hit.constructing&&hit.hp<hit.maxHp&&G.selected.indexOf(hit)<0){
       commandSelected(gp,false);
       return;
     }
@@ -5820,7 +6018,7 @@ function initInput(){
     keys[ev.key.toLowerCase()]=true;
     if(ev.key===" "){ ev.preventDefault(); togglePause(); }
     else if(ev.key==="Escape"){
-      if(G.placement){ cancelPlacement(true); hintMsg(t("readyHint")); }
+      if(G.placement){ cancelPlacement(); }
       else if(G.superArm){ G.superArm=false; hintMsg(null); updateHUD(); }
       else { G.attackMoveArm=false; setSelection([],null); }
     }
@@ -6195,14 +6393,25 @@ function initUI(){
   $("sellBtn").addEventListener("click",function(){
     var b=G.selBuilding;
     if(!b||b.side!=="me"||b.type==="hq") return;
-    var refund=Math.round(BUILDINGS[b.type].cost*0.5*(b.hp/b.maxHp));
+    /* cancelling a site refunds more the earlier it is stopped,
+       down to the usual 50% sell value once it is finished */
+    var refund=b.constructing
+      ?Math.round(BUILDINGS[b.type].cost*(1-0.5*buildFrac(b)))
+      :Math.round(BUILDINGS[b.type].cost*0.5*(b.hp/b.maxHp));
     G.credits.me+=refund; cashSound();
-    logMsg(t("soldLog",BUILDINGS[b.type].name,money(refund)));
+    logMsg(b.constructing
+      ?t("constructionCancelledLog",BUILDINGS[b.type].name,money(refund))
+      :t("soldLog",BUILDINGS[b.type].name,money(refund)));
     setSelection([],null);
     b.hp=0;
     explosion(b.x,1.4,b.z,false);
     scene.remove(b.group);
+    if(b.scaffold){ scene.remove(b.scaffold); b.scaffold=null; }
     G.buildings=G.buildings.filter(function(x){return x!==b;});
+    G.units.forEach(function(u){
+      if(u.target===b) u.target=null;
+      if(u.repairTarget===b) u.repairTarget=null;
+    });
     refreshBuildGrid(); updateHUD();
   });
   $("superBtn").addEventListener("click",function(){
