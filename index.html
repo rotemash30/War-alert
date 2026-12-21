@@ -706,6 +706,9 @@ he:{
   overLose:"האויב השמיד את כל המבנים שלך. בפעם הבאה: עוד מגדלים, רכב תיקון בבית, וצבא בבית.",
   overStats:" זמן קרב: {0} · מבנים שבנית: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}"
 }};
+/* i18n lookup. Never name a local variable or parameter `t` in a scope
+   that also calls this — it shadows the function and crashes at runtime
+   (that is exactly what broke the repair-done log). */
 function t(key){
   var s=(STR[lang]&&STR[lang][key])||STR.en[key]||key;
   for(var i=1;i<arguments.length;i++) s=s.split("{"+(i-1)+"}").join(arguments[i]);
@@ -4783,38 +4786,38 @@ function updateRepair(u,dt){
     if(truckGoTo(u,u.tx,u.tz,dt,0.7)){ u.tx=null; u.tz=null; }
     return;
   }
-  var t=u.repairTarget;
-  if(t&&(t.hp<=0||t.hp>=t.maxHp-0.5||t.side!==u.side)){ u.repairTarget=null; t=null; }
-  if(!t&&u.holdT<=0){
+  var rt=u.repairTarget;
+  if(rt&&(rt.hp<=0||rt.hp>=rt.maxHp-0.5||rt.side!==u.side)){ u.repairTarget=null; rt=null; }
+  if(!rt&&u.holdT<=0){
     u.scanT-=dt;
-    if(u.scanT<=0){ u.scanT=0.7; t=findRepairTarget(u); u.repairTarget=t; }
+    if(u.scanT<=0){ u.scanT=0.7; rt=findRepairTarget(u); u.repairTarget=rt; }
   }
-  if(!t) return;
-  u.faceY=Math.atan2(t.x-u.x,t.z-u.z);
-  var edge=Math.sqrt(dist2(u.x,u.z,t.x,t.z))-t.radius;
+  if(!rt) return;
+  u.faceY=Math.atan2(rt.x-u.x,rt.z-u.z);
+  var edge=Math.sqrt(dist2(u.x,u.z,rt.x,rt.z))-rt.radius;
   if(edge>4.4){
-    truckGoTo(u,t.x,t.z,dt,t.radius+3.6);
+    truckGoTo(u,rt.x,rt.z,dt,rt.radius+3.6);
     return;
   }
   /* welding: heal, sparkle, buzz */
-  var rate=t.kind==="building"?34:30;
-  t.hp=Math.min(t.maxHp,t.hp+rate*dt);
-  setHpBar(t);
+  var rate=rt.kind==="building"?34:30;
+  rt.hp=Math.min(rt.maxHp,rt.hp+rate*dt);
+  setHpBar(rt);
   if(u.group.userData.repairArm)
     u.group.userData.repairArm.rotation.z=Math.sin(G.time*11+u.walkPhase)*0.14;
   if(Math.random()<dt*14)
-    spawnParticles(t.x+rand(-0.8,0.8),(t.kind==="building"?2.0:1.2)+rand(0,0.8),
-      t.z+rand(-0.8,0.8),
+    spawnParticles(rt.x+rand(-0.8,0.8),(rt.kind==="building"?2.0:1.2)+rand(0,0.8),
+      rt.z+rand(-0.8,0.8),
       {n:2,color:Math.random()<0.5?0x5eead4:0xffd968,speed:1.6,up:2.4,
        s0:0.3,s1:0.65,life:0.5,grav:-1});
   weldSound(u.x,u.z);
-  if(t.hp>=t.maxHp-0.5){
+  if(rt.hp>=rt.maxHp-0.5){
     u.repairTarget=null; u.scanT=0.25;
-    spawnParticles(t.x,1.8,t.z,{n:8,color:0x5eead4,speed:2.2,up:3,
+    spawnParticles(rt.x,1.8,rt.z,{n:8,color:0x5eead4,speed:2.2,up:3,
       s0:0.4,s1:0.8,life:0.6,grav:-1});
-    if(u.side==="me"&&t.kind==="building"&&G.time-G.lastRepairLog>15){
+    if(u.side==="me"&&rt.kind==="building"&&G.time-G.lastRepairLog>15){
       G.lastRepairLog=G.time;
-      logMsg(t("repairDoneLog",BUILDINGS[t.type].name));
+      logMsg(t("repairDoneLog",BUILDINGS[rt.type].name));
     }
   }
 }
@@ -6104,10 +6107,10 @@ function animate(){
   }
   updateParticles(running?rawDt*G.speed:rawDt*0.35);
   /* ambient animation */
-  var t=performance.now()/1000;
-  animBits.radars.forEach(function(r,i){ r.rotation.y=t*(0.55+i*0.07); });
-  animBits.gears.forEach(function(g){ g.rotation.z=t*0.9; });
-  animBits.flags.forEach(function(f){ f.mesh.rotation.y=Math.sin(t*3.2+f.phase)*0.28; });
+  var animT=performance.now()/1000;
+  animBits.radars.forEach(function(r,i){ r.rotation.y=animT*(0.55+i*0.07); });
+  animBits.gears.forEach(function(g){ g.rotation.z=animT*0.9; });
+  animBits.flags.forEach(function(f){ f.mesh.rotation.y=Math.sin(animT*3.2+f.phase)*0.28; });
   if(G) G.units.forEach(function(u){
     if(u.group.userData.rotor) u.group.userData.rotor.rotation.y+=rawDt*30;
     if(u.group.userData.tailRotor) u.group.userData.tailRotor.rotation.x+=rawDt*44;
@@ -6125,12 +6128,12 @@ function animate(){
       m.opacity=m.userData.baseOp*(MAP?MAP.cloudOp:1)*cloudFade;
     });
   }
-  var blinkOn=(t%1.15)<0.65;
+  var blinkOn=(animT%1.15)<0.65;
   animBits.blinkers.forEach(function(m){ m.emissiveIntensity=blinkOn?1.7:0.15; });
   mapT+=rawDt;
   if(mapT>0.14){ mapT=0; if(G){ drawMinimap(); updateRotorAmbience(); } }
   if(G){
-    var pulse=1+Math.sin(t*5.2)*0.045;
+    var pulse=1+Math.sin(animT*5.2)*0.045;
     G.selected.forEach(function(u){ u.ring.scale.set(pulse,pulse,1); });
     if(G.selBuilding) G.selBuilding.ring.scale.set(pulse,pulse,1);
   }
@@ -6140,11 +6143,11 @@ function animate(){
   if(sunLight&&sunCalm) sunLight.color.copy(sunCalm).lerp(sunHot,combatMood*0.55);
   renderer.toneMappingExposure=(MAP?MAP.exposure:1.14)-combatMood*0.06;
   if(gradePass){
-    gradePass.uniforms.uTime.value=reducedMotion?0:t;
+    gradePass.uniforms.uTime.value=reducedMotion?0:animT;
     gradePass.uniforms.uMood.value=combatMood;
   }
   shakeAmp*=Math.exp(-rawDt*5.5); if(shakeAmp<0.004) shakeAmp=0;
-  updateMapLife(rawDt,t);
+  updateMapLife(rawDt,animT);
   /* FPS watchdog: step quality down if frames stay slow (unless the
      player picked a level manually — then their choice stands) */
   if(G&&G.started&&!G.paused&&!G.over&&!qualityManual&&!document.hidden){
