@@ -80,6 +80,8 @@
   .bbtn:not(:disabled):hover{border-color:var(--gold)}
   .bbtn .nm{font-family:"Rubik",sans-serif;font-weight:800;font-size:14px;line-height:1.2;display:block}
   .bbtn .ds{font-size:11.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+  .bbtn .role{display:inline-block;font-size:10.5px;font-weight:800;color:#0d1626;background:var(--gold);
+    border-radius:6px;padding:1px 7px;margin-top:4px}
   .bbtn .pr{font-weight:900;color:var(--gold);font-size:13.5px}
   .bbtn .lock{color:#ff9a8a;font-size:11px;font-weight:700;display:block}
   .bbtn .prog{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--teal),#5eead4);width:0%}
@@ -258,10 +260,11 @@
       <b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br>
       <b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br>
       <b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה. בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br>
-      <b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע.<br>
+      <b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br>
+      <b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br>
       <b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br>
       <b>סאונד:</b> ♪ אפקטים ודיווחי קול · ♬ מוזיקת קרב.<br>
-      <b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (זוהר וצללים חדים), בינונית או נמוכה (מהירה).<br>
+      <b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (מראה קולנועי כמו בפוסטר: שעת זהב, זוהר וצללים חדים), בינונית או נמוכה (מהירה).<br>
       <b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br>
       <b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — יותר שחקנים, מפה גדולה יותר.
     </p>
@@ -275,11 +278,11 @@
       <div class="tag">אסטרטגיה בלייב — <b>בנה בסיס, קצור זהב, השמד את האויב</b></div>
     </div>
     <h1 class="sr-only">War on Land — אסטרטגיה בלייב</h1>
-    <p>המשחק עבר לזמן אמת, בסגנון רד אלרט: בנה בסיס, קצור זהב עם משאיות, הקם צבא של חיילים, רובוטים, טנקים ומסוקי קרב — והשמד את כל מבני האויב לפני שהוא משמיד את שלך. הכול קורה עכשיו, בלי תורות. עם מוזיקת קרב, אפקטים מרחביים ודיווחי קול בסגנון EVA — מומלץ עם רמקולים. ועכשיו גם ארבע מפות חיות לבחירה: עמק ירוק עם אגמים וציפורים, מדבר זהב עם נאות מדבר, שדה שלג עם אגם קפוא, והר געש עם לבה רותחת וגחלים באוויר. ועכשיו גם קרבות של עד 4 שחקנים על מפות גדולות יותר — אתה מול עד שלושה יריבים בצבעים שונים שגם נלחמים זה בזה — ורכב תיקון חדש שמתקן יחידות ומבנים פגועים.</p>
+    <p>המשחק עבר לזמן אמת, בסגנון רד אלרט: בנה בסיס, קצור זהב עם משאיות, הקם צבא של חיילים, רובוטים, טנקים ומסוקי קרב — והשמד את כל מבני האויב לפני שהוא משמיד את שלך. הכול קורה עכשיו, בלי תורות. עם מוזיקת קרב, אפקטים מרחביים ודיווחי קול בסגנון EVA — מומלץ עם רמקולים. ועכשיו גם ארבע מפות חיות לבחירה: עמק ירוק עם אגמים וציפורים, מדבר זהב עם נאות מדבר, שדה שלג עם אגם קפוא, והר געש עם לבה רותחת וגחלים באוויר. ועכשיו גם קרבות של עד 4 שחקנים על מפות גדולות יותר — אתה מול עד שלושה יריבים בצבעים שונים שגם נלחמים זה בזה — ורכב תיקון חדש שמתקן יחידות ומבנים פגועים. ועכשיו גם חיילים חדשים מהצריף: חיילי בזוקה שמפוצצים טנקים ומסוקים, צלפים בטווח ארוך, וחיילי רימונים עם נזק אזורי.</p>
     <ul class="how">
       <li><span class="n">1</span><span><b>כלכלה:</b> המשאית שלך כבר קוצרת זהב מהשדה הקרוב ומחזירה אותו לבית הזיקוק. עוד בתי זיקוק ומשאיות = עוד כסף.</span></li>
       <li><span class="n">2</span><span><b>בנייה:</b> בחר מבנה מהתפריט הצדדי, חכה שייבנה, ואז הצב אותו על המפה ליד הבסיס. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט והמגדלים שותקים.</span></li>
-      <li><span class="n">3</span><span><b>צבא:</b> צריף מייצר חיילים, מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).</span></li>
+      <li><span class="n">3</span><span><b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).</span></li>
       <li><span class="n">4</span><span><b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו!</span></li>
       <li><span class="n">5</span><span><b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. בקרב של 3–4 שחקנים המפה גדלה, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!</span></li>
     </ul>
@@ -297,11 +300,11 @@
       <button class="dbtn sel" data-diff="normal">רגיל<small>קרב הוגן</small></button>
       <button class="dbtn" data-diff="hard">קשה<small>אויב מהיר ועשיר</small></button>
     </div>
-    <div class="qlabel">איכות גרפיקה <span>— גם באמצע הקרב, בכפתור ✦</span></div>
+    <div class="qlabel">איכות גרפיקה <span>— מראה קולנועי כמו בפוסטר · גם באמצע הקרב, בכפתור ✦</span></div>
     <div class="diff" id="qualityRow" role="group" aria-label="איכות גרפיקה">
       <button class="dbtn" data-quality="low">נמוכה<small>מהירה, לטלפונים חלשים</small></button>
       <button class="dbtn" data-quality="medium">בינונית<small>מאוזנת, מומלץ בנייד</small></button>
-      <button class="dbtn" data-quality="high">גבוהה<small>זוהר מלא וחדות מרבית</small></button>
+      <button class="dbtn" data-quality="high">גבוהה<small>קולנועי מלא, כמו בפוסטר</small></button>
     </div>
     <button class="startbtn" id="startBtn">לצאת לקרב!</button>
   </div>
@@ -336,7 +339,7 @@ var BUILDINGS = {
   hq:       {name:"מרכז פיקוד", cost:0,    time:1,  hp:1400, fw:3, fd:3, power:30,  desc:"לב הבסיס. מאפשר בניית מבנים."},
   power:    {name:"תחנת כוח",   cost:300,  time:6,  hp:450,  fw:2, fd:2, power:100, desc:"+100 חשמל לבסיס."},
   refinery: {name:"בית זיקוק",  cost:700,  time:10, hp:700,  fw:3, fd:2, power:-25, need:"power", desc:"קולט זהב מהמשאיות. מגיע עם משאית.", freeTruck:true},
-  barracks: {name:"צריף חיילים",cost:400,  time:8,  hp:550,  fw:2, fd:2, power:-20, need:"power", desc:"מייצר חיילי רובה."},
+  barracks: {name:"צריף חיילים",cost:400,  time:8,  hp:550,  fw:2, fd:2, power:-20, need:"power", desc:"מייצר חיילי רובה, בזוקה, צלפים ורימונים."},
   factory:  {name:"מפעל רובוטים",cost:900, time:12, hp:850,  fw:3, fd:2, power:-35, need:"refinery", desc:"מייצר רובוטים, טנקים ומשאיות."},
   radar:    {name:"מכ״ם",       cost:600,  time:9,  hp:500,  fw:2, fd:2, power:-40, need:"factory", desc:"פותח טנק כבד ומשגר טילים."},
   helipad:  {name:"מנחת מסוקים",cost:700,  time:9,  hp:600,  fw:2, fd:2, power:-30, need:"power", desc:"פותח את לשונית אוויר: ייצור מסוקי קרב."},
@@ -344,8 +347,23 @@ var BUILDINGS = {
   silo:     {name:"משגר טילים", cost:1200, time:14, hp:650,  fw:2, fd:2, power:-50, need:"radar", desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות."}
 };
 var BUILD_ORDER = ["power","refinery","barracks","factory","helipad","radar","turret","silo"];
+/* foot = soldier on foot; vs = damage multiplier by target class
+   (foot / armor = vehicles & robots / air / building), so every
+   soldier type has a job: bazooka vs armor+air, sniper vs foot,
+   grenadier splash vs groups, rifle cheap all-rounder */
 var UNITS = {
-  infantry:{name:"חייל רובה", cost:120, time:3.5, hp:75,  dmg:7,  range:7.5, cd:0.55, speed:7.2, radius:0.55, from:"barracks", desc:"זול ומהיר. טוב במספרים, יורה גם על מסוקים."},
+  infantry:{name:"חייל רובה", cost:120, time:3.5, hp:75,  dmg:7,  range:7.5, cd:0.55, speed:7.2, radius:0.55, from:"barracks", foot:true, proj:"bullet", projSpeed:46,
+    vs:{foot:1, armor:0.45, air:0.8, building:0.8}, role:"כללי · זול ומהיר",
+    desc:"זול ומהיר, טוב במספרים ויורה גם על מסוקים. חלש נגד שריון."},
+  bazooka: {name:"חייל בזוקה",cost:320, time:5.5, hp:90,  dmg:40, range:11.5,cd:2.1,  speed:6.3, radius:0.58, from:"barracks", foot:true, proj:"rocket", projSpeed:27, splash:1.7, prefer:"armor",
+    vs:{foot:0.35, armor:1.5, air:1.6, building:0.9}, role:"נגד טנקים ומסוקים",
+    desc:"משגר רקטות מהכתף. מפוצץ טנקים, רובוטים ומסוקים — אבל איטי וחלש נגד חיילים."},
+  sniper:  {name:"צלף",       cost:360, time:6,   hp:62,  dmg:62, range:15,  cd:2.7,  speed:6.9, radius:0.52, from:"barracks", foot:true, proj:"sniper", projSpeed:92, prefer:"foot",
+    vs:{foot:1.3, armor:0.12, air:0.35, building:0.08}, role:"טווח ארוך · נגד חיילים",
+    desc:"יורה מרחוק מאוד ומוריד חייל רובה בירייה אחת. כמעט לא מזיז לטנקים ולמבנים."},
+  grenadier:{name:"חייל רימונים",cost:260,time:5,  hp:95,  dmg:30, range:9.5, cd:1.7,  speed:6.6, radius:0.56, from:"barracks", foot:true, proj:"grenade", projSpeed:20, splash:2.7, prefer:"splash", canAir:false,
+    vs:{foot:1.15, armor:0.5, air:0, building:1.1}, role:"נזק אזורי · נגד קבוצות",
+    desc:"משגר רימונים בקשת עם פיצוץ אזורי — מעולה נגד קבוצות חיילים ומבנים. לא פוגע במסוקים."},
   robot:   {name:"רובוט קרב", cost:380, time:6,   hp:230, dmg:16, range:8.5, cd:0.7,  speed:6.0, radius:0.8,  from:"factory", desc:"חזק נגד מבנים ויחידות."},
   tank:    {name:"טנק קל",    cost:650, time:9,   hp:380, dmg:30, range:10.5,cd:1.15, speed:5.4, radius:0.95, from:"factory", desc:"שריון ותותח מאוזנים."},
   heavy:   {name:"טנק כבד",   cost:1150,time:13,  hp:750, dmg:52, range:11.5,cd:1.5,  speed:4.1, radius:1.1,  from:"factory", need:"radar", splash:3.2, desc:"מפלצת עם נזק אזורי. דורש מכ״ם."},
@@ -353,7 +371,7 @@ var UNITS = {
   truck:   {name:"משאית קציר",cost:700, time:9,   hp:320, dmg:0,  range:0,   cd:1,    speed:5.8, radius:0.95, from:"factory", desc:"קוצרת זהב אוטומטית."},
   heli:    {name:"מסוק קרב",  cost:950, time:10,  hp:300, dmg:24, range:11.5,cd:1.0,  speed:10.5,radius:0.95, from:"helipad", fly:true, splash:2.4, desc:"טס מעל מבנים ויחידות ומשגר רקטות. זהירות ממגדלי הגנה!"}
 };
-var UNIT_ORDER = {infantry:["infantry"], vehicles:["robot","tank","heavy","repair","truck"], air:["heli"]};
+var UNIT_ORDER = {infantry:["infantry","bazooka","sniper","grenadier"], vehicles:["robot","tank","heavy","repair","truck"], air:["heli"]};
 var DIFF = {
   easy:  {label:"קל",   aiIncome:0.75, waveEvery:85, waveBase:3, waveGrow:1, aiBuild:1.5},
   normal:{label:"רגיל", aiIncome:1.0,  waveEvery:68, waveBase:4, waveGrow:1.4, aiBuild:1.0},
@@ -374,15 +392,15 @@ var MAPS = {
     name:"עמק ירוק", desc:"אגמים, יער וציפורים. הבסיסים בפינות נגדיות.",
     me:[-40,20], foe:[40,-20], m:[1,0,0,1], meRot:0,
     extra:[{pos:[-40,-16],m:[1,0,0,-1],rot:0},{pos:[40,16],m:[-1,0,0,1],rot:Math.PI}],
-    sky:[0x4f93cc,0xa8cbe4,0xeef0e2], sunCol:0xfff0d4, sunHot:0xffc9a3, sunI:2.55,
-    fog:0xd3e4f0, fogNear:112, fogFar:248, exposure:1.22,
-    hemiSky:0xd6ecff, hemiGround:0x5a6b42, fill:0xbcd6f2, cloud:0xffffff, cloudOp:1,
-    ground:{base:"#6d8552",shades:["#7a945c","#5f7a47","#87a266","#6b7a4a","#93a06b","#7d8a55","#5a7042","#86955e"],
+    sky:[0x2f6db3,0x8fb8d9,0xf6dfae], sunCol:0xffdfae, sunHot:0xffab6b, sunI:2.9,
+    fog:0xc4d3dd, fogNear:86, fogFar:225, exposure:1.14,
+    hemiSky:0xbcd8f2, hemiGround:0x4c5c38, fill:0x9fc0e2, cloud:0xfff2df, cloudOp:1,
+    ground:{base:"#5e7847",shades:["#6c874f","#526c3e","#778f57","#5f7042","#84955e","#6e7d4b","#4c6238","#77875a"],
       dirt:["#8a7a58","#7d6f4e"],blade:["#556b3e","#8fa468"],blade2:["rgba(70,96,52,.5)","rgba(150,170,105,.5)"],
       pebble:["rgba(190,185,160,.4)","rgba(60,78,46,.4)"],dot:["#a8b184","#4e6339"]},
     road:{base:"#7e6f52",speck:["#8d7d5c","#6f6046","#998a68","#655741"],track:"#5d4f38",edge:"#e8e2cf",dash:"#f2d98c"},
-    mountain:0x6e8299, cap:0xeef4fb, hill:0x5f7a47, trunk:0x6e5633, rock:0x8d949c,
-    leaves:[0x3e6b34,0x4d7d3a,0x35602e,0x5c8a42], tuft:[0.26,0.42,0.3,0.16],
+    mountain:0x5a6e82, cap:0xe8eff7, hill:0x4f6a3d, trunk:0x5c4630, rock:0x767e88,
+    leaves:[0x2f5527,0x3d662e,0x274a22,0x4a7434], tuft:[0.26,0.42,0.24,0.13],
     decal:[0x55703f,0x86a05e,0x9aa96b], ambient:"leaves", birds:9, birdCol:0x2e3d4d, flutters:12,
     features:[{kind:"pond",x:38,z:27,rx:6,rz:4.6},{kind:"pond",x:-38,z:-27,rx:6,rz:4.6}],
     ore:[{x:-24,z:8,n:9},{x:-14,z:24,n:7},{x:0,z:-2,n:13},{x:2,z:16,n:7},
@@ -393,10 +411,10 @@ var MAPS = {
     name:"מדבר הזהב", desc:"דיונות, קקטוסים ונאות מדבר. הבסיסים בפינות ההפוכות.",
     me:[-40,-20], foe:[40,20], m:[1,0,0,-1], meRot:0,
     extra:[{pos:[-40,16],m:[1,0,0,1],rot:0},{pos:[40,-16],m:[-1,0,0,-1],rot:Math.PI}],
-    sky:[0x4a90c4,0xcfe3ee,0xf7e3bb], sunCol:0xffe7bd, sunHot:0xffbe82, sunI:2.75,
-    fog:0xe8d9b8, fogNear:104, fogFar:236, exposure:1.26,
-    hemiSky:0xd8ecff, hemiGround:0xc2a06a, fill:0xcfe0f2, cloud:0xfff6e8, cloudOp:0.75,
-    ground:{base:"#d9b878",shades:["#e3c688","#cda963","#ecd09a","#d2ae6e","#e8cc8f","#c39e58","#dfc084","#d6b26e"],
+    sky:[0x3574b8,0xa9cbe4,0xf9d9a0], sunCol:0xffd9a0, sunHot:0xffa95e, sunI:3.05,
+    fog:0xe3cda4, fogNear:80, fogFar:215, exposure:1.16,
+    hemiSky:0xc4dcf4, hemiGround:0xa8895a, fill:0xb4cdea, cloud:0xffeeda, cloudOp:0.75,
+    ground:{base:"#cda968",shades:["#d9b878","#bf9a54","#e2c288","#c6a15e","#dcbe7f","#b28e4c","#d3b274","#caa45e"],
       dirt:["#b98f56","#a97f4a"],blade:["#a8894f","#c2a35e"],blade2:["rgba(150,118,66,.5)","rgba(226,196,140,.5)"],
       pebble:["rgba(240,224,180,.45)","rgba(140,110,66,.4)"],dot:["#f0dcb0","#b08c52"]},
     road:{base:"#c8a66b",speck:["#d6b67e","#b8945a","#e0c28c","#ac8750"],track:"#9a7745",edge:"#f4e8cc",dash:"#fff3d0"},
@@ -412,9 +430,9 @@ var MAPS = {
     name:"שדה שלג", desc:"אגם קפוא במרכז ושלג יורד. הבסיסים במזרח ובמערב.",
     me:[-42,0], foe:[42,0], m:[1,0,0,1], meRot:0,
     extra:[{pos:[4,-24],m:[0,-1,1,0],rot:-Math.PI/2},{pos:[-4,24],m:[0,1,-1,0],rot:Math.PI/2}],
-    sky:[0x6fa8d8,0xcfe2f2,0xf4f8fc], sunCol:0xfff3e0, sunHot:0xffd9b0, sunI:2.35,
-    fog:0xdfeaf4, fogNear:100, fogFar:232, exposure:1.18,
-    hemiSky:0xe2f0ff, hemiGround:0xb9c9d6, fill:0xd6e6f5, cloud:0xffffff, cloudOp:0.9,
+    sky:[0x4a86c2,0xb4d2ea,0xfbe3bc], sunCol:0xffe3b8, sunHot:0xffb87a, sunI:2.65,
+    fog:0xd4e2ee, fogNear:82, fogFar:215, exposure:1.1,
+    hemiSky:0xcfe2f6, hemiGround:0x9db2c4, fill:0xbcd4ec, cloud:0xfff0e2, cloudOp:0.9,
     ground:{base:"#e8eef4",shades:["#f2f6fa","#dde7f0","#eef3f8","#d3e0ec","#f6f9fc","#e2ebf3","#cfdde9","#e9f0f6"],
       dirt:["#cfdde9","#c2d4e4"],blade:["#b9cbdd","#ffffff"],blade2:["rgba(160,185,210,.5)","rgba(255,255,255,.65)"],
       pebble:["rgba(255,255,255,.6)","rgba(140,165,190,.4)"],dot:["#ffffff","#b9cbdd"]},
@@ -431,9 +449,9 @@ var MAPS = {
     name:"הר הגעש", desc:"לבה רותחת וגחלים באוויר בשקיעה. הבסיסים בצפון ובדרום.",
     me:[0,24], foe:[0,-24], m:[0,1,-1,0], meRot:Math.PI,
     extra:[{pos:[-38,10],m:[1,0,0,-1],rot:Math.PI/2},{pos:[38,-10],m:[-1,0,0,1],rot:-Math.PI/2}],
-    sky:[0x2c3550,0x7a5a63,0xe8905a], sunCol:0xffb37a, sunHot:0xff8a52, sunI:2.15,
-    fog:0x8a6a5e, fogNear:92, fogFar:224, exposure:1.14,
-    hemiSky:0x8fa3c8, hemiGround:0x4a3a34, fill:0x9a86a8, cloud:0xc8a294, cloudOp:0.8,
+    sky:[0x1e2745,0x6e4a58,0xf08a4e], sunCol:0xffa668, sunHot:0xff7a42, sunI:2.45,
+    fog:0x7d5c52, fogNear:72, fogFar:205, exposure:1.1,
+    hemiSky:0x7d92ba, hemiGround:0x3e302a, fill:0x8a7698, cloud:0xd8a88e, cloudOp:0.8,
     ground:{base:"#4a4340",shades:["#574e4a","#3e3835","#60554e","#463d38","#6b5a4e","#38322f","#52463e","#5c4a3a"],
       dirt:["#5c4a3a","#6b4a34"],blade:["#2e2a28","#7a6a5c"],blade2:["rgba(30,26,24,.55)","rgba(150,128,108,.45)"],
       pebble:["rgba(200,180,160,.35)","rgba(20,16,14,.5)"],dot:["#8a7a6a","#2a2422"],ember:true},
@@ -670,7 +688,7 @@ function shotSound(kind,x,z){
   lastCombatAt=performance.now();
   if(!soundOn) return;
   var now=performance.now();
-  var gap=kind==="infantry"?80:(kind==="robot"?105:145);
+  var gap=kind==="infantry"?80:(kind==="robot"?105:(kind==="bazooka"||kind==="sniper"||kind==="grenadier")?210:145);
   if(lastShotByKind[kind]&&now-lastShotByKind[kind]<gap) return;
   lastShotByKind[kind]=now;
   var s=spatial(x,z);
@@ -680,6 +698,18 @@ function shotSound(kind,x,z){
   }else if(kind==="robot"){
     tone({f0:rand(980,1260),f1:230,dur:0.16,type:"sawtooth",vol:0.07*s.gain,pan:s.pan,verb:0.3});
     noiseHit({dur:0.1,type:"bandpass",f0:2700,f1:1100,q:2.2,vol:0.08*s.gain,pan:s.pan});
+  }else if(kind==="bazooka"){ /* shoulder rocket: whoosh away */
+    noiseHit({dur:0.55,type:"bandpass",f0:380,f1:2400,q:1.5,vol:0.24*s.gain,pan:s.pan,attack:0.04,verb:0.35});
+    tone({f0:rand(300,380),f1:85,dur:0.45,type:"sawtooth",vol:0.05*s.gain,pan:s.pan});
+    noiseHit({dur:0.16,type:"lowpass",f0:700,f1:120,vol:0.2*s.gain,pan:s.pan});
+  }else if(kind==="sniper"){ /* one sharp crack with a long tail */
+    noiseHit({dur:0.09,type:"highpass",f0:2200,f1:1200,vol:0.26*s.gain,pan:s.pan,verb:0.65});
+    tone({f0:rand(900,1100),f1:180,dur:0.12,type:"square",vol:0.06*s.gain,pan:s.pan,verb:0.5});
+    noiseHit({dur:0.3,type:"lowpass",f0:900,f1:160,vol:0.14*s.gain,pan:s.pan,delay:0.03,verb:0.6});
+  }else if(kind==="grenadier"){ /* soft thump of the launcher */
+    noiseHit({dur:0.18,type:"lowpass",f0:520,f1:110,vol:0.3*s.gain,pan:s.pan});
+    tone({f0:190,f1:70,dur:0.2,type:"sine",vol:0.24*s.gain,pan:s.pan});
+    noiseHit({dur:0.06,type:"bandpass",f0:1400,q:2,vol:0.08*s.gain,pan:s.pan});
   }else{ /* tank / heavy / turret cannon */
     noiseHit({dur:0.44,type:"lowpass",f0:1150,f1:85,vol:0.44*s.gain,pan:s.pan,verb:0.55});
     tone({f0:125,f1:36,dur:0.4,type:"sine",vol:0.42*s.gain,pan:s.pan});
@@ -844,8 +874,8 @@ function playMusicStep(step,t,spb){
    and an FPS watchdog steps down automatically if frames get slow. */
 var QUALITY={
   low:   {label:"נמוכה",  dpr:1,   bloom:0,    samples:0, shadow:1024, particles:0.55, aniso:4,  tufts:280, env:0,    motes:false},
-  medium:{label:"בינונית",dpr:1.5, bloom:0.5,  samples:2, shadow:2048, particles:1,    aniso:8,  tufts:560, env:0.32, motes:true},
-  high:  {label:"גבוהה",  dpr:2,   bloom:0.68, samples:4, shadow:4096, particles:1.6,  aniso:16, tufts:900, env:0.42, motes:true}
+  medium:{label:"בינונית",dpr:1.5, bloom:0.55, samples:2, shadow:2048, particles:1,    aniso:8,  tufts:560, env:0.32, motes:true},
+  high:  {label:"גבוהה",  dpr:2,   bloom:0.72, samples:4, shadow:4096, particles:1.6,  aniso:16, tufts:900, env:0.42, motes:true}
 };
 function detectQuality(){
   var ua=navigator.userAgent||"";
@@ -854,7 +884,7 @@ function detectQuality(){
   return mobile?"medium":"high";
 }
 var qualityLevel=detectQuality(), qualityManual=false;
-var composer=null, bloomPass=null, useComposer=false;
+var composer=null, bloomPass=null, gradePass=null, useComposer=false;
 var ALLTEX=[], tuftMesh=null, tuftTotal=0, motePoints=null, envTex=null;
 var shakeAmp=0, combatMood=0, sunCalm=null, sunHot=null;
 var fpsAcc=0, fpsFrames=0;
@@ -896,8 +926,8 @@ function makeTex(kind){
     x.globalAlpha=1;
   }
   if(kind==="panel"){
-    x.fillStyle="#dde2e8"; x.fillRect(0,0,256,256);
-    speckle(500,["#c9d1da","#eef1f5","#bcc6d1"],0.25,0.6,2,9);
+    x.fillStyle="#c7ced8"; x.fillRect(0,0,256,256);
+    speckle(700,["#aeb8c4","#dde3ea","#9aa6b4","#8a7a63"],0.25,0.65,2,9);
     x.strokeStyle="rgba(70,84,104,.55)"; x.lineWidth=2;
     for(i=0;i<=4;i++){
       x.beginPath(); x.moveTo(i*64,0); x.lineTo(i*64,256); x.stroke();
@@ -911,9 +941,21 @@ function makeTex(kind){
     }
     x.fillStyle="rgba(90,104,124,.16)";
     for(i=0;i<26;i++) x.fillRect(Math.random()*256,Math.random()*200,3,30+Math.random()*60);
+    /* rust weep + chipped paint + scratches: weathered military steel */
+    for(i=0;i<22;i++){
+      x.fillStyle="rgba(122,84,50,"+(0.12+Math.random()*0.25)+")";
+      var rx3=Math.random()*256;
+      x.fillRect(rx3,Math.random()*170,2+Math.random()*4,26+Math.random()*70);
+    }
+    speckle(260,["#6e6252","#4c545e","#7d6a52"],0.35,0.8,1,3.2);
+    x.strokeStyle="rgba(240,244,248,.5)"; x.lineWidth=1;
+    for(i=0;i<30;i++){
+      px=Math.random()*256; py=Math.random()*256;
+      x.beginPath(); x.moveTo(px,py); x.lineTo(px+rand(-26,26),py+rand(-6,6)); x.stroke();
+    }
   }else if(kind==="concrete"){
-    x.fillStyle="#d3d7dc"; x.fillRect(0,0,256,256);
-    speckle(1600,["#bcc2c9","#e6eaee","#a9b0b9","#c8cdd4"],0.3,0.7,1,5);
+    x.fillStyle="#bcc0c6"; x.fillRect(0,0,256,256);
+    speckle(1900,["#a4abb4","#d2d7dc","#929aa4","#a89a86"],0.3,0.75,1,5);
     x.strokeStyle="rgba(96,104,114,.5)"; x.lineWidth=1.6;
     for(i=0;i<7;i++){
       x.beginPath(); px=Math.random()*256; py=Math.random()*256; x.moveTo(px,py);
@@ -924,13 +966,43 @@ function makeTex(kind){
     x.strokeRect(1,1,254,254);
     x.beginPath(); x.moveTo(128,0); x.lineTo(128,256); x.stroke();
   }else if(kind==="camo"){
-    x.fillStyle="#7d8a5f"; x.fillRect(0,0,256,256);
-    speckle(90,["#55663f","#98a06b","#6b5a3e","#42502f","#a8ad7d"],0.75,1,14,42);
-    speckle(500,["#4c5c38","#8b9668"],0.3,0.6,2,7);
+    x.fillStyle="#6d7a52"; x.fillRect(0,0,256,256);
+    speckle(110,["#47563a","#87935f","#5c4c34","#36452c","#979c72"],0.8,1,14,42);
+    speckle(700,["#3e4c30","#7d8a5c","#54452f"],0.35,0.7,2,7);
   }else if(kind==="camoTint"){
-    x.fillStyle="#e3e7e0"; x.fillRect(0,0,256,256);
-    speckle(80,["#b9c2b2","#cdd4c4","#a7b39c","#d8dcc9"],0.8,1,16,44);
-    speckle(400,["#c2cabd","#eef0e8"],0.3,0.6,2,7);
+    x.fillStyle="#d5dbd0"; x.fillRect(0,0,256,256);
+    speckle(95,["#a7b39c","#bcc6ae","#8f9d84","#c8cdb4","#9a8a6e"],0.85,1,16,44);
+    speckle(550,["#aeb8a2","#e2e6da","#8a7a5e"],0.35,0.65,2,7);
+  }else if(kind==="foliage"){
+    /* leaf-cluster speckle, light so the leaf colour tints it */
+    x.fillStyle="#a9b894"; x.fillRect(0,0,256,256);
+    speckle(1500,["#77875e","#c2cfa6","#5c6e48","#93a578","#d4ddba"],0.55,0.95,2.5,7);
+    speckle(500,["#46543a","#e2e8cc"],0.4,0.8,1,3);
+  }else if(kind==="bark"){
+    x.fillStyle="#8a7358"; x.fillRect(0,0,256,256);
+    for(i=0;i<130;i++){
+      x.strokeStyle=Math.random()<0.55?"rgba(70,52,36,.65)":"rgba(168,144,112,.6)";
+      x.lineWidth=rand(1.5,4);
+      px=Math.random()*256;
+      x.beginPath(); x.moveTo(px,-6);
+      x.bezierCurveTo(px+rand(-9,9),80,px+rand(-9,9),170,px+rand(-7,7),262);
+      x.stroke();
+    }
+    speckle(350,["#5c4630","#a89070"],0.3,0.6,1,4);
+  }else if(kind==="rock"){
+    x.fillStyle="#b4b8bc"; x.fillRect(0,0,256,256);
+    for(i=0;i<26;i++){ /* strata bands */
+      x.fillStyle=Math.random()<0.5?"rgba(120,126,132,.4)":"rgba(210,214,218,.4)";
+      x.fillRect(0,Math.random()*256,256,rand(3,13));
+    }
+    speckle(1300,["#929aa2","#ccd0d4","#7d858e","#a89a88"],0.35,0.75,1.5,6);
+    x.strokeStyle="rgba(70,76,84,.55)"; x.lineWidth=1.4;
+    for(i=0;i<16;i++){
+      px=Math.random()*256; py=Math.random()*256;
+      x.beginPath(); x.moveTo(px,py);
+      for(var j2=0;j2<5;j2++){ px+=rand(-30,30); py+=rand(6,36); x.lineTo(px,py); }
+      x.stroke();
+    }
   }else if(kind==="hazard"){
     x.fillStyle="#f2b83b"; x.fillRect(0,0,256,256);
     x.fillStyle="#23272e";
@@ -983,7 +1055,9 @@ function M(color,rough,metal,emissive,ei,tex){
   var m=new THREE.MeshStandardMaterial({color:color,
     roughness:(rough==null?0.65:rough),metalness:(metal==null?0.08:metal)});
   if(tex){ m.map=makeTex(tex); m.bumpMap=m.map;
-    m.bumpScale=(tex==="hazard"||tex==="tread")?0.22:((tex==="camo"||tex==="camoTint")?0.07:0.13); }
+    m.bumpScale=(tex==="hazard"||tex==="tread"||tex==="rock"||tex==="bark")?0.26:
+      ((tex==="camo"||tex==="camoTint"||tex==="foliage")?0.12:0.18); }
+  m.envMapIntensity=0.32+(metal==null?0.08:metal)*0.95;
   if(emissive){ m.emissive=new THREE.Color(emissive); m.emissiveIntensity=ei||0.7; }
   MATCACHE[key]=m;
   return m;
@@ -1013,10 +1087,11 @@ function sph(p,r,x,y,z,mat,w,h){
     function(){return new THREE.SphereGeometry(r,w||16,h||12);}),mat);
   m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; p.add(m); return m; }
 function teamCol(side){
-  if(side==="me")  return {main:0x17bfa9,dark:0x0b6e60,light:0x2ad4bc,accent:0x5eead4};
-  if(side==="foe2") return {main:0x8b5cf6,dark:0x5b21b6,light:0xa78bfa,accent:0xd8b4fe};
-  if(side==="foe3") return {main:0xf59e0b,dark:0xb45309,light:0xfbbf24,accent:0xfde68a};
-  return {main:0xd63c2c,dark:0x8c2418,light:0xf0603f,accent:0xff9a7a};
+  /* deep military paint, still unmistakable per side */
+  if(side==="me")  return {main:0x12907c,dark:0x0a5c4e,light:0x1fbfa4,accent:0x5eead4};
+  if(side==="foe2") return {main:0x7446c9,dark:0x4c2396,light:0x9778e0,accent:0xd8b4fe};
+  if(side==="foe3") return {main:0xd98a10,dark:0x9a5c08,light:0xe8a83a,accent:0xfde68a};
+  return {main:0xbc3226,dark:0x7c1e14,light:0xd84f36,accent:0xff9a7a};
 }
 function makeSoftTex(){
   var c=document.createElement("canvas"); c.width=c.height=128;
@@ -1082,6 +1157,28 @@ function groundTexture(pal){
     x.fillStyle=pal.pebble[Math.floor(Math.random()*pal.pebble.length)];
     x.fillRect(Math.random()*2048,Math.random()*2048,3,3);
   }
+  /* stones with a lit top and shadow side, dry cracks, worn soil */
+  for(var st=0;st<900;st++){
+    var stx=Math.random()*2048, sty=Math.random()*2048, sts=rand(3,9);
+    x.fillStyle="rgba(30,26,20,.35)";
+    x.beginPath(); x.ellipse(stx+sts*0.35,sty+sts*0.45,sts,sts*0.55,0,0,7); x.fill();
+    x.fillStyle=pal.pebble[Math.floor(Math.random()*pal.pebble.length)];
+    x.beginPath(); x.ellipse(stx,sty,sts,sts*0.62,rand(0,3),0,7); x.fill();
+  }
+  x.strokeStyle="rgba(52,44,32,.4)"; x.lineWidth=2;
+  for(var cr=0;cr<120;cr++){
+    var crx=Math.random()*2048, cry=Math.random()*2048, cra=Math.random()*Math.PI*2;
+    x.beginPath(); x.moveTo(crx,cry);
+    for(var cs=0;cs<5;cs++){ cra+=rand(-0.6,0.6); crx+=Math.cos(cra)*rand(16,44); cry+=Math.sin(cra)*rand(16,44); x.lineTo(crx,cry); }
+    x.stroke();
+  }
+  for(var wp=0;wp<170;wp++){
+    x.fillStyle=pal.dirt[Math.floor(Math.random()*pal.dirt.length)];
+    x.globalAlpha=0.08+Math.random()*0.16;
+    var ws=rand(26,95);
+    x.beginPath(); x.ellipse(Math.random()*2048,Math.random()*2048,ws,ws*0.5,rand(0,3),0,7); x.fill();
+  }
+  x.globalAlpha=1;
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;
   t.repeat.set(Math.max(6,Math.round(WORLD.w/13)),Math.max(4,Math.round(WORLD.d/11.3)));
@@ -1106,12 +1203,36 @@ function roadTexture(repeatX,pal){
   x.fillRect(0,3,256,4); x.fillRect(0,121,256,4);
   x.fillStyle=pal.dash;
   x.fillRect(18,60,86,8); /* center dash */
+  /* potholes and cracks in the dirt track */
+  for(var ph=0;ph<26;ph++){
+    x.fillStyle="rgba(58,46,32,.4)";
+    x.beginPath();
+    x.ellipse(Math.random()*256,rand(16,112),rand(4,13),rand(2.5,6),0,0,7);
+    x.fill();
+  }
+  x.strokeStyle="rgba(64,52,38,.45)"; x.lineWidth=1.4;
+  for(var rc=0;rc<18;rc++){
+    var rcx=Math.random()*256, rcy=rand(10,118);
+    x.beginPath(); x.moveTo(rcx,rcy);
+    x.lineTo(rcx+rand(-22,22),rcy+rand(-9,9));
+    x.lineTo(rcx+rand(-34,34),rcy+rand(-13,13));
+    x.stroke();
+  }
   x.globalAlpha=1;
   x.setTransform(1,0,0,1,0,0);
   for(var g=0;g<2600;g++){
     x.fillStyle=Math.random()<0.5?"rgba(230,220,195,.28)":"rgba(70,58,40,.28)";
     x.fillRect(Math.random()*512,Math.random()*256,2.4,2.4);
   }
+  /* feather the track edges so it melts into the terrain */
+  x.globalCompositeOperation="destination-out";
+  var fadeT=x.createLinearGradient(0,0,0,44);
+  fadeT.addColorStop(0,"rgba(0,0,0,1)"); fadeT.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle=fadeT; x.fillRect(0,0,512,44);
+  var fadeB=x.createLinearGradient(0,256,0,212);
+  fadeB.addColorStop(0,"rgba(0,0,0,1)"); fadeB.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle=fadeB; x.fillRect(0,212,512,44);
+  x.globalCompositeOperation="source-over";
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(repeatX,1);
   t.anisotropy=QUALITY[qualityLevel].aniso;
@@ -1172,10 +1293,12 @@ function waterMaterial(deep,shallow,spark){
       " float w1=sin(vUv.x*34.0+uTime*1.7)*sin(vUv.y*29.0-uTime*1.3);"+
       " float w2=sin(r*26.0-uTime*2.6);"+
       " float w3=sin((vUv.x+vUv.y)*52.0-uTime*2.2);"+
-      " vec3 c=mix(uDeep,uShallow,0.5+0.28*w1+0.18*w2);"+
-      " c+=uSpark*pow(max(w3,0.0),6.0)*0.55;"+
-      " c+=uSpark*pow(max(w1*w2,0.0),3.0)*0.3;"+
-      " float a=0.93*smoothstep(1.0,0.86,r);"+
+      " vec3 c=mix(uDeep,uShallow,0.42+0.28*w1+0.18*w2);"+
+      " c+=uSpark*pow(max(w3,0.0),7.0)*0.85;"+
+      " c+=uSpark*pow(max(w1*w2,0.0),3.0)*0.4;"+
+      " float foam=smoothstep(0.8,0.97,r)*(0.45+0.4*sin(r*44.0-uTime*2.2));"+
+      " c=mix(c,vec3(0.92,0.97,1.0),clamp(foam,0.0,0.65));"+
+      " float a=0.95*smoothstep(1.0,0.86,r);"+
       " gl_FragColor=vec4(c,a); }"
   });
   mapDisposables.push(mat);
@@ -1232,7 +1355,10 @@ function buildTerrain(){
   if(sunLight){ sunLight.color.set(MAP.sunCol); sunLight.intensity=MAP.sunI; }
   if(hemiLight){ hemiLight.color.set(MAP.hemiSky); hemiLight.groundColor.set(MAP.hemiGround); }
   if(fillLight) fillLight.color.set(MAP.fill);
-  cloudMats.forEach(function(m){ m.color.set(MAP.cloud); m.opacity=m.userData.baseOp*MAP.cloudOp; });
+  cloudMats.forEach(function(m){
+    m.color.set(MAP.cloud).multiplyScalar(m.userData.tint||1);
+    m.opacity=m.userData.baseOp*MAP.cloudOp;
+  });
 
   /* ground */
   var groundTex=own(groundTexture(MAP.ground));
@@ -1248,9 +1374,10 @@ function buildTerrain(){
   function addRoad(len,wid,cx,cz,ang,rep){
     var tex=own(roadTexture(rep,MAP.road));
     var m=new THREE.Mesh(own(new THREE.PlaneGeometry(len,wid)),
-      stdMat({map:tex,bumpMap:tex,bumpScale:0.1,roughness:1,metalness:0}));
+      stdMat({map:tex,bumpMap:tex,bumpScale:0.14,roughness:1,metalness:0,
+        transparent:true,depthWrite:false}));
     m.rotation.x=-Math.PI/2; m.rotation.z=-ang;
-    m.position.set(cx,0.03,cz); m.receiveShadow=true; mapGroup.add(m);
+    m.position.set(cx,0.03,cz); m.receiveShadow=true; m.renderOrder=1; mapGroup.add(m);
   }
   var roadSegs=[];
   if(players===2){
@@ -1305,18 +1432,36 @@ function buildTerrain(){
   }
   function rotOff(ox,oz,ry){ return {x:ox*Math.cos(ry)+oz*Math.sin(ry), z:-ox*Math.sin(ry)+oz*Math.cos(ry)}; }
 
-  var mMat=stdMat({color:MAP.mountain,roughness:0.95,flatShading:true});
+  var rockTex=makeTex("rock"), foliageTex=makeTex("foliage"), barkTex=makeTex("bark");
+  var mMat=stdMat({color:MAP.mountain,roughness:0.97,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.5});
   var capMat=mapId==="volcano"
-    ? stdMat({color:0x8a3416,roughness:0.8,flatShading:true,emissive:0xff5a1a,emissiveIntensity:0.85})
-    : stdMat({color:MAP.cap,roughness:0.85,flatShading:true});
-  var hillMat=stdMat({color:MAP.hill,roughness:1,flatShading:true});
+    ? stdMat({color:0x8a3416,roughness:0.8,flatShading:true,emissive:0xff5a1a,emissiveIntensity:0.85,map:rockTex,bumpMap:rockTex,bumpScale:0.4})
+    : stdMat({color:MAP.cap,roughness:0.82,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.3});
+  var hillMat=stdMat({color:MAP.hill,roughness:1,flatShading:true,
+    map:mapId==="valley"?foliageTex:rockTex,bumpMap:mapId==="valley"?foliageTex:rockTex,bumpScale:0.35});
+  /* jittered rock silhouette instead of a perfect cone */
+  function rockyGeo(geo2,amt){
+    var pos=geo2.attributes.position;
+    for(var vi=0;vi<pos.count;vi++){
+      var vx=pos.getX(vi), vy=pos.getY(vi), vz=pos.getZ(vi);
+      var ang=Math.atan2(vz,vx);
+      var n=Math.sin(ang*3.1+vy*0.32)*0.55+Math.sin(ang*7.3-vy*0.21)*0.3+Math.sin(ang*13.7+vy*0.53)*0.15;
+      var rr=1+n*amt;
+      pos.setX(vi,vx*rr); pos.setZ(vi,vz*rr);
+    }
+    geo2.computeVertexNormals();
+    return geo2;
+  }
   function mountain(mx,mz,mh,mr){
     if(mapId==="desert"){ /* flat-topped mesa */
-      decorAdd(mMat,new THREE.CylinderGeometry(mr*0.55,mr,mh,7),mx,mh/2-1,mz,0,rand(0,3),0);
-      decorAdd(capMat,new THREE.CylinderGeometry(mr*0.58,mr*0.58,0.8,7),mx,mh-0.9,mz,0,rand(0,3),0);
+      decorAdd(mMat,rockyGeo(new THREE.CylinderGeometry(mr*0.55,mr,mh,11,3),0.16),mx,mh/2-1,mz,0,rand(0,3),0);
+      decorAdd(capMat,rockyGeo(new THREE.CylinderGeometry(mr*0.58,mr*0.58,0.8,11),0.1),mx,mh-0.9,mz,0,rand(0,3),0);
     }else{
-      decorAdd(mMat,new THREE.ConeGeometry(mr,mh,6),mx,mh/2-1,mz,0,rand(0,3),0);
-      decorAdd(capMat,new THREE.ConeGeometry(mr*0.36,mh*0.34,6),mx,mh-mh*0.17-1,mz,0,rand(0,3),0);
+      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr,mh,11,4),0.2),mx,mh/2-1,mz,0,rand(0,3),0);
+      decorAdd(capMat,rockyGeo(new THREE.ConeGeometry(mr*0.38,mh*0.36,10,2),0.16),mx,mh-mh*0.18-1,mz,0,rand(0,3),0);
+      /* a shoulder peak so the range reads as real ridges */
+      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr*0.62,mh*0.66,9,3),0.2),
+        mx+mr*0.72,mh*0.33-1,mz+rand(-3,3),0,rand(0,3),0);
     }
   }
   for(var i=0;i<11;i++)
@@ -1337,12 +1482,14 @@ function buildTerrain(){
     decorAdd(hillMat,new THREE.SphereGeometry(1,10,7),hx,-hr*0.16,hz,0,rand(0,3),0,hr,hr*0.34,hr*0.8);
   }
 
-  var trunkMat=stdMat({color:MAP.trunk,roughness:0.9,flatShading:true});
-  var rockMat=stdMat({color:MAP.rock,roughness:0.95,flatShading:true});
-  var leafMats=MAP.leaves.map(function(c){ return stdMat({color:c,roughness:0.9,flatShading:true}); });
+  var trunkMat=stdMat({color:MAP.trunk,roughness:0.95,flatShading:true,map:barkTex,bumpMap:barkTex,bumpScale:0.3});
+  var rockMat=stdMat({color:MAP.rock,roughness:0.97,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.4});
+  var leafMats=MAP.leaves.map(function(c){
+    return stdMat({color:c,roughness:0.95,flatShading:true,map:foliageTex,bumpMap:foliageTex,bumpScale:0.32});
+  });
   var snowMat=stdMat({color:0xf4f8fc,roughness:0.85,flatShading:true});
-  var cactusMat=stdMat({color:0x3e7d4a,roughness:0.85,flatShading:true});
-  var palmMat=stdMat({color:0x4d9a52,roughness:0.9,flatShading:true,side:THREE.DoubleSide});
+  var cactusMat=stdMat({color:0x356e40,roughness:0.9,flatShading:true,map:foliageTex,bumpMap:foliageTex,bumpScale:0.2});
+  var palmMat=stdMat({color:0x3f8547,roughness:0.95,flatShading:true,side:THREE.DoubleSide,map:foliageTex,bumpMap:foliageTex,bumpScale:0.25});
   var iceMat=stdMat({color:0xbfe0f2,roughness:0.25,metalness:0.05,flatShading:true,
     emissive:0x6fb6dd,emissiveIntensity:0.18,transparent:true,opacity:0.92});
   var emberRockMat=stdMat({color:0x6b3a26,roughness:0.9,flatShading:true,
@@ -1544,6 +1691,29 @@ function buildTerrain(){
     }
   });
 
+  /* old battle scars: scorch marks and crater rims across no-man's-land */
+  var scorchMat=own(new THREE.MeshBasicMaterial({color:0x171310,transparent:true,opacity:0.26,depthWrite:false}));
+  scorchMat.userData.noCast=true;
+  var craterMat=stdMat({color:mapId==="snow"?0xbccddd:0x6b5a44,roughness:1,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.3});
+  craterMat.userData.noCast=true;
+  for(var cri=0;cri<30;cri++){
+    var crx2=rand(-WORLD.w/2+4,WORLD.w/2-4), crz2=rand(-WORLD.d/2+4,WORLD.d/2-4);
+    var nearBase2=false;
+    anchors.forEach(function(a){ if(dist2(crx2,crz2,a[0],a[1])<17*17) nearBase2=true; });
+    if(nearBase2) continue;
+    var inFeat=false;
+    blockers.forEach(function(bl){ if(dist2(crx2,crz2,bl.x,bl.z)<Math.pow(bl.r+1,2)) inFeat=true; });
+    if(inFeat) continue;
+    var crr=rand(0.9,2.3);
+    decorAdd(scorchMat,new THREE.CircleGeometry(1,20),crx2,0.035,crz2,
+      -Math.PI/2,0,rand(0,3),crr*rand(1.15,1.6),crr,1);
+    decorAdd(craterMat,new THREE.RingGeometry(0.84,1,18),crx2,0.05,crz2,
+      -Math.PI/2,0,rand(0,3),crr,crr*rand(0.8,1),1);
+    if(Math.random()<0.6)
+      decorAdd(rockMat,new THREE.DodecahedronGeometry(1,0),
+        crx2+rand(-1,1)*crr,0.14,crz2+rand(-1,1)*crr,rand(0,3),rand(0,3),0,0.32,0.2,0.3);
+  }
+
   /* ---- terrain features: ponds, oasis, frozen lake, lava pools ---- */
   MAP.features.forEach(function(f){
     var rimCol=f.kind==="lava"?0x33261f:(f.kind==="ice"?0xeef4fa:0xd9c491);
@@ -1563,7 +1733,7 @@ function buildTerrain(){
       disc=new THREE.Mesh(own(new THREE.CircleGeometry(1,42)),lm2);
       disc.renderOrder=2;
     }else{
-      var wm=waterMaterial(0x1a5a74,0x3fa8c4,0xd8f4ff);
+      var wm=waterMaterial(0x0e4258,0x2b84a8,0xffe2b0);
       mapLife.waters.push(wm);
       disc=new THREE.Mesh(own(new THREE.CircleGeometry(1,42)),wm);
       disc.renderOrder=2;
@@ -1631,7 +1801,7 @@ function buildTerrain(){
   });
 
   /* instanced ground tufts (grass / dry shrubs / snow sparkles / ash) */
-  var tuftGeo=own(new THREE.ConeGeometry(0.34,0.95,5));
+  var tuftGeo=own(new THREE.ConeGeometry(0.23,1.2,5));
   var tuftCap=Math.min(1750,Math.round(900*MAP_AREA));
   var tuft=new THREE.InstancedMesh(tuftGeo,
     stdMat({color:0xffffff,roughness:0.95,flatShading:true}),tuftCap);
@@ -1651,9 +1821,9 @@ function buildTerrain(){
     for(var bj=0;bj<blockers.length;bj++)
       if(dist2(gx,gz,blockers[bj].x,blockers[bj].z)<blockers[bj].r*blockers[bj].r) inBlock=true;
     if(inBlock) continue;
-    dummy.position.set(gx,0.42,gz);
-    dummy.rotation.set(rand(-0.16,0.16),rand(0,3),rand(-0.16,0.16));
-    var gs=rand(0.7,1.7); dummy.scale.set(gs,gs,gs);
+    dummy.position.set(gx,0.5,gz);
+    dummy.rotation.set(rand(-0.2,0.2),rand(0,3),rand(-0.2,0.2));
+    var gs=rand(0.7,1.6); dummy.scale.set(gs*rand(0.75,1.15),gs*rand(1,1.85),gs*rand(0.75,1.15));
     dummy.updateMatrix();
     tuft.setMatrixAt(ti,dummy.matrix);
     tuftCol.setHSL(MAP.tuft[0]+Math.random()*0.04,MAP.tuft[1],MAP.tuft[2]+Math.random()*MAP.tuft[3]);
@@ -1930,7 +2100,7 @@ function initScene(){
     pmrem.dispose();
   }catch(e){ envTex=null; }
   sunCalm=new THREE.Color(MAP.sunCol); sunHot=new THREE.Color(MAP.sunHot);
-  camera=new THREE.PerspectiveCamera(48,1,0.5,520);
+  camera=new THREE.PerspectiveCamera(44,1,0.5,560);
   clock=new THREE.Clock();
   raycaster=new THREE.Raycaster();
   softTex=makeSoftTex();
@@ -1942,14 +2112,17 @@ function initScene(){
     uniforms:{top:{value:new THREE.Color(MAP.sky[0])},mid:{value:new THREE.Color(MAP.sky[1])},
       bot:{value:new THREE.Color(MAP.sky[2])},
       sunGlow:{value:new THREE.Color(MAP.sunHot)},
-      sunDir:{value:new THREE.Vector3(-0.49,0.79,0.38).normalize()}},
+      sunDir:{value:new THREE.Vector3(-0.66,0.55,0.4).normalize()}},
     vertexShader:"varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
     fragmentShader:"uniform vec3 top; uniform vec3 mid; uniform vec3 bot; uniform vec3 sunDir; uniform vec3 sunGlow; varying vec3 vP;"+
       "void main(){ vec3 d=normalize(vP); float h=d.y;"+
       " vec3 c=h>0.12?mix(mid,top,smoothstep(0.12,0.65,h)):mix(bot,mid,smoothstep(-0.08,0.12,h));"+
       " float s=max(dot(d,sunDir),0.0);"+
-      " c+=sunGlow*pow(s,16.0)*0.34;"+
-      " c+=mix(sunGlow,vec3(1.0),0.55)*pow(s,420.0)*2.6;"+
+      " c+=sunGlow*pow(s,3.0)*0.16;"+
+      " c+=sunGlow*pow(s,16.0)*0.5;"+
+      " c+=mix(sunGlow,vec3(1.0),0.55)*pow(s,420.0)*3.2;"+
+      " float horizonBand=smoothstep(0.22,-0.02,h)*0.22;"+
+      " c=mix(c,sunGlow,horizonBand*(0.35+0.65*pow(s,2.0)));"+
       " float dith=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)/255.0;"+
       " gl_FragColor=vec4(c+dith,1.0); }"
   });
@@ -1969,21 +2142,32 @@ function initScene(){
       sp.position.set(cj*rand(7,12)-puffs*4.5,rand(-2,2.5),rand(-4,4));
       cloud.add(sp);
     }
+    /* shaded underside so clouds have volume against the sunset */
+    for(var ck=0;ck<3;ck++){
+      var shMat=new THREE.SpriteMaterial({map:softTex,color:MAP.cloud,
+        transparent:true,opacity:rand(0.16,0.26),depthWrite:false,fog:false});
+      shMat.userData.baseOp=shMat.opacity; shMat.userData.tint=0.58; cloudMats.push(shMat);
+      var shSp=new THREE.Sprite(shMat);
+      var shSc=rand(22,38);
+      shSp.scale.set(shSc,shSc*0.34,1);
+      shSp.position.set(ck*rand(9,14)-puffs*3.4,-2.6,rand(-3,3));
+      cloud.add(shSp);
+    }
     cloud.position.set(rand(-190,190),rand(58,92),rand(-150,60));
     cloud.userData.speed=rand(0.7,1.6);
     scene.add(cloud); clouds.push(cloud);
   }
-  hemiLight=new THREE.HemisphereLight(MAP.hemiSky,MAP.hemiGround,0.82); scene.add(hemiLight);
+  hemiLight=new THREE.HemisphereLight(MAP.hemiSky,MAP.hemiGround,0.6); scene.add(hemiLight);
   var sun=new THREE.DirectionalLight(MAP.sunCol,MAP.sunI);
-  sun.position.set(-45,72,35); sun.castShadow=true;
+  sun.position.set(-62,52,38); sun.castShadow=true;
   sun.shadow.mapSize.set(QUALITY[qualityLevel].shadow,QUALITY[qualityLevel].shadow);
-  sun.shadow.camera.left=-52; sun.shadow.camera.right=52;
-  sun.shadow.camera.top=44; sun.shadow.camera.bottom=-44;
-  sun.shadow.camera.near=8; sun.shadow.camera.far=240;
-  sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03; sun.shadow.radius=2;
+  sun.shadow.camera.left=-58; sun.shadow.camera.right=58;
+  sun.shadow.camera.top=50; sun.shadow.camera.bottom=-50;
+  sun.shadow.camera.near=8; sun.shadow.camera.far=275;
+  sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.05; sun.shadow.radius=3;
   scene.add(sun); scene.add(sun.target);
   sunLight=sun;
-  fillLight=new THREE.DirectionalLight(MAP.fill,0.5);
+  fillLight=new THREE.DirectionalLight(MAP.fill,0.34);
   fillLight.position.set(55,38,-45); scene.add(fillLight);
   flashLight=new THREE.PointLight(0xffb36b,0,34,1.6); scene.add(flashLight);
 
@@ -1992,13 +2176,15 @@ function initScene(){
   window.addEventListener("resize",resize);
   applyQuality(qualityLevel,false);
 }
-/* HDR post-processing chain: scene -> bloom -> tone mapping / color space.
-   MSAA samples on the render target keep edges smooth through the chain. */
+/* HDR post-processing chain: scene -> bloom -> tone mapping / color space
+   -> cinematic grade (warm highlights, cool shadows, contrast, vignette,
+   film grain) for the poster look. MSAA samples on the render target keep
+   edges smooth through the chain. */
 function setupComposer(){
   if(composer){
     if(composer.renderTarget1) composer.renderTarget1.dispose();
     if(composer.renderTarget2) composer.renderTarget2.dispose();
-    composer=null; bloomPass=null;
+    composer=null; bloomPass=null; gradePass=null;
   }
   if(!THREE.EffectComposer||!THREE.UnrealBloomPass||!THREE.OutputPass) return;
   var stage=$("stage"), w=stage.clientWidth||800, h=stage.clientHeight||500;
@@ -2006,9 +2192,32 @@ function setupComposer(){
   var rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:q.samples});
   composer=new THREE.EffectComposer(renderer,rt);
   composer.addPass(new THREE.RenderPass(scene,camera));
-  bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(w,h),q.bloom||0.5,0.55,0.82);
+  bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(w,h),q.bloom||0.5,0.62,0.78);
   composer.addPass(bloomPass);
   composer.addPass(new THREE.OutputPass());
+  if(THREE.ShaderPass){
+    gradePass=new THREE.ShaderPass({
+      uniforms:{tDiffuse:{value:null},uTime:{value:0},uMood:{value:0}},
+      vertexShader:"varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+      fragmentShader:
+        "uniform sampler2D tDiffuse; uniform float uTime; uniform float uMood; varying vec2 vUv;"+
+        "float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }"+
+        "void main(){"+
+        " vec3 c=texture2D(tDiffuse,vUv).rgb;"+
+        " float luma=dot(c,vec3(0.2126,0.7152,0.0722));"+
+        " c=mix(vec3(luma),c,1.09);"+                       /* saturation */
+        " c=mix(c,c*c*(3.0-2.0*c),0.32);"+                  /* gentle S-curve */
+        " c+=vec3(0.055,0.022,-0.04)*smoothstep(0.42,1.0,luma);"+  /* warm highlights */
+        " c+=vec3(-0.016,0.008,0.042)*(1.0-smoothstep(0.0,0.46,luma));"+ /* cool shadows */
+        " c=c*0.97+vec3(0.016,0.012,0.008);"+               /* lifted warm blacks */
+        " float d=distance(vUv,vec2(0.5,0.46));"+
+        " c*=1.0-(0.26+0.09*uMood)*smoothstep(0.5,0.98,d);"+  /* vignette */
+        " float grain=hash(vUv*vec2(1920.0,1080.0)+fract(uTime)*371.0)-0.5;"+
+        " c+=grain*0.026*(0.65+0.5*uMood);"+
+        " gl_FragColor=vec4(clamp(c,0.0,1.0),1.0); }"
+    });
+    composer.addPass(gradePass);
+  }
 }
 function applyQuality(level,announce){
   qualityLevel=level;
@@ -2052,16 +2261,27 @@ function updateCamera(){
   cam.dist=clamp(cam.dist,26,CAM_MAX);
   var shx=0, shy=0;
   if(shakeAmp>0.004&&!reducedMotion){ shx=rand(-1,1)*shakeAmp; shy=rand(-1,1)*shakeAmp*0.6; }
-  camera.position.set(cam.x+shx, cam.dist*0.86+shy, cam.z+cam.dist*0.56);
+  camera.position.set(cam.x+shx, cam.dist*0.8+shy, cam.z+cam.dist*0.6);
   camera.lookAt(cam.x,0,cam.z-2);
   if(sunLight){
     var sx=Math.round(cam.x/2)*2, sz=Math.round(cam.z/2)*2;
-    sunLight.position.set(sx-46,74,sz+36);
+    sunLight.position.set(sx-62,52,sz+38);
     sunLight.target.position.set(sx,0,sz);
   }
 }
 
 /* ================= Models ================= */
+/* soft dark pool under a unit/building so it sits IN the terrain
+   (ambient occlusion feel) instead of floating on it */
+var contactMat=null;
+function contactShadow(w,d,opacity){
+  if(!contactMat) contactMat=new THREE.MeshBasicMaterial({map:softTex,color:0x0a0f08,
+    transparent:true,opacity:0.3,depthWrite:false});
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),contactMat);
+  m.rotation.x=-Math.PI/2; m.position.y=0.045; m.renderOrder=1;
+  if(opacity!=null){ m.material=contactMat.clone(); m.material.opacity=opacity; }
+  return m;
+}
 function hpBar(w){
   var g=new THREE.Group();
   var bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x101418,transparent:true,opacity:0.75,depthWrite:false}));
@@ -2596,22 +2816,71 @@ function unitModel(type,side){
   var col=teamCol(side), g=new THREE.Group();
   var main=M(col.main,0.45,0.35,null,0,"panel"), dark=M(0x2b3a52,0.5,0.55,null,0,"panel"),
       light=M(col.light,0.42,0.3,null,0,"panel");
-  if(type==="infantry"){
+  if(UNITS[type]&&UNITS[type].foot){
+    /* shared soldier body; weapon, headgear and kit tell the role apart */
+    var bulk=type==="bazooka"?1.14:(type==="sniper"?0.88:1);
     var legL=new THREE.Group(); legL.position.set(-0.17,0.62,0); g.add(legL);
     var legR=new THREE.Group(); legR.position.set(0.17,0.62,0); g.add(legR);
     box(legL,0.24,0.62,0.28,0,-0.31,0,M(0xffffff,0.88,0,null,0,"camo"));
     box(legR,0.24,0.62,0.28,0,-0.31,0,M(0xffffff,0.88,0,null,0,"camo"));
-    rbox(g,0.66,0.72,0.42,0,0.98,0,main,0.1);
+    rbox(g,0.66*bulk,0.72,0.42,0,0.98,0,main,0.1);
     box(g,0.5,0.55,0.24,0,1.02,-0.34,M(0xd8dcc9,0.88,0,null,0,"camo"));
     sph(g,0.27,0,1.62,0,M(0xe8b48c,0.7,0),14,10);
-    var helm=sph(g,0.32,0,1.72,0,dark,14,10); helm.scale.y=0.72;
-    var armR=new THREE.Group(); armR.position.set(0.42,1.24,0); g.add(armR);
+    var armR=new THREE.Group(); armR.position.set(0.42*bulk,1.24,0); g.add(armR);
     box(armR,0.2,0.55,0.22,0,-0.24,0.08,main).rotation.x=-0.7;
-    box(g,0.13,0.18,0.95,0.3,1.18,0.45,dark);
-    cyl(g,0.045,0.045,0.4,0.3,1.22,1.05,steelBarrel(),8).rotation.x=Math.PI/2;
-    var armL=new THREE.Group(); armL.position.set(-0.42,1.24,0); g.add(armL);
+    var armL=new THREE.Group(); armL.position.set(-0.42*bulk,1.24,0); g.add(armL);
     box(armL,0.2,0.55,0.22,0,-0.26,0,main);
-    g.userData.limbs=[legL,legR,armL,armR]; g.userData.topY=2.25; g.userData.muzzle=new THREE.Vector3(0.3,1.22,1.3);
+    var olive=M(0x55663c,0.7,0.25,null,0,"panel"), orange=M(0xe86a1c,0.5,0.2,0xe86a1c,0.35);
+    if(type==="bazooka"){
+      var helmB=sph(g,0.32,0,1.72,0,main,14,10); helmB.scale.y=0.72;
+      box(g,0.16,0.09,0.62,0,1.93,0,orange);
+      /* big launch tube on the right shoulder, flared backblast cone */
+      var tube=cyl(g,0.17,0.17,1.85,0.36,1.66,0.05,olive,14); tube.rotation.x=Math.PI/2;
+      var flare=cone(g,0.3,0.5,0.36,1.66,-1.05,dark,14); flare.rotation.x=-Math.PI/2;
+      var rim=cyl(g,0.2,0.2,0.16,0.36,1.66,0.95,dark,14); rim.rotation.x=Math.PI/2;
+      var warhead=cone(g,0.13,0.42,0.36,1.66,1.12,orange,12); warhead.rotation.x=Math.PI/2;
+      box(g,0.08,0.22,0.3,0.36,1.92,0.55,dark);           /* sight */
+      box(g,0.1,0.3,0.14,0.36,1.38,0.35,dark);            /* grip */
+      [-0.18,0.14].forEach(function(x){                    /* spare rockets on the back */
+        cyl(g,0.09,0.09,0.85,x,1.35,-0.52,olive,10);
+        cone(g,0.09,0.26,x,1.9,-0.52,orange,10);
+      });
+      g.userData.muzzle=new THREE.Vector3(0.36,1.66,1.35);
+    }else if(type==="sniper"){
+      /* camo hood + cap instead of a helmet, cloak down the back */
+      var hood=sph(g,0.34,0,1.7,-0.04,M(0x4c5c38,0.9,0,null,0,"camo"),14,10); hood.scale.y=0.82;
+      cyl(g,0.3,0.32,0.12,0,1.88,0,M(0x3d4c2e,0.9,0),14);
+      box(g,0.4,0.06,0.34,0,1.84,0.34,M(0x3d4c2e,0.9,0));
+      var cloak=box(g,0.62,1.05,0.14,0,0.92,-0.42,M(0x4c5c38,0.92,0,null,0,"camo"));
+      cloak.rotation.x=0.16;
+      /* long rifle with scope and bipod */
+      box(g,0.11,0.16,1.45,0.3,1.2,0.5,dark);
+      cyl(g,0.04,0.04,1.15,0.3,1.25,1.65,steelBarrel(),8).rotation.x=Math.PI/2;
+      cyl(g,0.07,0.07,0.5,0.3,1.42,0.62,dark,10).rotation.x=Math.PI/2;
+      sph(g,0.06,0.3,1.42,0.9,M(0x9fd4ff,0.2,0.2,0x3d8bff,1.2),8,6);
+      [-0.14,0.14].forEach(function(dx){
+        var bipod=cyl(g,0.03,0.03,0.62,0.3+dx,0.92,1.45,steelBarrel(),6);
+        bipod.rotation.z=dx>0?-0.42:0.42; bipod.rotation.x=0.25;
+      });
+      box(g,0.1,0.24,0.4,0.3,1.08,-0.28,dark);            /* stock */
+      g.userData.muzzle=new THREE.Vector3(0.3,1.25,2.25);
+    }else if(type==="grenadier"){
+      var helmG=sph(g,0.32,0,1.72,0,dark,14,10); helmG.scale.y=0.72;
+      cyl(g,0.34,0.35,0.13,0,1.78,0,orange,16);           /* orange helmet band */
+      /* fat grenade launcher with a drum magazine */
+      var launcher=cyl(g,0.2,0.22,0.95,0.3,1.18,0.55,olive,14); launcher.rotation.x=Math.PI/2;
+      var muzzleRing=cyl(g,0.24,0.24,0.18,0.3,1.18,1.0,dark,14); muzzleRing.rotation.x=Math.PI/2;
+      var drum=cyl(g,0.27,0.27,0.2,0.3,0.88,0.42,dark,16); drum.rotation.z=Math.PI/2;
+      box(g,0.12,0.2,0.5,0.3,1.12,-0.05,dark);
+      sph(g,0.09,0.3,1.18,1.12,orange,10,8);              /* loaded grenade */
+      g.userData.muzzle=new THREE.Vector3(0.3,1.18,1.2);
+    }else{
+      var helm=sph(g,0.32,0,1.72,0,dark,14,10); helm.scale.y=0.72;
+      box(g,0.13,0.18,0.95,0.3,1.18,0.45,dark);
+      cyl(g,0.045,0.045,0.4,0.3,1.22,1.05,steelBarrel(),8).rotation.x=Math.PI/2;
+      g.userData.muzzle=new THREE.Vector3(0.3,1.22,1.3);
+    }
+    g.userData.limbs=[legL,legR,armL,armR]; g.userData.topY=2.25;
   }else if(type==="robot"){
     var rLegL=new THREE.Group(); rLegL.position.set(-0.3,0.85,0); g.add(rLegL);
     var rLegR=new THREE.Group(); rLegR.position.set(0.3,0.85,0); g.add(rLegR);
@@ -2788,17 +3057,33 @@ function unitModel(type,side){
   }
 
   /* ---- detail pass ---- */
-  if(type==="infantry"){
+  if(UNITS[type]&&UNITS[type].foot){
     var limbs=g.userData.limbs;
-    var vest=M(0x4c5c38,0.85,0,null,0,"camo");
+    var vestCol=type==="sniper"?0x3d4c2e:(type==="grenadier"?0x6b5636:0x4c5c38);
+    var vest=M(vestCol,0.85,0,null,0,"camo");
     box(g,0.6,0.64,0.18,0,1.02,0.27,vest);
-    [-0.19,0,0.19].forEach(function(x){ box(g,0.16,0.24,0.1,x,0.92,0.39,M(0x6b7a4a,0.85,0)); });
+    if(type==="grenadier"){
+      /* belt of grenades across the chest */
+      [-0.24,-0.08,0.08,0.24].forEach(function(x){
+        sph(g,0.1,x,1.06,0.4,M(0x55663c,0.6,0.3),10,8);
+        cyl(g,0.04,0.04,0.09,x,1.18,0.4,M(0xe86a1c,0.5,0.2,0xe86a1c,0.4),8);
+      });
+      [-0.16,0.16].forEach(function(x){
+        cyl(g,0.1,0.1,0.6,x,1.3,-0.5,M(0x55663c,0.7,0.25),10);
+        sph(g,0.1,x,1.62,-0.5,M(0xe86a1c,0.5,0.2,0xe86a1c,0.35),10,8);
+      });
+    }else if(type==="bazooka"){
+      box(g,0.34,0.2,0.08,0,1.14,0.39,M(0xe86a1c,0.5,0.2,0xe86a1c,0.3));
+      [-0.19,0.19].forEach(function(x){ box(g,0.16,0.24,0.1,x,0.88,0.39,M(0x6b7a4a,0.85,0)); });
+    }else{
+      [-0.19,0,0.19].forEach(function(x){ box(g,0.16,0.24,0.1,x,0.92,0.39,M(0x6b7a4a,0.85,0)); });
+    }
     box(g,0.68,0.14,0.46,0,0.66,0,M(0x333a2c,0.85,0));
     [-0.44,0.44].forEach(function(x){
       var padS=sph(g,0.21,x,1.36,0,main,10,8); padS.scale.set(1,0.72,1.15);
     });
-    cyl(g,0.37,0.39,0.08,0,1.76,0,dark,16);
-    box(g,0.14,0.1,0.6,0,1.94,0,main);
+    if(type!=="sniper") cyl(g,0.37,0.39,0.08,0,1.76,0,dark,16);
+    if(type==="infantry") box(g,0.14,0.1,0.6,0,1.94,0,main);
     box(g,0.42,0.15,0.12,0,1.66,0.24,M(0x14202e,0.25,0.3,0x3d8bff,0.35));
     [limbs[0],limbs[1]].forEach(function(leg){
       box(leg,0.27,0.16,0.46,0,-0.58,0.08,M(0x2c2418,0.9,0));
@@ -2806,10 +3091,12 @@ function unitModel(type,side){
     });
     sph(limbs[2],0.13,0,-0.56,0,M(0x333a2c,0.85,0),8,6);
     sph(limbs[3],0.13,0,-0.5,0.14,M(0x333a2c,0.85,0),8,6);
-    var mag=box(g,0.1,0.32,0.15,0.3,0.94,0.58,dark); mag.rotation.x=0.32;
-    box(g,0.07,0.14,0.2,0.3,1.36,0.52,dark);
-    box(g,0.11,0.2,0.34,0.3,1.12,-0.08,dark);
-    sph(g,0.07,0.3,1.22,1.02,M(0xffd968,0.3,0,0xffc93c,0.8),8,6);
+    if(type==="infantry"){
+      var mag=box(g,0.1,0.32,0.15,0.3,0.94,0.58,dark); mag.rotation.x=0.32;
+      box(g,0.07,0.14,0.2,0.3,1.36,0.52,dark);
+      box(g,0.11,0.2,0.34,0.3,1.12,-0.08,dark);
+      sph(g,0.07,0.3,1.22,1.02,M(0xffd968,0.3,0,0xffc93c,0.8),8,6);
+    }
   }else if(type==="robot"){
     var rl=g.userData.limbs;
     [rl[2],rl[3]].forEach(function(arm){
@@ -2871,15 +3158,21 @@ function steelBarrel(){ return M(0x93a7c2,0.3,0.8); }
 
 function oreModel(){
   var g=new THREE.Group();
-  var gold=M(0xf2b83b,0.28,0.8,0xb97e0e,0.4), gold2=M(0xffd968,0.24,0.85,0xd99a16,0.5);
-  var rock=M(0x7d7466,0.95,0);
-  var base=sph(g,1.05,0,0.18,0,rock,9,7); base.scale.y=0.4;
-  for(var i=0;i<6;i++){
-    var a=i/6*Math.PI*2+rand(-0.3,0.3), r=rand(0.15,0.75);
-    var c=cone(g,rand(0.28,0.48),rand(0.9,1.9),Math.cos(a)*r,rand(0.55,0.95),Math.sin(a)*r,
-      Math.random()<0.5?gold:gold2,6);
-    c.rotation.set(rand(-0.28,0.28),rand(0,3),rand(-0.28,0.28));
+  var gold=M(0xe8a81e,0.34,0.85,0x9a6408,0.35,"rock"), gold2=M(0xf6c94c,0.28,0.9,0xb97e0e,0.45,"rock");
+  var rock=M(0x6e6252,0.97,0,null,0,"rock");
+  var base=new THREE.Mesh(new THREE.DodecahedronGeometry(1.25,0),rock);
+  base.position.y=0.22; base.scale.set(1.25,0.42,1.1);
+  base.rotation.y=rand(0,3); base.castShadow=true; base.receiveShadow=true; g.add(base);
+  for(var i=0;i<9;i++){
+    var a=i/9*Math.PI*2+rand(-0.35,0.35), r=rand(0.1,0.85);
+    var nug=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(0.3,0.58),0),
+      Math.random()<0.5?gold:gold2);
+    nug.position.set(Math.cos(a)*r,rand(0.35,0.95),Math.sin(a)*r);
+    nug.scale.y=rand(0.75,1.5);
+    nug.rotation.set(rand(0,3),rand(0,3),rand(0,3));
+    nug.castShadow=true; nug.receiveShadow=true; g.add(nug);
   }
+  g.add(contactShadow(3.4,3.4,0.3));
   return g;
 }
 
@@ -2929,7 +3222,7 @@ function newGame(){
     baseUnit("truck",side,11,-6);
     baseUnit("infantry",side,4,-10);
     baseUnit("infantry",side,5.5,-9);
-    baseUnit("infantry",side,5,-11.5);
+    baseUnit("bazooka",side,5,-11.5);
   });
   /* ore (kept out of ponds, lava pools and building footprints) */
   var blockers=mapBlockers();
@@ -2995,6 +3288,7 @@ function spawnBuilding(type,side,x,z,instant){
   e.bar=hpBar(Math.max(2.6,def.fw*1.5));
   e.bar.position.set(0,(grp.userData.topY||4)+1.1,0); grp.add(e.bar);
   e.ring=selRing(Math.max(def.fw,def.fd)*WORLD.cell*0.62,0x5eead4); grp.add(e.ring);
+  grp.add(contactShadow(def.fw*WORLD.cell+2.6,def.fd*WORLD.cell+2.6,0.34));
   if(!instant){ grp.scale.set(0.2,0.05,0.2); e.grow=0; }
   G.buildings.push(e);
   return e;
@@ -3013,11 +3307,12 @@ function spawnUnit(type,side,x,z){
     cargo:0,harvestState:"idle",oreTarget:null,harvestT:0,homeRef:null,aggroT:rand(0,0.4),fly:!!def.fly,
     repairTarget:null,scanT:rand(0,0.7),holdT:0,
     path:null,pathI:0,pathGoal:null,repathT:0,dock:null,unloadT:0,stuckT:0,stuckCount:0,stuckX:x,stuckZ:z};
-  e.bar=hpBar(type==="infantry"?1.3:1.9);
+  e.bar=hpBar(def.foot?1.3:1.9);
   e.bar.position.set(0,(grp.userData.topY||2.2)+0.75,0); grp.add(e.bar);
   e.ring=selRing(def.radius+0.45,0x5eead4);
   if(e.fly) e.ring.position.y=-FLY_ALT+0.07;
   grp.add(e.ring);
+  if(!e.fly) grp.add(contactShadow((def.radius+0.85)*2,(def.radius+0.85)*2,def.foot?0.26:0.32));
   if(e.fly){ /* soft ground shadow so altitude reads at a glance */
     var blob=new THREE.Mesh(new THREE.PlaneGeometry(4.8,4.8),
       new THREE.MeshBasicMaterial({map:softTex,color:0x0a1408,transparent:true,opacity:0.32,depthWrite:false}));
@@ -3185,6 +3480,12 @@ function updateProduction(dt){
       eva(type==="heli"?"Aircraft ready":"Unit ready","unit",8000);
       if(type==="heli"){ G.stats.heli++;
         logMsg(G.stats.heli===1?"מסוק קרב ראשון באוויר! בחר אותו ושלח אותו לתקוף.":"מסוק קרב נוסף מוכן במנחת."); }
+      if((type==="bazooka"||type==="sniper"||type==="grenadier")&&!G["first_"+type]){
+        G["first_"+type]=true;
+        logMsg(type==="bazooka"?"חייל בזוקה ראשון מוכן — שלח אותו נגד טנקים ומסוקים!"
+          :type==="sniper"?"צלף ראשון מוכן — הוא מוריד חיילים מרחוק, שמור אותו מאחורי הקו."
+          :"חייל רימונים ראשון מוכן — פיצוץ אזורי נגד קבוצות, אבל לא נגד מסוקים.");
+      }
       readySound();
       refreshBuildGrid();
     }
@@ -3211,8 +3512,10 @@ function spawnParticles(x,y,z,opts){
 }
 function explosion(x,y,z,big){
   spawnParticles(x,y,z,{n:big?42:16,color:0xffa02c,speed:big?13:7,up:big?13:8,s0:1.1,s1:big?3.4:2,life:big?1.25:0.8,additive:true});
-  spawnParticles(x,y+0.5,z,{n:big?20:8,color:0x555c66,speed:big?6:3.5,up:big?9:6,s0:1.4,s1:big?4:2.6,life:1.7,grav:-1.5});
+  spawnParticles(x,y+0.5,z,{n:big?26:10,color:0x3d3a38,speed:big?5.5:3.2,up:big?10:6.5,s0:1.5,s1:big?4.6:3,life:big?2.4:1.8,grav:-1.8,grow:3});
   spawnParticles(x,y,z,{n:big?26:10,color:0xffe9a8,speed:big?17:10,up:big?15:10,s0:0.35,s1:0.8,life:0.55,additive:true});
+  /* dust and dirt kicked outward along the ground */
+  spawnParticles(x,0.5,z,{n:big?18:8,color:0xa68a64,speed:big?10:6,up:2.2,s0:1,s1:big?3.2:2.2,life:1.15,grav:1.2,grow:2.6});
   flashLight.position.set(x,y+2.5,z);
   flashLight.intensity=big?300:110;
   boomSound(big,x,z);
@@ -3311,30 +3614,58 @@ function checkWin(){
   });
   if(alive===0) gameOver(true);
 }
+/* what a target counts as for damage multipliers */
+function targetClass(t){
+  if(t.kind==="building") return "building";
+  if(t.fly) return "air";
+  var d=UNITS[t.type];
+  return d&&d.foot?"foot":"armor";
+}
+function dmgMult(vs,t){
+  if(!vs) return 1;
+  var m=vs[targetClass(t)];
+  return m==null?1:m;
+}
 function fireProjectile(from,target,dmg,splash,speed,arc){
   var start=new THREE.Vector3(from.x,from.kind==="building"?2.9:1.5,from.z);
   var m=from.group&&from.group.userData.muzzle;
   if(m){ start=m.clone(); from.group.localToWorld(start); }
-  var isRocket=from.type==="heli";
-  var mesh=new THREE.Mesh(new THREE.SphereGeometry(arc?0.34:(isRocket?0.25:0.17),10,8),
-    new THREE.MeshBasicMaterial({color:arc?0xffd968:(isRocket?0xffa02c:0xffe9a8)}));
+  var udef=from.kind==="unit"?UNITS[from.type]:null;
+  var kind=udef&&udef.proj?udef.proj:(arc?"missile":"bullet");
+  var isRocket=from.type==="heli"||kind==="rocket";
+  var psize=kind==="missile"?0.34:(isRocket?0.27:(kind==="grenade"?0.22:(kind==="sniper"?0.11:0.17)));
+  var pcol=kind==="missile"?0xffd968:(isRocket?0xffa02c:(kind==="grenade"?0x8fae4c:(kind==="sniper"?0xffffff:0xffe9a8)));
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(psize,10,8),
+    new THREE.MeshBasicMaterial({color:pcol}));
   mesh.position.copy(start); scene.add(mesh);
   var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffa02c,transparent:true,opacity:0.85,depthWrite:false}));
-  glow.scale.set(arc?2.4:1.15,arc?2.4:1.15,1); glow.position.copy(start); scene.add(glow);
+  var gsize=kind==="missile"?2.4:(isRocket?1.5:(kind==="grenade"?0.8:(kind==="sniper"?0.55:1.15)));
+  glow.scale.set(gsize,gsize,1); glow.position.copy(start); scene.add(glow);
+  var dist=Math.sqrt(dist2(start.x,start.z,target.x,target.z));
   projectiles.push({mesh:mesh,glow:glow,x:start.x,y:start.y,z:start.z,target:target,
     tx:target.x,tz:target.z,dmg:dmg,splash:splash||0,speed:speed||34,side:from.side,arc:!!arc,t:0,
-    sx:start.x,sy:start.y,sz:start.z,flight:arc?2.6:0,rocket:isRocket});
+    sx:start.x,sy:start.y,sz:start.z,kind:kind,vs:udef?udef.vs:null,
+    flight:kind==="grenade"?clamp(dist/15,0.5,1.05):(arc?2.6:0),
+    arcH:kind==="grenade"?2.6+dist*0.3:26,rocket:isRocket});
 }
 function updateProjectiles(dt){
   for(var i=projectiles.length-1;i>=0;i--){
     var p=projectiles[i];
     var done=false;
     if(p.arc){
+      /* grenades gently track their mark so a moving squad still gets hit */
+      if(p.kind==="grenade"&&p.target&&p.target.hp>0){
+        var track=Math.min(1,dt*2.4);
+        p.tx+=(p.target.x-p.tx)*track; p.tz+=(p.target.z-p.tz)*track;
+      }
       p.t+=dt/p.flight;
       var t=Math.min(p.t,1);
       p.x=p.sx+(p.tx-p.sx)*t; p.z=p.sz+(p.tz-p.sz)*t;
-      p.y=p.sy+(0.6-p.sy)*t+Math.sin(t*Math.PI)*26;
-      spawnParticles(p.x,p.y,p.z,{n:2,color:0xe8eef6,speed:0.6,up:0.4,s0:0.8,s1:1.5,life:0.8,grav:-0.5});
+      p.y=p.sy+(0.6-p.sy)*t+Math.sin(t*Math.PI)*(p.arcH||26);
+      if(p.kind!=="grenade")
+        spawnParticles(p.x,p.y,p.z,{n:2,color:0xe8eef6,speed:0.6,up:0.4,s0:0.8,s1:1.5,life:0.8,grav:-0.5});
+      else if(Math.random()<0.55)
+        spawnParticles(p.x,p.y,p.z,{n:1,color:0xd8dcc9,speed:0.3,up:0.2,s0:0.3,s1:0.6,life:0.35,grav:0});
       if(p.t>=1) done=true;
     }else{
       if(p.target&&p.target.hp>0){ p.tx=p.target.x; p.tz=p.target.z; }
@@ -3349,34 +3680,52 @@ function updateProjectiles(dt){
     p.glow.position.set(p.x,p.y,p.z);
     if(p.rocket&&!done)
       spawnParticles(p.x,p.y,p.z,{n:1,color:0xe8eef6,speed:0.5,up:0.3,s0:0.55,s1:1.0,life:0.45,grav:-0.4});
+    if(p.kind==="sniper"&&!done)
+      spawnParticles(p.x,p.y,p.z,{n:1,color:0xdff6ff,speed:0.15,up:0.1,s0:0.22,s1:0.45,life:0.16,grav:0});
     if(done){
       scene.remove(p.mesh); scene.remove(p.glow);
       projectiles.splice(i,1);
       if(p.splash>0){
         explosion(p.tx,p.target&&p.target.fly?FLY_ALT:1.2,p.tz,p.splash>5);
         var victims=G.units.concat(G.buildings).filter(function(e){
-          return e.hp>0 && e.side!==p.side && (!e.fly||p.arc||p.rocket||e===p.target) && dist2(e.x,e.z,p.tx,p.tz)<Math.pow(p.splash+e.radius,2);
+          return e.hp>0 && e.side!==p.side &&
+            (!e.fly||p.rocket||(p.arc&&p.kind!=="grenade")||e===p.target) &&
+            dist2(e.x,e.z,p.tx,p.tz)<Math.pow(p.splash+e.radius,2);
         });
         victims.forEach(function(v){
           var dd=Math.sqrt(dist2(v.x,v.z,p.tx,p.tz));
-          damage(v,p.dmg*(dd<p.splash*0.45?1:0.55),p.side);
+          damage(v,p.dmg*dmgMult(p.vs,v)*(dd<p.splash*0.45?1:0.55),p.side);
         });
       }else if(p.target&&p.target.hp>0){
-        spawnParticles(p.tx,1.3,p.tz,{n:5,color:0xffc93c,speed:4,up:4.5,s0:0.4,s1:0.95,life:0.45});
-        damage(p.target,p.dmg,p.side);
+        spawnParticles(p.tx,p.target.fly?FLY_ALT:1.3,p.tz,{n:5,color:0xffc93c,speed:4,up:4.5,s0:0.4,s1:0.95,life:0.45});
+        damage(p.target,p.dmg*dmgMult(p.vs,p.target),p.side);
       }
     }
   }
 }
 function nearestEnemy(e,maxDist,preferUnits){
-  var best=null,bd=maxDist*maxDist;
+  var best=null,bs=Infinity,maxD2=maxDist*maxDist;
+  var adef=e.kind==="unit"?UNITS[e.type]:null;
   var foes=G.units.concat(G.buildings);
   for(var i=0;i<foes.length;i++){
     var f=foes[i];
     if(f.side===e.side||f.hp<=0) continue;
+    if(adef&&adef.canAir===false&&f.fly) continue; /* grenades can't reach aircraft */
     var d=dist2(e.x,e.z,f.x,f.z);
-    var score=d*(preferUnits&&f.kind==="building"?2.4:1);
-    if(score<bd){ bd=score; best=f; }
+    if(d>maxD2) continue;
+    var mult=preferUnits&&f.kind==="building"?2.4:1;
+    /* each soldier hunts what it is good against */
+    if(adef&&adef.prefer){
+      var cls=targetClass(f);
+      if(adef.prefer==="armor")
+        mult=(cls==="armor"||cls==="air")?0.42:(cls==="foot"?1.7:1.2);
+      else if(adef.prefer==="foot")
+        mult=cls==="foot"?0.38:(cls==="air"?0.85:(cls==="armor"?2.4:3));
+      else if(adef.prefer==="splash")
+        mult=cls==="foot"?0.55:(cls==="building"?0.75:1.35);
+    }
+    var score=d*mult;
+    if(score<bs){ bs=score; best=f; }
   }
   return best;
 }
@@ -3858,6 +4207,7 @@ function updateUnit(u,dt){
   else if(u.type==="truck" && u.tx==null && !u.target){ updateTruck(u,dt); }
   else{
     u.moving=false;
+    if(u.target&&u.target.fly&&def.canAir===false) u.target=null;
     /* acquire targets */
     u.aggroT-=dt;
     if((!u.target||u.target.hp<=0) && def.dmg>0){
@@ -3877,8 +4227,15 @@ function updateUnit(u,dt){
         moveToward(u,t.x,t.z,dt,def.range+t.radius*0.85);
       }else if(u.cooldown<=0){
         u.cooldown=def.cd*rand(0.9,1.12);
-        fireProjectile(u,t,def.dmg,def.splash||0,u.type==="infantry"?46:(u.type==="heli"?30:36),false);
+        fireProjectile(u,t,def.dmg,def.splash||0,
+          def.projSpeed||(u.type==="heli"?30:36),def.proj==="grenade");
         muzzleFlash(u);
+        if(u.type==="bazooka"){ /* backblast smoke behind the tube */
+          var bbX=u.x-Math.sin(u.faceY)*1.5, bbZ=u.z-Math.cos(u.faceY)*1.5;
+          spawnParticles(bbX,1.6,bbZ,{n:7,color:0xd8dee6,speed:2.6,up:1.2,s0:0.7,s1:1.7,life:0.7,grav:-0.6});
+          spawnParticles(u.x+Math.sin(u.faceY)*1.4,1.66,u.z+Math.cos(u.faceY)*1.4,
+            {n:4,color:0xffa02c,speed:2,up:0.6,s0:0.5,s1:1.1,life:0.3,additive:true});
+        }
         if(u.type==="heli") rocketSound(u.x,u.z); else shotSound(u.type,u.x,u.z);
         if(u.group.userData.turret) u.group.userData.turret.rotation.y=0;
       }
@@ -3908,6 +4265,16 @@ function updateUnit(u,dt){
     if(u.moving&&Math.random()<dt*5)
       spawnParticles(u.x+rand(-1.4,1.4),0.35,u.z+rand(-1.4,1.4),
         {n:1,color:0xcbb98a,speed:2.6,up:0.7,s0:0.8,s1:1.6,life:0.6,grav:-0.6});
+  }
+  /* dust trail behind moving vehicles, exhaust haze from the stacks */
+  if(u.moving&&!u.fly&&!def.foot&&qualityLevel!=="low"){
+    if(Math.random()<dt*7)
+      spawnParticles(u.x-Math.sin(u.faceY)*1.6+rand(-0.7,0.7),0.4,
+        u.z-Math.cos(u.faceY)*1.6+rand(-0.7,0.7),
+        {n:1,color:0xb49a72,speed:1.6,up:1.1,s0:0.7,s1:1.7,life:0.85,grav:-0.5,grow:2.4});
+    if((u.type==="tank"||u.type==="heavy"||u.type==="truck")&&Math.random()<dt*3)
+      spawnParticles(u.x-Math.sin(u.faceY)*1.4,1.7,u.z-Math.cos(u.faceY)*1.4,
+        {n:1,color:0x4c4c4c,speed:0.5,up:2.2,s0:0.35,s1:0.9,life:0.9,grav:-1.4,grow:2});
   }
   if(u.group.userData.turret && u.target && u.target.hp>0){
     var want=Math.atan2(u.target.x-u.x,u.target.z-u.z)-u.group.rotation.y;
@@ -4103,7 +4470,16 @@ function updateAI(dt,side){
       else if(hasBuilding(side,"helipad")&&r<0.28) mix="heli";
       else if(hasBuilding(side,"factory")&&r<0.72){
         mix=hasBuilding(side,"radar")&&r<0.38?"heavy":(r<0.55?"tank":"robot");
-      }else mix="infantry";
+      }else{
+        /* barracks mix: all four soldier types, leaning on bazookas
+           when the enemy fields tanks or helicopters */
+        var armorThreat=0;
+        G.units.forEach(function(u){
+          if(u.side!==side&&u.hp>0&&(u.type==="heli"||u.type==="tank"||u.type==="heavy")) armorThreat++;
+        });
+        var r2=Math.random(), bazChance=0.3+Math.min(0.3,armorThreat*0.045);
+        mix=r2<bazChance?"bazooka":(r2<bazChance+0.2?"grenadier":(r2<bazChance+0.36?"sniper":"infantry"));
+      }
       var udef=UNITS[mix];
       if(hasBuilding(side,udef.from)&&G.credits[side]>=udef.cost){
         G.credits[side]-=udef.cost;
@@ -4262,6 +4638,7 @@ function refreshBuildGrid(){
     var extra=it.cat==="building"&&def.power?(" · חשמל "+(def.power>0?"+":"")+def.power):"";
     btn.innerHTML="<span class=\"nm\">"+def.name+(isReady?" — מוכן! לחץ להצבה":"")+"</span>"+
       "<span class=\"ds\">"+def.desc+extra+"</span>"+
+      (def.role?"<span class=\"role\">"+def.role+"</span><br>":"")+
       "<span class=\"pr\">₪ "+def.cost.toLocaleString("he-IL")+"</span>"+
       (lock?"<span class=\"lock\">"+lock+"</span>":"")+
       "<span class=\"q\""+(q?" style=\"display:flex\"":"")+">"+q+"</span>"+
@@ -4373,9 +4750,10 @@ function drawMinimap(){
       x.closePath(); x.fill();
       x.strokeStyle="rgba(255,255,255,.85)"; x.lineWidth=1; x.stroke();
     }else{
-      x.beginPath(); x.arc(mx(u.x),mz(u.z),u.type==="truck"||u.type==="repair"?3:2.4,0,7); x.fill();
-      if(u.type==="repair"){
-        x.strokeStyle="rgba(255,255,255,.9)"; x.lineWidth=1;
+      var mr=u.type==="truck"||u.type==="repair"?3:(u.type==="sniper"?1.8:(u.type==="grenadier"?2.8:2.4));
+      x.beginPath(); x.arc(mx(u.x),mz(u.z),mr,0,7); x.fill();
+      if(u.type==="repair"||u.type==="bazooka"){
+        x.strokeStyle=u.type==="bazooka"?"rgba(255,160,44,.95)":"rgba(255,255,255,.9)"; x.lineWidth=1.2;
         x.beginPath(); x.arc(mx(u.x),mz(u.z),3.6,0,7); x.stroke();
       }
     }
@@ -4430,7 +4808,8 @@ function commandSelected(gp,attackMove){
       /* repair order: drive to the friendly and fix it */
       u.repairTarget=friendly; u.target=null; u.tx=null; u.tz=null;
       u.attackMove=false; u.holdT=0; u.path=null; u.pathGoal=null;
-    }else if(foe&&u.type!=="truck"&&u.type!=="repair"){
+    }else if(foe&&u.type!=="truck"&&u.type!=="repair"&&
+             !(foe.fly&&UNITS[u.type].canAir===false)){
       u.target=foe; u.tx=null; u.tz=null; u.attackMove=false;
     }else{
       u.target=null; u.attackMove=!!attackMove&&u.type!=="truck"&&u.type!=="repair";
@@ -4443,6 +4822,13 @@ function commandSelected(gp,attackMove){
   ackSound();
   var col=foe?0xff4747:((friendly&&hasRepair)?0x37d67a:0x5eead4);
   spawnParticles(gp.x,0.5,gp.z,{n:8,color:col,speed:2.4,up:2.6,s0:0.4,s1:0.8,life:0.5,grav:-1});
+  if(foe&&foe.fly&&G.selected.some(function(u){return u.type==="grenadier";})&&
+     !G.selected.some(function(u){return UNITS[u.type].dmg>0&&UNITS[u.type].canAir!==false;})){
+    hintMsg("חיילי רימונים לא פוגעים במסוקים — שלח חיילי בזוקה או רובה!");
+    setTimeout(function(){
+      if(!G.placement&&!G.superArm&&!G.attackMoveArm) hintMsg(null);
+    },2600);
+  }
   if(friendly&&hasRepair&&friendly.hp<friendly.maxHp)
     hintMsg("רכב התיקון בדרך לתקן");
   if(friendly&&hasRepair) setTimeout(function(){
@@ -4743,7 +5129,11 @@ function animate(){
   var moodTarget=(G&&G.started&&performance.now()-lastCombatAt<2600)?1:0;
   combatMood+=(moodTarget-combatMood)*Math.min(1,rawDt*1.6);
   if(sunLight&&sunCalm) sunLight.color.copy(sunCalm).lerp(sunHot,combatMood*0.55);
-  renderer.toneMappingExposure=(MAP?MAP.exposure:1.22)-combatMood*0.07;
+  renderer.toneMappingExposure=(MAP?MAP.exposure:1.14)-combatMood*0.06;
+  if(gradePass){
+    gradePass.uniforms.uTime.value=reducedMotion?0:t;
+    gradePass.uniforms.uMood.value=combatMood;
+  }
   shakeAmp*=Math.exp(-rawDt*5.5); if(shakeAmp<0.004) shakeAmp=0;
   updateMapLife(rawDt,t);
   /* FPS watchdog: step quality down if frames stay slow (unless the
