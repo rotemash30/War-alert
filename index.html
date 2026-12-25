@@ -238,6 +238,40 @@
     padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--muted)}
   #langRow button.sel{border-color:rgba(242,184,59,.65);
     background:rgba(242,184,59,.15);color:#ffd968}
+  /* ---------- campaign ---------- */
+  .modeRow{margin-bottom:13px}
+  .missionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .mbtn{text-align:start;background:#0d1626;border:2px solid rgba(120,150,200,.28);
+    border-radius:11px;padding:9px 11px;color:#fff;font-family:"Rubik",sans-serif;
+    transition:border-color .15s,box-shadow .15s}
+  .mbtn:hover{border-color:var(--teal)}
+  .mbtn.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 6px 20px rgba(242,184,59,.25)}
+  .mbtn .mn2{font-weight:800;font-size:14.5px;display:block;line-height:1.25}
+  .mbtn.sel .mn2{color:#ffd968}
+  .mbtn .mm{font-size:11.5px;color:var(--muted);display:block;margin-top:2px;font-weight:600}
+  .mbtn .done{color:#5eead4;font-weight:900}
+  .briefing{background:rgba(8,14,26,.55);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px 6px;margin-bottom:4px}
+  .briefing h2{font-family:"Rubik",sans-serif;font-size:16.5px;margin:0 0 7px;color:#ffd968}
+  .briefing p{font-size:14px;margin-bottom:9px}
+  .briefing .obj{color:#ffd968;font-weight:800}
+  .briefing .unl{color:#5eead4;font-weight:700;font-size:13.5px}
+  #objective{position:absolute;top:52px;left:10px;z-index:8;pointer-events:none;
+    max-width:min(430px,74%);font-weight:700;font-size:13px;line-height:1.45;color:#ffe9a8;
+    background:rgba(10,17,30,.9);border:1px solid rgba(242,184,59,.55);
+    padding:7px 13px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+    unicode-bidi:plaintext;text-align:start}
+  .menubtn{margin-top:9px}
+  .helpBtn[hidden],.startbtn[hidden]{display:none}
+  @media (max-width:860px){
+    .missionGrid{gap:7px}
+    .mbtn{padding:8px 9px}
+    .mbtn .mn2{font-size:13.5px}
+    .mbtn .mm{font-size:10.5px}
+    .briefing{padding:11px 13px 4px}
+    .briefing p{font-size:13px}
+    #objective{top:48px;left:6px;font-size:12px;max-width:76%;padding:6px 10px}
+  }
 </style>
 </head>
 <body>
@@ -259,6 +293,7 @@
     </div>
     <div id="alert"></div>
     <div id="hint"></div>
+    <div id="objective" hidden></div>
     <div id="boxSel"></div>
     <div id="selPanel">
       <div class="t" id="selTitle"></div>
@@ -309,6 +344,11 @@
       <div class="tag" data-i18n-html="heroTagHtml">Real-time strategy — <b>build a base, harvest gold, destroy the enemy</b></div>
     </div>
     <h1 class="sr-only" data-i18n="srTitle">War on Land — Real-Time Strategy</h1>
+    <div class="diff two modeRow" id="modeRow" role="group" data-i18n-aria="modeAria" aria-label="Game mode">
+      <button class="dbtn sel" data-mode="skirmish" data-i18n="modeSkirmish">Skirmish</button>
+      <button class="dbtn" data-mode="campaign" data-i18n="modeCampaign">Campaign</button>
+    </div>
+    <div id="skirmishOpts">
     <div class="qlabel" data-i18n="chooseMap">Choose a map</div>
     <div class="mapGrid" id="mapGrid" role="group" data-i18n-aria="chooseMap" aria-label="Choose a map"></div>
     <div class="optRow">
@@ -326,6 +366,12 @@
         <button class="dbtn sel" data-diff="normal" data-i18n="diff_normal">Normal</button>
         <button class="dbtn" data-diff="hard" data-i18n="diff_hard">Hard</button>
       </div>
+    </div>
+    </div>
+    <div id="campaignOpts" hidden>
+      <div class="qlabel" data-i18n="chooseMission">Choose a mission</div>
+      <div class="missionGrid" id="missionGrid" role="group" data-i18n-aria="chooseMission" aria-label="Choose a mission"></div>
+      <div class="briefing" id="briefing"></div>
     </div>
     <div class="optRow">
       <div class="qlabel" data-i18n="graphicsLabel">Graphics</div>
@@ -350,6 +396,7 @@
       <p data-i18n="about3">And new soldiers from the barracks: bazooka troopers who blow up tanks and helicopters, long-range snipers, and grenadiers with area damage.</p>
       <p data-i18n="about4">And the rivals are smarter: destroy their harvester truck when they are broke and they will sell base buildings to fund a new truck, rebuild factories and refineries you destroyed, guard their trucks — and hold the giant missile until there is a target worth it.</p>
       <p data-i18n="about5">And the maps grew again: the bases are far apart, each base has its own gold field near home — and rich gold in the center is worth fighting over.</p>
+      <p data-i18n="about6">And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos.</p>
       <h2 data-i18n="howTitle">How to play</h2>
       <ul class="how">
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
@@ -374,7 +421,9 @@
     <div class="bigresult" id="overIcon"></div>
     <h1 class="center" id="overTitle"></h1>
     <p class="center" id="overText"></p>
-    <button class="startbtn" id="againBtn" data-i18n="againBtn">New game</button>
+    <button class="startbtn" id="nextBtn" data-i18n="nextMission" hidden>Next mission</button>
+    <button class="startbtn" id="againBtn">New game</button>
+    <button class="helpBtn menubtn" id="menuBtn" data-i18n="backToMenu" hidden>Back to menu</button>
   </div>
 </div>
 
@@ -545,7 +594,56 @@ en:{
   overWinMany:"Every rival was eliminated — you are the last one left with buildings on {0}. The land is yours, Commander.",
   overWinOne:"All enemy buildings were destroyed. The land is yours.",
   overLose:"The enemy destroyed all your buildings. Next time: more turrets, a repair vehicle at home, and an army at home.",
-  overStats:" Battle time: {0} · Buildings built: {1} · Gold harvested: {2} · Enemies destroyed: {3}"
+  overStats:" Battle time: {0} · Buildings built: {1} · Gold harvested: {2} · Enemies destroyed: {3}",
+  modeAria:"Game mode", modeSkirmish:"Skirmish", modeCampaign:"Campaign",
+  chooseMission:"Choose a mission", missionLabel:"Mission {0}",
+  startMission:"Start Mission {0}", objectiveLabel:"Objective",
+  missionUnlocks:"New technology: {0}", lockedUntil:"Unlocks in Mission {0}",
+  superCampaignLocked:"Missile Launcher — unlocks in Mission {0}",
+  playersWord:"{0} players",
+  objProgressEarn:"{0} / {1} harvested", objProgressSurvive:"{0} left",
+  objProgressTargets:"Targets left: {0}", objProgressRivals:"Rivals left: {0}",
+  missionCompleteTitle:"Mission {0} complete!", missionFailedTitle:"Mission failed…",
+  missionFailedText:"The base has fallen, Commander. Next time: more turrets, a repair vehicle at home, and an army at home — then try the mission again.",
+  nextMission:"Next mission", replayMission:"Replay mission", backToMenu:"Back to menu",
+  missionStartLog:"Mission {0}: {1} — {2}",
+  missionWaveAlert:"Enemy reinforcements from {0} are heading your way! ({1} units)",
+  missionReinforceLog:"Reinforcements arrived! {0} units joined your army.",
+  missionReinforceCredits:"A supply convoy arrived: +{0} and {1} units!",
+  about6:"And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos.",
+  m1_name:"First Strike",
+  m1_brief:"The Reds have seized the Green Valley and its gold fields. Build a Robot Factory, raise tanks and robots, and drive them out. Your truck is already harvesting — keep the gold flowing.",
+  m1_obj:"Destroy every Red building.",
+  m1_outro:"The valley is ours again. But Red convoys were seen heading for the desert gold…",
+  m2_name:"Gold Rush",
+  m2_brief:"War runs on gold. The Golden Desert holds the richest fields on the continent — harvest $10,000 before the Reds push you out. New technology: the Helicopter Pad and the Attack Helicopter.",
+  m2_obj:"Harvest $10,000 in gold. Protect your base and trucks.",
+  m2_outro:"The war chest is full. Now the Reds are marching on the snowfield pass — and we will be waiting for them.",
+  m3_name:"Hold the Line",
+  m3_brief:"A Red armored column is coming through the Snowfield. You have turrets, a factory and brave soldiers — hold the pass for 8 minutes until their offensive breaks. New technology: Radar and the Heavy Tank.",
+  m3_obj:"Survive for 8:00. Do not lose your base.",
+  m3_outro:"The column broke against our line. But a new flag appeared on the horizon — the Purples have joined the war.",
+  m4_name:"Three-Way War",
+  m4_brief:"The Purples invaded the Green Valley while we fought in the snow. Now three armies fight for the valley — and the Purples and Reds will fight each other too. Use it.",
+  m4_obj:"Destroy every rival building. Last army standing wins.",
+  m4_outro:"Two rivals down. Their supply lines run through the desert — time to cut them.",
+  m5_name:"Cut the Supply",
+  m5_brief:"Red and Purple refineries and factories in the Golden Desert feed their whole war machine. You do not need their whole bases — destroy every enemy Refinery and Robot Factory and their armies starve.",
+  m5_obj:"Destroy all enemy Refineries and Robot Factories.",
+  m5_outro:"Their production is in ruins. In desperation, the enemy is building missile silos in the snow…",
+  m6_name:"Missile Winter",
+  m6_brief:"Enemy missile silos in the Snowfield can level our base from across the map. You now have the Missile Silo too — build one, spread your forces out, and destroy every enemy silo before the missiles decide the war.",
+  m6_obj:"Destroy all enemy Missile Silos.",
+  m6_outro:"The silos are silent. Every army left is converging on the volcano for the final battle.",
+  m7_name:"Ring of Fire",
+  m7_brief:"Four armies, one volcano. Reds, Purples and Oranges all claim the rich gold around the crater. A supply convoy will reach you mid-battle — hold on until it arrives, then crush them all.",
+  m7_obj:"Destroy every rival building.",
+  m7_outro:"Only the strongest remain around the crater. One last battle will decide who rules the land.",
+  m8_name:"Last Stand",
+  m8_brief:"This is it, Commander. Every rival has thrown everything into the volcano: silos, helicopters and heavy tanks. You have a full base and reinforcements on the way. Destroy them all and the land is yours.",
+  m8_obj:"Destroy every rival building. Win the war.",
+  m8_outro:"The volcano is quiet at last. The land is yours, Commander — campaign complete!"
+
 },
 he:{
   docTitle:"אסטרטגיה בלייב — בסיסים, רובוטים וטילים",
@@ -704,7 +802,56 @@ he:{
   overWinMany:"כל היריבים הודחו — אתה האחרון שנשאר עם מבנים על מפת {0}. השטח שלך, מפקד.",
   overWinOne:"כל מבני האויב הושמדו. השטח שלך.",
   overLose:"האויב השמיד את כל המבנים שלך. בפעם הבאה: עוד מגדלים, רכב תיקון בבית, וצבא בבית.",
-  overStats:" זמן קרב: {0} · מבנים שבנית: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}"
+  overStats:" זמן קרב: {0} · מבנים שבנית: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}",
+  modeAria:"מצב משחק", modeSkirmish:"קרב חופשי", modeCampaign:"קמפיין",
+  chooseMission:"בחירת משימה", missionLabel:"משימה {0}",
+  startMission:"התחל משימה {0}", objectiveLabel:"מטרה",
+  missionUnlocks:"טכנולוגיה חדשה: {0}", lockedUntil:"נפתח במשימה {0}",
+  superCampaignLocked:"משגר טילים — נפתח במשימה {0}",
+  playersWord:"{0} שחקנים",
+  objProgressEarn:"נקצר {0} מתוך {1}", objProgressSurvive:"נשארו {0}",
+  objProgressTargets:"מטרות שנותרו: {0}", objProgressRivals:"יריבים שנותרו: {0}",
+  missionCompleteTitle:"משימה {0} הושלמה!", missionFailedTitle:"המשימה נכשלה…",
+  missionFailedText:"הבסיס נפל, מפקד. בפעם הבאה: עוד מגדלי הגנה, רכב תיקון בבית וצבא בבית — ואז נסה את המשימה שוב.",
+  nextMission:"המשימה הבאה", replayMission:"שחק שוב את המשימה", backToMenu:"חזרה לתפריט",
+  missionStartLog:"משימה {0}: {1} — {2}",
+  missionWaveAlert:"תגבורת אויב מ{0} בדרך אליך! ({1} יחידות)",
+  missionReinforceLog:"הגיעה תגבורת! {0} יחידות הצטרפו לצבא שלך.",
+  missionReinforceCredits:"שיירת אספקה הגיעה: +{0} ו{1} יחידות!",
+  about6:"ועכשיו קמפיין מלא: שמונה משימות עם סיפור — מהמכה הראשונה בעמק הירוק, דרך בהלת זהב והגנה נואשת בשלג, ועד קרב של ארבעה צבאות סביב הר הגעש. טכנולוגיה חדשה נפתחת ככל שהקמפיין מתקדם: מסוקים, מכ״ם וטנקים כבדים, ואז משגרי טילים.",
+  m1_name:"המכה הראשונה",
+  m1_brief:"האדומים השתלטו על העמק הירוק ועל שדות הזהב שלו. בנה מפעל רובוטים, גייס טנקים ורובוטים וגרש אותם. המשאית שלך כבר קוצרת — שמור על זרימת הזהב.",
+  m1_obj:"השמד את כל מבני האדומים.",
+  m1_outro:"העמק שוב שלנו. אבל שיירות אדומות נראו בדרך לזהב של המדבר…",
+  m2_name:"בהלת הזהב",
+  m2_brief:"מלחמה רצה על זהב. במדבר הזהב נמצאים השדות העשירים ביבשת — קצור 10,000 $ לפני שהאדומים ידחקו אותך החוצה. טכנולוגיה חדשה: מנחת מסוקים ומסוק קרב.",
+  m2_obj:"קצור זהב בשווי 10,000 $. הגן על הבסיס ועל המשאיות.",
+  m2_outro:"קופת המלחמה מלאה. עכשיו האדומים צועדים למעבר בשדה השלג — ואנחנו נחכה להם שם.",
+  m3_name:"להחזיק את הקו",
+  m3_brief:"טור שריון אדום מתקרב דרך שדה השלג. יש לך מגדלי הגנה, מפעל וחיילים אמיצים — החזק את המעבר 8 דקות עד שהמתקפה שלהם תישבר. טכנולוגיה חדשה: מכ״ם וטנק כבד.",
+  m3_obj:"הישרד 8:00 דקות. אל תאבד את הבסיס.",
+  m3_outro:"הטור נשבר על הקו שלנו. אבל דגל חדש הופיע באופק — הסגולים הצטרפו למלחמה.",
+  m4_name:"מלחמת שלושה",
+  m4_brief:"הסגולים פלשו לעמק הירוק בזמן שנלחמנו בשלג. עכשיו שלושה צבאות נלחמים על העמק — והסגולים והאדומים יילחמו גם זה בזה. נצל את זה.",
+  m4_obj:"השמד את כל מבני היריבים. הצבא האחרון שנשאר מנצח.",
+  m4_outro:"שני יריבים נפלו. קווי האספקה שלהם עוברים במדבר — הגיע הזמן לחתוך אותם.",
+  m5_name:"לחתוך את האספקה",
+  m5_brief:"בתי הזיקוק והמפעלים של האדומים והסגולים במדבר הזהב מזינים את כל מכונת המלחמה שלהם. לא צריך את כל הבסיסים — השמד כל בית זיקוק ומפעל רובוטים של האויב, והצבאות שלהם ירעבו.",
+  m5_obj:"השמד את כל בתי הזיקוק ומפעלי הרובוטים של האויב.",
+  m5_outro:"הייצור שלהם בהריסות. מתוך ייאוש, האויב בונה משגרי טילים בשלג…",
+  m6_name:"חורף הטילים",
+  m6_brief:"משגרי הטילים של האויב בשדה השלג יכולים להרוס את הבסיס שלנו מהצד השני של המפה. עכשיו גם לך יש משגר טילים — בנה אחד, פזר את הכוחות, והשמד כל משגר של האויב לפני שהטילים יכריעו את המלחמה.",
+  m6_obj:"השמד את כל משגרי הטילים של האויב.",
+  m6_outro:"המשגרים שותקים. כל הצבאות שנשארו מתכנסים להר הגעש לקרב האחרון.",
+  m7_name:"טבעת האש",
+  m7_brief:"ארבעה צבאות, הר געש אחד. אדומים, סגולים וכתומים — כולם רוצים את הזהב העשיר סביב הלוע. שיירת אספקה תגיע אליך באמצע הקרב — החזק מעמד עד שהיא מגיעה, ואז מחץ את כולם.",
+  m7_obj:"השמד את כל מבני היריבים.",
+  m7_outro:"רק החזקים ביותר נשארו סביב הלוע. קרב אחד אחרון יכריע מי שולט בשטח.",
+  m8_name:"העמידה האחרונה",
+  m8_brief:"זהו זה, מפקד. כל יריב זרק הכול להר הגעש: משגרים, מסוקים וטנקים כבדים. לך יש בסיס מלא ותגבורת בדרך. השמד את כולם — והשטח שלך.",
+  m8_obj:"השמד את כל מבני היריבים. נצח במלחמה.",
+  m8_outro:"הר הגעש שקט סוף־סוף. השטח שלך, מפקד — הקמפיין הושלם!"
+
 }};
 /* i18n lookup. Never name a local variable or parameter `t` in a scope
    that also calls this — it shadows the function and crashes at runtime
@@ -764,6 +911,9 @@ function applyLang(l){
   var note=document.getElementById("mapNote");
   if(note&&typeof MAP!=="undefined") note.textContent=t("mapNote",MAP.name,players);
   if(typeof G!=="undefined"&&G){ refreshBuildGrid(); updateHUD(); updateSelPanel(); }
+  if(typeof renderCampaign==="function") renderCampaign();
+  if(typeof updateStartBtn==="function") updateStartBtn();
+  if(typeof updateObjectiveHUD==="function") updateObjectiveHUD();
 }
 
 window.addEventListener("error",function(e){
@@ -822,6 +972,85 @@ var DIFF = {
   hard:  {label:"קשה",  aiIncome:1.3,  waveEvery:52, waveBase:5, waveGrow:2, aiBuild:0.7}
 };
 var difficulty = "normal", soundOn = true, musicOn = true;
+
+/* ================= Campaign =================
+   Eight story missions across the four maps. Each mission fixes the
+   map, player count and difficulty, may lock late technology for
+   everyone (it unlocks as the campaign advances), pre-builds bases,
+   scripts enemy reinforcement waves and player supply events, and
+   sets its own objective: destroy all, harvest gold, survive, or
+   destroy specific enemy buildings. Progress (checkmarks) is kept
+   for the session; every mission stays selectable. */
+var mode="skirmish", campaignMission=0, campaignDone={};
+var CAMPAIGN=[
+  {id:"m1", map:"valley", players:2, diff:"easy",
+   credits:{me:3200,foe:2000}, aiWaveFirst:75,
+   lockB:["radar","helipad","silo"], lockU:["heavy","heli"], unlocks:[],
+   objective:{kind:"destroyAll"},
+   extra:{me:{units:[["robot",8,-8]]}}},
+  {id:"m2", map:"desert", players:2, diff:"easy",
+   credits:{me:3000,foe:2400}, aiWaveFirst:110,
+   lockB:["radar","silo"], lockU:["heavy"], unlocks:["helipad","heli"],
+   objective:{kind:"earn", amount:10000},
+   waves:[{at:150,side:"foe",units:["infantry","infantry","infantry","robot"]},
+          {at:300,side:"foe",units:["infantry","infantry","bazooka","robot","robot"]}]},
+  {id:"m3", map:"snow", players:2, diff:"normal",
+   credits:{me:3200,foe:4200}, aiPassiveWaves:true,
+   lockB:["silo"], lockU:[], unlocks:["radar","heavy"],
+   objective:{kind:"survive", seconds:480},
+   extra:{me:{buildings:[["factory",12,8],["power",-4,8],["turret",4,-11],["turret",12,-6]],
+              units:[["bazooka",6,-10],["bazooka",8,-12],["infantry",3,-12],
+                     ["infantry",9,6],["tank",10,4],["repair",2,4]]}},
+   waves:[{at:60,side:"foe",units:["infantry","infantry","infantry","infantry"]},
+          {at:150,side:"foe",units:["infantry","infantry","infantry","robot","robot"]},
+          {at:240,side:"foe",units:["bazooka","bazooka","tank","tank","infantry","infantry"]},
+          {at:330,side:"foe",units:["heli","heli","infantry","infantry","infantry"]},
+          {at:420,side:"foe",units:["heavy","tank","tank","bazooka","bazooka","infantry","infantry"]}]},
+  {id:"m4", map:"valley", players:3, diff:"normal",
+   credits:{me:3400,foe:2600,foe2:2600}, aiWaveFirst:70,
+   lockB:["silo"], lockU:[], unlocks:[],
+   objective:{kind:"destroyAll"},
+   extra:{me:{units:[["robot",8,-8],["infantry",6,-12]]}}},
+  {id:"m5", map:"desert", players:3, diff:"normal",
+   credits:{me:3800,foe:3000,foe2:3000}, aiWaveFirst:75,
+   lockB:["silo"], lockU:[], unlocks:[],
+   objective:{kind:"destroyTypes", types:["refinery","factory"]},
+   extra:{me:{buildings:[["factory",12,8]],
+              units:[["tank",10,4],["bazooka",6,-10]]},
+          foe:{buildings:[["factory",12,8],["turret",4,-11]]},
+          foe2:{buildings:[["factory",12,8],["turret",4,-11]]}}},
+  {id:"m6", map:"snow", players:3, diff:"normal",
+   credits:{me:4200,foe:3400,foe2:3400}, aiWaveFirst:80, siloDelay:170,
+   lockB:[], lockU:[], unlocks:["silo"],
+   objective:{kind:"destroyTypes", types:["silo"]},
+   extra:{me:{buildings:[["factory",12,8],["radar",-5,-7],["power",-4,8]],
+              units:[["tank",10,4],["bazooka",6,-10],["bazooka",8,-12]]},
+          foe:{buildings:[["radar",-5,-7],["silo",4,10],["power",-4,8]]},
+          foe2:{buildings:[["radar",-5,-7],["silo",4,10],["power",-4,8]]}}},
+  {id:"m7", map:"volcano", players:4, diff:"hard",
+   credits:{me:4200,foe:3100,foe2:3100,foe3:3100}, aiWaveFirst:70,
+   lockB:[], lockU:[], unlocks:[],
+   objective:{kind:"destroyAll"},
+   extra:{me:{buildings:[["factory",12,8],["turret",4,-11]],
+              units:[["tank",10,4],["bazooka",6,-10]]}},
+   events:[{at:300,credits:1500,units:["tank","tank","repair"]}]},
+  {id:"m8", map:"volcano", players:4, diff:"hard",
+   credits:{me:4600,foe:4600,foe2:4600,foe3:4600}, aiWaveFirst:65, siloDelay:200,
+   lockB:[], lockU:[], unlocks:[],
+   objective:{kind:"destroyAll"},
+   extra:{me:{buildings:[["factory",12,8],["radar",-5,-7],["helipad",-4,-14],
+                         ["power",-4,8],["turret",4,-11],["turret",12,-6]],
+              units:[["tank",10,4],["tank",11,7],["bazooka",6,-10],["bazooka",8,-12],
+                     ["heli",6,10],["repair",2,4]]},
+          foe:{buildings:[["radar",-5,-7],["silo",4,10],["power",-4,8]],
+               units:[["tank",10,4],["tank",11,7]]},
+          foe2:{buildings:[["factory",12,8],["helipad",-4,-14],["power",-4,8]]},
+          foe3:{buildings:[["turret",4,-11],["turret",12,-6]],
+                units:[["robot",8,-8],["robot",10,-6]]}},
+   waves:[{at:200,side:"foe",units:["tank","tank","bazooka","infantry","infantry"]},
+          {at:380,side:"foe2",units:["heli","heli","infantry","infantry"]}],
+   events:[{at:420,credits:2000,units:["heavy","tank","tank"]}]}
+];
 
 /* ================= Maps =================
    Four battlefields, each with its own biome, base layout, gold fields,
@@ -3699,12 +3928,18 @@ function newGame(){
     buildProgress:{infantry:0, vehicles:0, air:0},
     placement:null, attackMoveArm:false, superArm:false,
     alarmT:0, lastAlert:{}, log:[], eliminated:{}, lastRepairLog:-99,
-    ais:{},
+    ais:{}, mission:curMission(), missionFired:{},
     stats:{kills:0, earned:0, built:0, heli:0}
   };
+  if(G.mission&&G.mission.credits)
+    for(var cs in G.mission.credits) G.credits[cs]=G.mission.credits[cs];
   /* one AI brain per rival, waves staggered so they don't all land at once */
   aiSides().forEach(function(side,i){
-    G.ais[side]={timer:4+i*2.5, waveTimer:55+i*22, wave:0, buildIdx:0,
+    var waveFirst=G.mission
+      ?(G.mission.aiPassiveWaves?1e9
+        :(G.mission.aiWaveFirst!=null?G.mission.aiWaveFirst:55)+i*22)
+      :55+i*22;
+    G.ais[side]={timer:4+i*2.5, waveTimer:waveFirst, wave:0, buildIdx:0,
       produceTimer:6+i*3, heliWarned:false,
       recoverTimer:3+i*1.7, defendTimer:0.4+i*0.2, missileTimer:0,
       missileHold:0, emergency:false, emergencyLogged:false,
@@ -3728,6 +3963,18 @@ function newGame(){
     baseUnit("infantry",side,5.5,-9);
     baseUnit("bazooka",side,5,-11.5);
   });
+  /* campaign: pre-built mission bases and starting forces */
+  if(G.mission&&G.mission.extra){
+    activeSides().forEach(function(side){
+      var ex=G.mission.extra[side]; if(!ex) return;
+      (ex.buildings||[]).forEach(function(bd){
+        var bb=baseBuilding(bd[0],side,bd[1],bd[2]);
+        if(bd[0]==="silo"&&side!=="me")
+          bb.readyAt=G.time+(G.mission.siloDelay||150);
+      });
+      (ex.units||[]).forEach(function(un){ baseUnit(un[0],side,un[1],un[2]); });
+    });
+  }
   /* ore (kept out of ponds, lava pools and building footprints) */
   var blockers=mapBlockers();
   MAP.ore.forEach(function(f){
@@ -4050,6 +4297,7 @@ function prereqMet(side,def){ return !def.need || hasBuilding(side,def.need); }
 function orderBuilding(type){
   var def=BUILDINGS[type];
   if(G.placement===type){ cancelPlacement(); return; }
+  if(techLocked("building",type)){ deniedSound(); return; }
   if(!prereqMet("me",def)||!canAfford("me",def.cost)){ deniedSound(); return; }
   buildOrderSound();
   startPlacement(type);
@@ -4057,6 +4305,7 @@ function orderBuilding(type){
 function orderUnit(type){
   var def=UNITS[type];
   var cat=def.from==="barracks"?"infantry":(def.from==="helipad"?"air":"vehicles");
+  if(techLocked("unit",type)){ deniedSound(); return; }
   if(!prereqMet("me",def)||!canAfford("me",def.cost)||G.queues[cat].length>=6){ deniedSound(); return; }
   if(!hasBuilding("me",def.from)){ deniedSound(); return; }
   G.credits.me-=def.cost;
@@ -5131,6 +5380,7 @@ function aiBuildSpot(side,type,planSpot){
 }
 function aiBuildNow(side,type,planSpot){
   var def=BUILDINGS[type];
+  if(techLocked("building",type)) return false;
   if(G.credits[side]<def.cost||!prereqMet(side,def)) return false;
   var p=aiBuildSpot(side,type,planSpot);
   if(!p) return false;
@@ -5449,6 +5699,8 @@ function updateAI(dt,side){
       /* if the chosen production building is gone, build what it can */
       if(!hasBuilding(side,UNITS[mix].from)&&hasBuilding(side,"factory")) mix="robot";
       if(!hasBuilding(side,UNITS[mix].from)&&hasBuilding(side,"barracks")) mix="infantry";
+      if(techLocked("unit",mix))
+        mix=hasBuilding(side,"factory")?"robot":"infantry";
       var udef=UNITS[mix];
       if(hasBuilding(side,udef.from)&&G.credits[side]>=udef.cost&&
          G.credits[side]-udef.cost>=aiReserve(side)){
@@ -5571,7 +5823,10 @@ function updateHUD(){
   /* superweapon button */
   var sb=$("superBtn");
   var mySilos=workingBuildingsOf("me","silo");
-  if(!mySilos.length){
+  if(techLocked("building","silo")){
+    sb.disabled=true; sb.classList.remove("armed");
+    sb.textContent=t("superCampaignLocked",unlockMissionNum("building","silo"));
+  }else if(!mySilos.length){
     sb.disabled=true; sb.classList.remove("armed");
     sb.textContent=sitesOf("me","silo").length?t("superBuilding")
       :(hasBuilding("me","radar")?t("superNeedSilo"):t("superLocked"));
@@ -5605,6 +5860,7 @@ function updateHUD(){
   qb.querySelectorAll("[data-cancel]").forEach(function(b){
     b.addEventListener("click",function(){ cancelQueue(b.getAttribute("data-cancel")); });
   });
+  updateObjectiveHUD();
 }
 function refreshBuildGrid(){
   if(!G) return;
@@ -5625,8 +5881,11 @@ function refreshBuildGrid(){
     var q=it.cat==="building"
       ?sitesOf("me",it.type).length
       :G.queues[it.cat].filter(function(t){return t===it.type;}).length;
+    var locked=techLocked(it.cat==="building"?"building":"unit",it.type);
     var lock="";
-    if(!needOk) lock=t("requires",BUILDINGS[def.need].name);
+    if(locked) lock="🔒 "+t("lockedUntil",
+      unlockMissionNum(it.cat==="building"?"building":"unit",it.type));
+    else if(!needOk) lock=t("requires",BUILDINGS[def.need].name);
     else if(!fromOk) lock=t("requires",BUILDINGS[def.from].name);
     var extra=it.cat==="building"&&def.power?t("powerSuffix",(def.power>0?"+":"")+def.power):"";
     btn.innerHTML="<span class=\"nm\">"+def.name+(isPlacing?t("placingSuffix"):"")+"</span>"+
@@ -5636,7 +5895,7 @@ function refreshBuildGrid(){
       (lock?"<span class=\"lock\">"+lock+"</span>":"")+
       "<span class=\"q\""+(q?" style=\"display:flex\"":"")+">"+q+"</span>"+
       "<span class=\"prog\"></span>";
-    btn.disabled=!isPlacing&&(!needOk||!fromOk||!afford);
+    btn.disabled=!isPlacing&&(locked||!needOk||!fromOk||!afford);
     btn.setAttribute("data-type",it.type);
     btn.setAttribute("data-cat",it.cat);
     btn.addEventListener("click",function(){
@@ -5666,7 +5925,7 @@ function updateQueueProgress(){
     /* affordability refresh without full rebuild */
     var def=cat==="building"?BUILDINGS[type]:UNITS[type];
     var isPlacing=cat==="building"&&G.placement===type;
-    btn.disabled=!isPlacing&&(!prereqMet("me",def)||(cat!=="building"&&!hasBuilding("me",def.from))||!canAfford("me",def.cost));
+    btn.disabled=!isPlacing&&(techLocked(cat==="building"?"building":"unit",type)||!prereqMet("me",def)||(cat!=="building"&&!hasBuilding("me",def.from))||!canAfford("me",def.cost));
   });
 }
 function setSelection(units,building){
@@ -6054,12 +6313,29 @@ function togglePause(){
 }
 function gameOver(won){
   G.over=true;
+  $("objective").hidden=true;
   $("overIcon").textContent=won?"🏆":"💥";
-  $("overTitle").textContent=won?t("overWinTitle"):t("overLoseTitle");
-  $("overText").textContent=(won
-    ? (players>2 ? t("overWinMany",MAP.name) : t("overWinOne"))
-    : t("overLose"))
-    +t("overStats",fmtTime(G.time),G.stats.built,money(G.stats.earned),G.stats.kills);
+  var stats=t("overStats",fmtTime(G.time),G.stats.built,
+    money(G.stats.earned),G.stats.kills);
+  if(G.mission){
+    var idx=CAMPAIGN.indexOf(G.mission);
+    if(won){ campaignDone[idx]=true; renderCampaign(); }
+    $("overTitle").textContent=won
+      ?t("missionCompleteTitle",idx+1):t("missionFailedTitle");
+    $("overText").textContent=(won?t(G.mission.id+"_outro")
+      :t("missionFailedText"))+stats;
+    $("nextBtn").hidden=!(won&&idx<CAMPAIGN.length-1);
+    $("menuBtn").hidden=false;
+    $("againBtn").textContent=t("replayMission");
+  }else{
+    $("overTitle").textContent=won?t("overWinTitle"):t("overLoseTitle");
+    $("overText").textContent=(won
+      ? (players>2 ? t("overWinMany",MAP.name) : t("overWinOne"))
+      : t("overLose"))+stats;
+    $("nextBtn").hidden=true;
+    $("menuBtn").hidden=true;
+    $("againBtn").textContent=t("againBtn");
+  }
   $("overOverlay").hidden=false;
   jingle(won);
   eva(won?"Mission accomplished.":"Mission failed.","over",0,true);
@@ -6089,6 +6365,7 @@ function animate(){
     G.units.slice().forEach(function(u){ if(u.hp>0) updateUnit(u,dt); });
     updateBuildings(dt);
     updateProjectiles(dt);
+    updateMission(dt);
     /* ore regrowth */
     oreT+=dt;
     if(oreT>2){
@@ -6168,6 +6445,186 @@ function animate(){
       renderer.render(scene,camera);
     }
   }else renderer.render(scene,camera);
+}
+
+
+/* ================= Campaign logic ================= */
+function curMission(){ return mode==="campaign"?CAMPAIGN[campaignMission]:null; }
+function techLocked(kind,type){
+  var m=G&&G.mission; if(!m) return false;
+  var list=kind==="building"?m.lockB:m.lockU;
+  return !!(list&&list.indexOf(type)>=0);
+}
+function unlockMissionNum(kind,type){
+  for(var i=0;i<CAMPAIGN.length;i++){
+    var list=kind==="building"?CAMPAIGN[i].lockB:CAMPAIGN[i].lockU;
+    if(!list||list.indexOf(type)<0) return i+1;
+  }
+  return CAMPAIGN.length;
+}
+function missionTargetsLeft(){
+  if(!G||!G.mission||G.mission.objective.kind!=="destroyTypes") return 0;
+  var types=G.mission.objective.types, n=0;
+  G.buildings.forEach(function(b){
+    if(b.side!=="me"&&b.hp>0&&types.indexOf(b.type)>=0) n++;
+  });
+  return n;
+}
+function rivalsLeft(){
+  var n=0;
+  aiSides().forEach(function(side){ if(buildingsOf(side).length) n++; });
+  return n;
+}
+function updateObjectiveHUD(){
+  var el=$("objective"); if(!el) return;
+  if(!G||!G.mission||!G.started||G.over){ el.hidden=true; return; }
+  var m=G.mission, o=m.objective, prog="";
+  if(o.kind==="earn")
+    prog=" · "+t("objProgressEarn",
+      money(Math.min(G.stats.earned,o.amount)),money(o.amount));
+  else if(o.kind==="survive")
+    prog=" · "+t("objProgressSurvive",
+      fmtTime(Math.max(0,Math.ceil(o.seconds-G.time))));
+  else if(o.kind==="destroyTypes")
+    prog=" · "+t("objProgressTargets",missionTargetsLeft());
+  else if(players>2)
+    prog=" · "+t("objProgressRivals",rivalsLeft());
+  el.textContent=t("objectiveLabel")+": "+t(m.id+"_obj")+prog;
+  el.hidden=false;
+}
+/* scripted enemy reinforcement wave: spawns in front of the rival
+   base and attack-moves on the player's command center */
+function spawnMissionWave(w){
+  var side=w.side||"foe";
+  var f=baseFrame(side), fwd=sideFwd(side);
+  var perp={x:-fwd.z,z:fwd.x};
+  var tgt=buildingsOf("me","hq")[0]||buildingsOf("me")[0];
+  if(!tgt) return;
+  w.units.forEach(function(type,i){
+    var off=(i-(w.units.length-1)/2)*2.8;
+    var x=clamp(f.x+fwd.x*19+perp.x*off,-WORLD.w/2+3,WORLD.w/2-3);
+    var z=clamp(f.z+fwd.z*19+perp.z*off,-WORLD.d/2+3,WORLD.d/2-3);
+    var u=spawnUnit(type,side,x,z);
+    u.guard=false; u.attackMove=true;
+    u.tx=tgt.x+rand(-5,5); u.tz=tgt.z+rand(-5,5);
+  });
+  alertMsg(t("missionWaveAlert",SIDE_INFO[side].name,w.units.length),"wave",5);
+  logMsg(t("missionWaveAlert",SIDE_INFO[side].name,w.units.length));
+  lastCombatAt=performance.now();
+}
+function fireMissionEvent(ev){
+  if(ev.credits) G.credits.me+=ev.credits;
+  var hq=buildingsOf("me","hq")[0]||buildingsOf("me")[0];
+  if(hq&&ev.units) ev.units.forEach(function(type,i){
+    var p=mapPoint("me",9+(i%3)*2.6,6-Math.floor(i/3)*2.8);
+    var u=spawnUnit(type,"me",p.x,p.z);
+    u.tx=hq.x+rand(-4,8); u.tz=hq.z+rand(-6,2);
+  });
+  if(ev.credits&&ev.units&&ev.units.length)
+    logMsg(t("missionReinforceCredits",money(ev.credits),ev.units.length));
+  else if(ev.units&&ev.units.length)
+    logMsg(t("missionReinforceLog",ev.units.length));
+  cashSound(); updateHUD();
+}
+/* per-tick campaign driver: scripted waves/events + objective win.
+   Losing every building still loses, and wiping out every rival
+   still wins, whatever the objective (see checkWin). */
+function updateMission(dt){
+  if(!G||!G.mission||G.over) return;
+  var m=G.mission;
+  (m.waves||[]).forEach(function(w,i){
+    var key="w"+i;
+    if(!G.missionFired[key]&&G.time>=w.at){
+      G.missionFired[key]=true; spawnMissionWave(w);
+    }
+  });
+  (m.events||[]).forEach(function(ev,i){
+    var key="e"+i;
+    if(!G.missionFired[key]&&G.time>=ev.at){
+      G.missionFired[key]=true; fireMissionEvent(ev);
+    }
+  });
+  var o=m.objective;
+  if(o.kind==="earn"&&G.stats.earned>=o.amount) gameOver(true);
+  else if(o.kind==="survive"&&G.time>=o.seconds) gameOver(true);
+  else if(o.kind==="destroyTypes"&&G.time>3&&missionTargetsLeft()===0)
+    gameOver(true);
+}
+function updateStartBtn(){
+  var b=$("startBtn"); if(!b) return;
+  b.textContent=mode==="campaign"
+    ?t("startMission",campaignMission+1):t("startBtn");
+}
+function renderCampaign(){
+  var grid=$("missionGrid"); if(!grid||typeof CAMPAIGN==="undefined") return;
+  grid.innerHTML="";
+  CAMPAIGN.forEach(function(m,i){
+    var btn=document.createElement("button");
+    btn.className="mbtn"+(i===campaignMission?" sel":"");
+    btn.setAttribute("aria-pressed",i===campaignMission?"true":"false");
+    btn.innerHTML="<span class=\"mn2\">"+(i+1)+". "+t(m.id+"_name")+
+      (campaignDone[i]?" <span class=\"done\">✓</span>":"")+"</span>"+
+      "<span class=\"mm\">"+MAPS[m.map].name+" · "+t("playersWord",m.players)+
+      " · "+DIFF[m.diff].label+"</span>";
+    btn.addEventListener("click",function(){
+      if(i!==campaignMission){ selectMission(i); ackSound(); }
+    });
+    grid.appendChild(btn);
+  });
+  var m=CAMPAIGN[campaignMission];
+  var unlocks=(m.unlocks||[]).map(function(u){
+    return BUILDINGS[u]?BUILDINGS[u].name:UNITS[u].name; });
+  $("briefing").innerHTML=
+    "<h2>"+t("missionLabel",campaignMission+1)+": "+t(m.id+"_name")+"</h2>"+
+    "<p>"+t(m.id+"_brief")+"</p>"+
+    "<p class=\"obj\">"+t("objectiveLabel")+": "+t(m.id+"_obj")+"</p>"+
+    (unlocks.length
+      ?"<p class=\"unl\">"+t("missionUnlocks",unlocks.join(" · "))+"</p>":"");
+}
+/* keep the skirmish pickers showing the current map/players/difficulty */
+function syncSetupUI(){
+  document.querySelectorAll("#mapGrid .mapBtn").forEach(function(b){
+    var on=b.getAttribute("data-map")===mapId;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+    var cv=b.querySelector("canvas");
+    if(cv) drawMapPreview(cv,MAPS[b.getAttribute("data-map")]);
+  });
+  document.querySelectorAll("#playersRow .dbtn").forEach(function(b){
+    b.classList.toggle("sel",+b.getAttribute("data-players")===players);
+  });
+  document.querySelectorAll("#diffRow .dbtn").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-diff")===difficulty);
+  });
+}
+function selectMission(i){
+  campaignMission=clamp(i,0,CAMPAIGN.length-1);
+  var m=CAMPAIGN[campaignMission];
+  mapId=m.map; players=m.players; difficulty=m.diff;
+  syncSetupUI();
+  setupMap();
+  buildTerrain();
+  applyQuality(qualityLevel,false);
+  newGame();
+  renderCampaign();
+  updateStartBtn();
+}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll("#modeRow .dbtn").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-mode")===m);
+  });
+  $("skirmishOpts").hidden=m!=="skirmish";
+  $("campaignOpts").hidden=m!=="campaign";
+  if(m==="campaign") selectMission(campaignMission);
+  else{
+    syncSetupUI();
+    setupMap();
+    buildTerrain();
+    applyQuality(qualityLevel,false);
+    newGame();
+    updateStartBtn();
+  }
 }
 
 /* ================= Wiring ================= */
@@ -6299,6 +6756,25 @@ function initUI(){
     var s=document.createElement("span"); s.textContent=MAPS[id].desc;
     li.appendChild(b); li.appendChild(s); guide.appendChild(li);
   });
+  document.querySelectorAll("#modeRow .dbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var m=b.getAttribute("data-mode");
+      if(m!==mode){ setMode(m); ackSound(); }
+    });
+  });
+  renderCampaign();
+  $("nextBtn").addEventListener("click",function(){
+    $("overOverlay").hidden=true;
+    $("startOverlay").hidden=false;
+    selectMission(campaignMission+1);
+    ackSound();
+  });
+  $("menuBtn").addEventListener("click",function(){
+    $("overOverlay").hidden=true;
+    $("startOverlay").hidden=false;
+    newGame();
+    ackSound();
+  });
   $("helpBtn").addEventListener("click",function(){
     var panel=$("helpPanel"), open=panel.hidden;
     panel.hidden=!open;
@@ -6333,7 +6809,12 @@ function initUI(){
     G.started=true;
     ackSound();
     eva("Battlefield control online. Good luck, Commander.","start",0,true);
-    logMsg(t("battleStartLog",MAP.name,players,DIFF[difficulty].label));
+    if(G.mission)
+      logMsg(t("missionStartLog",campaignMission+1,
+        t(G.mission.id+"_name"),t(G.mission.id+"_obj")));
+    else
+      logMsg(t("battleStartLog",MAP.name,players,DIFF[difficulty].label));
+    updateObjectiveHUD();
   });
   $("againBtn").addEventListener("click",function(){
     $("overOverlay").hidden=true;
@@ -6341,6 +6822,10 @@ function initUI(){
     newGame();
     G.started=true;
     eva("Battlefield control online.","start2",0,true);
+    if(G.mission)
+      logMsg(t("missionStartLog",campaignMission+1,
+        t(G.mission.id+"_name"),t(G.mission.id+"_obj")));
+    updateObjectiveHUD();
   });
   $("restartBtn").addEventListener("click",function(){
     $("overOverlay").hidden=true;
