@@ -309,6 +309,16 @@
   /* ---------- campaign ---------- */
   .modeRow{margin-bottom:14px}
   .modeRow .dbtn{padding:11px 4px;font-size:16px}
+  .campaignHead{display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+  .campaignHead .qlabel{margin:0}
+  .campaignSave{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  #campaignProgress{font-size:12.5px;font-weight:700;color:#5eead4}
+  #resetCampaignBtn{background:transparent;border:1px solid rgba(120,150,200,.4);
+    border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--muted)}
+  #resetCampaignBtn:hover{border-color:#e03a2f;color:#ffb4ab}
+  #resetCampaignBtn.armed{border-color:#e03a2f;background:rgba(224,58,47,.16);color:#ffb4ab}
+  #resetCampaignBtn[hidden]{display:none}
   .missionGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
   .mbtn{text-align:start;background:linear-gradient(180deg,#14223c,#0d1626);
     border:2px solid rgba(120,150,200,.28);
@@ -439,7 +449,13 @@
           </div>
         </div>
         <div id="campaignOpts" hidden>
-          <div class="qlabel" data-i18n="chooseMission">Choose a mission</div>
+          <div class="campaignHead">
+            <div class="qlabel" data-i18n="chooseMission">Choose a mission</div>
+            <div class="campaignSave">
+              <span id="campaignProgress" aria-live="polite"></span>
+              <button type="button" id="resetCampaignBtn" hidden>Reset progress</button>
+            </div>
+          </div>
           <div class="missionGrid" id="missionGrid" role="group" data-i18n-aria="chooseMission" aria-label="Choose a mission"></div>
           <div class="briefing" id="briefing"></div>
         </div>
@@ -496,7 +512,7 @@
       <p data-i18n="about3">And new soldiers from the barracks: bazooka troopers who blow up tanks and helicopters, long-range snipers, and grenadiers with area damage.</p>
       <p data-i18n="about4">And the rivals are smarter: destroy their harvester truck when they are broke and they will sell base buildings to fund a new truck, rebuild factories and refineries you destroyed, guard their trucks — and hold the giant missile until there is a target worth it.</p>
       <p data-i18n="about5">And the maps grew again — every battlefield is now much larger: the bases start far apart, each base has its own gold field near home, and rich gold out in no-man's-land and in the center is worth expanding and fighting over.</p>
-      <p data-i18n="about6">And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos.</p>
+      <p data-i18n="about6">And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos. Completed missions are saved on this device, so you can close the game and continue from the next mission.</p>
       <h2 data-i18n="howTitle">How to play</h2>
       <ul class="how">
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
@@ -710,6 +726,10 @@ en:{
   missionUnlocks:"New technology: {0}", lockedUntil:"Unlocks in Mission {0}",
   superCampaignLocked:"Missile Launcher — unlocks in Mission {0}",
   playersWord:"{0} players",
+  campaignProgress:"{0} of {1} missions completed · progress saved on this device",
+  campaignProgressDone:"Campaign complete · {0} of {1} missions · saved on this device",
+  campaignProgressSession:"{0} of {1} missions completed",
+  resetCampaign:"Reset progress", resetCampaignConfirm:"Tap again to reset",
   objProgressEarn:"{0} / {1} harvested", objProgressSurvive:"{0} left",
   objProgressTargets:"Targets left: {0}", objProgressRivals:"Rivals left: {0}",
   missionCompleteTitle:"Mission {0} complete!", missionFailedTitle:"Mission failed…",
@@ -719,7 +739,7 @@ en:{
   missionWaveAlert:"Enemy reinforcements from {0} are heading your way! ({1} units)",
   missionReinforceLog:"Reinforcements arrived! {0} units joined your army.",
   missionReinforceCredits:"A supply convoy arrived: +{0} and {1} units!",
-  about6:"And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos.",
+  about6:"And now a full campaign: eight missions with a story — from the first strike in the Green Valley, through a gold rush and a desperate defense in the snow, to a four-army battle around the volcano. New technology unlocks as the campaign advances: helicopters, radar and heavy tanks, then missile silos. Completed missions are saved on this device, so you can close the game and continue from the next mission.",
   m1_name:"First Strike",
   m1_brief:"The Reds have seized the Green Valley and its gold fields. Build a Robot Factory, raise tanks and robots, and drive them out. Your truck is already harvesting — keep the gold flowing.",
   m1_obj:"Destroy every Red building.",
@@ -928,6 +948,10 @@ he:{
   missionUnlocks:"טכנולוגיה חדשה: {0}", lockedUntil:"נפתח במשימה {0}",
   superCampaignLocked:"משגר טילים — נפתח במשימה {0}",
   playersWord:"{0} שחקנים",
+  campaignProgress:"{0} מתוך {1} משימות הושלמו · ההתקדמות נשמרת במכשיר הזה",
+  campaignProgressDone:"הקמפיין הושלם · {0} מתוך {1} משימות · נשמר במכשיר הזה",
+  campaignProgressSession:"{0} מתוך {1} משימות הושלמו",
+  resetCampaign:"איפוס התקדמות", resetCampaignConfirm:"לחץ שוב לאיפוס",
   objProgressEarn:"נקצר {0} מתוך {1}", objProgressSurvive:"נשארו {0}",
   objProgressTargets:"מטרות שנותרו: {0}", objProgressRivals:"יריבים שנותרו: {0}",
   missionCompleteTitle:"משימה {0} הושלמה!", missionFailedTitle:"המשימה נכשלה…",
@@ -937,7 +961,7 @@ he:{
   missionWaveAlert:"תגבורת אויב מ{0} בדרך אליך! ({1} יחידות)",
   missionReinforceLog:"הגיעה תגבורת! {0} יחידות הצטרפו לצבא שלך.",
   missionReinforceCredits:"שיירת אספקה הגיעה: +{0} ו{1} יחידות!",
-  about6:"ועכשיו קמפיין מלא: שמונה משימות עם סיפור — מהמכה הראשונה בעמק הירוק, דרך בהלת זהב והגנה נואשת בשלג, ועד קרב של ארבעה צבאות סביב הר הגעש. טכנולוגיה חדשה נפתחת ככל שהקמפיין מתקדם: מסוקים, מכ״ם וטנקים כבדים, ואז משגרי טילים.",
+  about6:"ועכשיו קמפיין מלא: שמונה משימות עם סיפור — מהמכה הראשונה בעמק הירוק, דרך בהלת זהב והגנה נואשת בשלג, ועד קרב של ארבעה צבאות סביב הר הגעש. טכנולוגיה חדשה נפתחת ככל שהקמפיין מתקדם: מסוקים, מכ״ם וטנקים כבדים, ואז משגרי טילים. המשימות שהשלמת נשמרות במכשיר הזה, כך שאפשר לסגור את המשחק ולהמשיך מהמשימה הבאה.",
   m1_name:"המכה הראשונה",
   m1_brief:"האדומים השתלטו על העמק הירוק ועל שדות הזהב שלו. בנה מפעל רובוטים, גייס טנקים ורובוטים וגרש אותם. המשאית שלך כבר קוצרת — שמור על זרימת הזהב.",
   m1_obj:"השמד את כל מבני האדומים.",
@@ -1103,9 +1127,14 @@ var difficulty = "normal", soundOn = true, musicOn = true;
    everyone (it unlocks as the campaign advances), pre-builds bases,
    scripts enemy reinforcement waves and player supply events, and
    sets its own objective: destroy all, harvest gold, survive, or
-   destroy specific enemy buildings. Progress (checkmarks) is kept
-   for the session; every mission stays selectable. */
+   destroy specific enemy buildings. Progress (checkmarks and the
+   continue point) is saved on this device in localStorage, so the
+   campaign survives closing the game; every mission stays
+   selectable. If storage is unavailable (private mode, blocked
+   cookies), progress simply lasts for the session instead. */
 var mode="skirmish", campaignMission=0, campaignDone={};
+var campaignNext=0, campaignSaveOK=false, campaignOverWon=false;
+var resetArmed=false, resetArmTimer=null;
 var CAMPAIGN=[
   {id:"m1", map:"valley", players:2, diff:"easy",
    credits:{me:3200,foe:2000}, aiWaveFirst:75,
@@ -1175,6 +1204,62 @@ var CAMPAIGN=[
           {at:380,side:"foe2",units:["heli","heli","infantry","infantry"]}],
    events:[{at:420,credits:2000,units:["heavy","tank","tank"]}]}
 ];
+
+/* ---- Campaign progress, saved on this device ----
+   Stored by mission id (not index) so adding or reordering missions
+   later does not scramble an existing save. `next` is the continue
+   point: the mission preselected when the campaign opens. It only
+   moves forward as missions are won, so replaying an early mission
+   never drags the player backwards. */
+var CAMPAIGN_SAVE_KEY="warOnLand.campaign.v1";
+function campaignStorage(){
+  try{
+    var s=window.localStorage;
+    s.setItem("__warOnLandProbe__","1");
+    s.removeItem("__warOnLandProbe__");
+    return s;
+  }catch(e){ return null; }
+}
+function firstIncompleteMission(){
+  for(var i=0;i<CAMPAIGN.length;i++) if(!campaignDone[i]) return i;
+  return CAMPAIGN.length-1;
+}
+function loadCampaignProgress(){
+  var s=campaignStorage();
+  if(!s){ campaignSaveOK=false; return; }
+  campaignSaveOK=true;
+  try{
+    var raw=s.getItem(CAMPAIGN_SAVE_KEY);
+    if(!raw) return;
+    var data=JSON.parse(raw);
+    if(!data||typeof data!=="object") return;
+    var doneIds=Array.isArray(data.done)?data.done:[];
+    CAMPAIGN.forEach(function(m,i){
+      if(doneIds.indexOf(m.id)>=0) campaignDone[i]=true;
+    });
+    var nextIdx=-1;
+    CAMPAIGN.forEach(function(m,i){ if(m.id===data.next) nextIdx=i; });
+    campaignNext=(nextIdx>=0)?nextIdx:firstIncompleteMission();
+    campaignMission=campaignNext;
+  }catch(e){
+    /* a corrupted save starts fresh; the next win overwrites it */
+    campaignDone={}; campaignNext=0; campaignMission=0;
+  }
+}
+function saveCampaignProgress(){
+  var s=campaignStorage();
+  if(!s){ campaignSaveOK=false; return false; }
+  try{
+    var done=[];
+    CAMPAIGN.forEach(function(m,i){ if(campaignDone[i]) done.push(m.id); });
+    s.setItem(CAMPAIGN_SAVE_KEY,JSON.stringify({
+      v:1, done:done, next:CAMPAIGN[campaignNext].id, updated:Date.now()
+    }));
+    campaignSaveOK=true;
+    return true;
+  }catch(e){ campaignSaveOK=false; return false; }
+}
+loadCampaignProgress();
 
 /* ================= Maps =================
    Eight battlefields, each with its own biome, base layout, gold fields,
@@ -6562,7 +6647,16 @@ function gameOver(won){
     money(G.stats.earned),G.stats.kills);
   if(G.mission){
     var idx=CAMPAIGN.indexOf(G.mission);
-    if(won){ campaignDone[idx]=true; renderCampaign(); }
+    campaignOverWon=won;
+    if(won){
+      campaignDone[idx]=true;
+      /* continue point moves forward only — replaying an early
+         mission must not drag it back */
+      campaignNext=Math.max(campaignNext,
+        Math.min(idx+1,CAMPAIGN.length-1));
+      saveCampaignProgress();
+      renderCampaign();
+    }
     $("overTitle").textContent=won
       ?t("missionCompleteTitle",idx+1):t("missionFailedTitle");
     $("overText").textContent=(won?t(G.mission.id+"_outro")
@@ -6571,6 +6665,7 @@ function gameOver(won){
     $("menuBtn").hidden=false;
     $("againBtn").textContent=t("replayMission");
   }else{
+    campaignOverWon=false;
     $("overTitle").textContent=won?t("overWinTitle"):t("overLoseTitle");
     $("overText").textContent=(won
       ? (players>2 ? t("overWinMany",MAP.name) : t("overWinOne"))
@@ -6800,6 +6895,19 @@ function updateStartBtn(){
 }
 function renderCampaign(){
   var grid=$("missionGrid"); if(!grid||typeof CAMPAIGN==="undefined") return;
+  var doneCount=0;
+  CAMPAIGN.forEach(function(m,i){ if(campaignDone[i]) doneCount++; });
+  var prog=$("campaignProgress");
+  if(prog) prog.textContent=(campaignSaveOK&&doneCount===CAMPAIGN.length)
+    ?t("campaignProgressDone",doneCount,CAMPAIGN.length)
+    :t(campaignSaveOK?"campaignProgress":"campaignProgressSession",
+       doneCount,CAMPAIGN.length);
+  var rb=$("resetCampaignBtn");
+  if(rb){
+    rb.hidden=doneCount===0;
+    rb.textContent=t(resetArmed?"resetCampaignConfirm":"resetCampaign");
+    rb.classList.toggle("armed",resetArmed);
+  }
   grid.innerHTML="";
   CAMPAIGN.forEach(function(m,i){
     var btn=document.createElement("button");
@@ -6823,6 +6931,12 @@ function renderCampaign(){
     "<p class=\"obj\">"+t("objectiveLabel")+": "+t(m.id+"_obj")+"</p>"+
     (unlocks.length
       ?"<p class=\"unl\">"+t("missionUnlocks",unlocks.join(" · "))+"</p>":"");
+}
+function resetCampaignProgress(){
+  campaignDone={}; campaignNext=0; campaignOverWon=false;
+  saveCampaignProgress();
+  if(mode==="campaign") selectMission(0);
+  else{ campaignMission=0; renderCampaign(); updateStartBtn(); }
 }
 /* keep the skirmish pickers showing the current map/players/difficulty */
 function syncSetupUI(){
@@ -7229,6 +7343,18 @@ function initUI(){
     });
   });
   renderCampaign();
+  $("resetCampaignBtn").addEventListener("click",function(){
+    if(!resetArmed){
+      resetArmed=true; renderCampaign();
+      clearTimeout(resetArmTimer);
+      resetArmTimer=setTimeout(function(){
+        resetArmed=false; renderCampaign();
+      },3500);
+      return;
+    }
+    clearTimeout(resetArmTimer); resetArmed=false;
+    resetCampaignProgress(); ackSound();
+  });
   $("nextBtn").addEventListener("click",function(){
     $("overOverlay").hidden=true;
     $("startOverlay").hidden=false;
@@ -7238,7 +7364,11 @@ function initUI(){
   $("menuBtn").addEventListener("click",function(){
     $("overOverlay").hidden=true;
     $("startOverlay").hidden=false;
-    newGame();
+    /* after a win, land on the continue point; after a loss, stay
+       on the mission that just failed so it can be retried */
+    if(mode==="campaign"&&campaignOverWon&&campaignNext!==campaignMission)
+      selectMission(campaignNext);
+    else newGame();
     ackSound();
   });
   $("helpBtn").addEventListener("click",function(){
