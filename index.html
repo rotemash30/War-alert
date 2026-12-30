@@ -66,7 +66,9 @@
     box-shadow:-8px 0 30px rgba(0,0,0,.5);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   #side .stripe{height:7px;flex:none;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#7f1d1d 14px 28px)}
   #minimapWrap{padding:10px 12px 4px}
-  #minimap{width:100%;aspect-ratio:3/2;display:block;border:2px solid #3a4a63;border-radius:6px;background:#24331f;cursor:pointer;touch-action:none}
+  #minimap{width:100%;aspect-ratio:3/2;display:block;border:2px solid #3a4a63;border-radius:6px;background:#0a0f0d;cursor:pointer;touch-action:none}
+  #minimap.off{cursor:default;border-color:#54473a}
+  #mapNote.off{color:#d8a08a}
   #mapNote{font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px;font-weight:600}
   #tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 0}
   .tab{background:#1a2436;border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;
@@ -447,7 +449,7 @@
       <button data-lang="he" aria-pressed="false">עברית</button>
     </div>
     <div id="log"><h3 data-i18n="logTitle">Battle reports</h3><ul id="logList"></ul></div>
-    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap. On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
+    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
   </aside>
 </div>
 
@@ -549,7 +551,7 @@
       <h2 data-i18n="howTitle">How to play</h2>
       <ul class="how">
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
-        <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows and turrets go silent.</span></li>
+        <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.</span></li>
         <li><span class="n">3</span><span data-i18n-html="how3"><b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).</span></li>
         <li><span class="n">4</span><span data-i18n-html="how4"><b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.</span></li>
         <li><span class="n">5</span><span data-i18n-html="how5"><b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!</span></li>
@@ -643,20 +645,20 @@ en:{
   about4:"And the rivals are smarter: destroy their harvester truck when they are broke and they will sell base buildings to fund a new truck, rebuild factories and refineries you destroyed, guard their trucks — and hold the giant missile until there is a target worth it.",
   about5:"And the maps grew again — every battlefield is now much larger: the bases start far apart, each base has its own gold field near home, and rich gold out in no-man's-land and in the center is worth expanding and fighting over.",
   how1:"<b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.",
-  how2:"<b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows and turrets go silent.",
+  how2:"<b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.",
   how3:"<b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).",
   how4:"<b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.",
   how5:"<b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!",
   setPlayers:"<b>Players:</b> 2 — you against the Reds, on a big map. 3 — the Purples join too, and the map grows again. 4 — the Oranges as well, on an enormous battlefield. More players, bigger map, and all rivals also fight each other.",
   setDiff:"<b>Difficulty:</b> Easy — small, slow attack waves. Normal — a fair fight. Hard — a fast, rich enemy.",
   setGraphics:"<b>Graphics:</b> High — natural realistic colors and soft daylight. Medium — balanced, recommended on mobile. Low — fast, for weak phones. You can switch mid-battle too, with the ✦ button at the top.",
-  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap. On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
+  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
   b_hq_name:"Command Center", b_hq_desc:"Heart of the base. Allows building structures.",
   b_power_name:"Power Plant", b_power_desc:"+100 power for the base.",
   b_refinery_name:"Refinery", b_refinery_desc:"Receives gold from trucks. Comes with a truck.",
   b_barracks_name:"Barracks", b_barracks_desc:"Produces rifle, bazooka, sniper and grenadier soldiers.",
   b_factory_name:"Robot Factory", b_factory_desc:"Produces robots, tanks and trucks.",
-  b_radar_name:"Radar", b_radar_desc:"Unlocks the heavy tank and missile silo.",
+  b_radar_name:"Radar", b_radar_desc:"Opens the minimap, the heavy tank and the missile silo.",
   b_helipad_name:"Helicopter Pad", b_helipad_desc:"Unlocks the Air tab: attack helicopter production.",
   b_turret_name:"Defense Turret", b_turret_desc:"Fires automatically at enemies — helicopters too.",
   b_silo_name:"Missile Silo", b_silo_desc:"Every ready silo launches a giant missile together with one launch press. Reloads every 80 seconds.",
@@ -688,6 +690,17 @@ en:{
   qualityChanged:"Graphics quality switched to {0}.",
   qualityAutoDown:"Graphics quality was lowered automatically to {0} to keep the game smooth. You can change it with the ✦ button at the top.",
   mapNote:"{0} · {1} players · Minimap — click or drag to move the camera",
+  mapNoteNoRadar:"Map offline — build a Radar to open it",
+  mapNoteRadarBuilding:"Radar under construction — the map opens when it is ready",
+  mapNoteRadarLocked:"Map offline — the Radar unlocks in mission {0}",
+  mapNoteLowPower:"Map offline — low power! Build a power plant",
+  mapOffNoRadarTitle:"NO RADAR",
+  mapOffNoRadarSub:"Build a Radar to open the map",
+  mapOffLowPowerTitle:"LOW POWER",
+  mapOffLowPowerSub:"Map offline — build a power plant",
+  mapOnlineLog:"Radar online — the map is open!",
+  mapOfflinePowerAlert:"Low power — the map went offline!",
+  mapOfflineRadarAlert:"Radar lost — the map went offline!",
   mapReadyLog:"{0} is ready for a {1}-player battle. Your truck is harvesting gold — build a factory or helipad and raise an army!",
   battleStartLog:"The battle has begun on {0} with {1} players! Difficulty: {2}. Good luck, Commander.",
   mapBtnAria:"{0} map — {1}",
@@ -867,20 +880,20 @@ he:{
   about4:"והיריבים חכמים יותר: אם תשמיד להם את משאית הקציר ואין להם כסף, הם ימכרו מבנים מהבסיס כדי לממן משאית חדשה, יבנו מחדש מפעלים ובתי זיקוק שהרסת, יגנו על המשאיות שלהם — ויחכו עם הטיל הענק עד שתהיה מטרה שווה.",
   about5:"והמפות גדלו עוד — כל שדה קרב עכשיו גדול בהרבה: הבסיסים מתחילים רחוק זה מזה, לכל בסיס שדה זהב משלו ליד הבית, ובשטח ההפקר ובמרכז מחכה זהב עשיר ששווה להתרחב ולהילחם עליו.",
   how1:"<b>כלכלה:</b> המשאית שלך כבר קוצרת זהב מהשדה הקרוב ומחזירה אותו לבית הזיקוק. עוד בתי זיקוק ומשאיות = עוד כסף.",
-  how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, הצב אותו על המפה ליד הבסיס, והוא ייבנה שם מול העיניים. מבנה עובד רק כשהבנייה מסתיימת — ואפשר לתקוף אותו באמצע הבנייה, אז שמור על אתרי הבנייה. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט והמגדלים שותקים.",
+  how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, הצב אותו על המפה ליד הבסיס, והוא ייבנה שם מול העיניים. מבנה עובד רק כשהבנייה מסתיימת — ואפשר לתקוף אותו באמצע הבנייה, אז שמור על אתרי הבנייה. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט, המגדלים שותקים והמפה כבית.",
   how3:"<b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).",
   how4:"<b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו! והרס משאית קציר לא מספיק — היריב ימכור מגדלים ומבנים כדי לקנות משאית חדשה, אז פגע גם במפעל ובבית הזיקוק שלו.",
   how5:"<b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. המפות גדולות והבסיסים רחוקים זה מזה, עם שדה זהב ליד כל בסיס. בקרב של 3–4 שחקנים המפה גדלה עוד יותר, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!",
   setPlayers:"<b>שחקנים:</b> 2 — אתה מול האדומים, על מפה גדולה. 3 — גם הסגולים מצטרפים, והמפה גדלה עוד. 4 — גם הכתומים, על שדה קרב עצום. יותר שחקנים, מפה גדולה יותר, וכל היריבים נלחמים גם זה בזה.",
   setDiff:"<b>רמת קושי:</b> קל — גלי תקיפה קטנים ואיטיים. רגיל — קרב הוגן. קשה — אויב מהיר ועשיר.",
   setGraphics:"<b>גרפיקה:</b> גבוהה — צבעים טבעיים וריאליסטיים ואור יום רך. בינונית — מאוזנת, מומלץ בנייד. נמוכה — מהירה, לטלפונים חלשים. אפשר להחליף גם באמצע הקרב, בכפתור ✦ למעלה.",
-  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה. בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
+  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה (אחרי בניית מכ״ם עם חשמל מספיק). בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
   b_hq_name:"מרכז פיקוד", b_hq_desc:"לב הבסיס. מאפשר בניית מבנים.",
   b_power_name:"תחנת כוח", b_power_desc:"+100 חשמל לבסיס.",
   b_refinery_name:"בית זיקוק", b_refinery_desc:"קולט זהב מהמשאיות. מגיע עם משאית.",
   b_barracks_name:"צריף חיילים", b_barracks_desc:"מייצר חיילי רובה, בזוקה, צלפים ורימונים.",
   b_factory_name:"מפעל רובוטים", b_factory_desc:"מייצר רובוטים, טנקים ומשאיות.",
-  b_radar_name:"מכ״ם", b_radar_desc:"פותח טנק כבד ומשגר טילים.",
+  b_radar_name:"מכ״ם", b_radar_desc:"פותח את המפה הקטנה, טנק כבד ומשגר טילים.",
   b_helipad_name:"מנחת מסוקים", b_helipad_desc:"פותח את לשונית אוויר: ייצור מסוקי קרב.",
   b_turret_name:"מגדל הגנה", b_turret_desc:"יורה אוטומטית על אויבים — גם על מסוקים.",
   b_silo_name:"משגר טילים", b_silo_desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות.",
@@ -912,6 +925,17 @@ he:{
   qualityChanged:"איכות הגרפיקה הוחלפה ל{0}.",
   qualityAutoDown:"איכות הגרפיקה הורדה אוטומטית ל{0} כדי לשמור על משחק חלק. אפשר לשנות בכפתור ✦ למעלה.",
   mapNote:"מפת {0} · {1} שחקנים · מפה קטנה — לחץ או גרור כדי להזיז את המצלמה",
+  mapNoteNoRadar:"המפה כבויה — בנה מכ״ם כדי לפתוח אותה",
+  mapNoteRadarBuilding:"המכ״ם בבנייה — המפה תיפתח כשהוא יהיה מוכן",
+  mapNoteRadarLocked:"המפה כבויה — המכ״ם נפתח במשימה {0}",
+  mapNoteLowPower:"המפה כבויה — חשמל נמוך! בנה תחנת כוח",
+  mapOffNoRadarTitle:"אין מכ״ם",
+  mapOffNoRadarSub:"בנה מכ״ם כדי לפתוח את המפה",
+  mapOffLowPowerTitle:"חשמל נמוך",
+  mapOffLowPowerSub:"המפה כבויה — בנה תחנת כוח",
+  mapOnlineLog:"המכ״ם פעיל — המפה נפתחה!",
+  mapOfflinePowerAlert:"חשמל נמוך — המפה נפלה!",
+  mapOfflineRadarAlert:"המכ״ם אבד — המפה נפלה!",
   mapReadyLog:"מפת {0} מוכנה לקרב של {1} שחקנים. המשאית קוצרת זהב — בנה מפעל או מנחת מסוקים והקם צבא!",
   battleStartLog:"הקרב התחיל במפת {0} עם {1} שחקנים! רמת קושי: {2}. בהצלחה, מפקד.",
   mapBtnAria:"מפת {0} — {1}",
@@ -1138,7 +1162,7 @@ var BUILDINGS = {
   refinery: {name:"בית זיקוק",  cost:700,  time:10, hp:700,  fw:3, fd:2, power:-25, need:"power", desc:"קולט זהב מהמשאיות. מגיע עם משאית.", freeTruck:true},
   barracks: {name:"צריף חיילים",cost:400,  time:8,  hp:550,  fw:2, fd:2, power:-20, need:"power", desc:"מייצר חיילי רובה, בזוקה, צלפים ורימונים."},
   factory:  {name:"מפעל רובוטים",cost:900, time:12, hp:850,  fw:3, fd:2, power:-35, need:"refinery", desc:"מייצר רובוטים, טנקים ומשאיות."},
-  radar:    {name:"מכ״ם",       cost:600,  time:9,  hp:500,  fw:2, fd:2, power:-40, need:"factory", desc:"פותח טנק כבד ומשגר טילים."},
+  radar:    {name:"מכ״ם",       cost:600,  time:9,  hp:500,  fw:2, fd:2, power:-40, need:"factory", desc:"פותח את המפה הקטנה, טנק כבד ומשגר טילים."},
   helipad:  {name:"מנחת מסוקים",cost:700,  time:9,  hp:600,  fw:2, fd:2, power:-30, need:"power", desc:"פותח את לשונית אוויר: ייצור מסוקי קרב."},
   turret:   {name:"מגדל הגנה",  cost:450,  time:7,  hp:600,  fw:1, fd:1, power:-20, need:"barracks", desc:"יורה אוטומטית על אויבים — גם על מסוקים.", weapon:{dmg:22,range:13,cd:0.85}},
   silo:     {name:"משגר טילים", cost:1200, time:14, hp:650,  fw:2, fd:2, power:-50, need:"radar", desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות."}
@@ -2062,9 +2086,9 @@ function playMusicStep(step,t,spb){
    levels trade beauty for speed; phones start on medium, desktops on high,
    and an FPS watchdog steps down automatically if frames get slow. */
 var QUALITY={
-  low:   {label:"נמוכה",  dpr:1,   bloom:0,    samples:0, shadow:1024, particles:0.55, aniso:4,  tufts:280, env:0,    motes:false},
-  medium:{label:"בינונית",dpr:1.5, bloom:0.16, samples:2, shadow:2048, particles:1,    aniso:8,  tufts:560, env:0.18, motes:true},
-  high:  {label:"גבוהה",  dpr:2,   bloom:0.24, samples:4, shadow:4096, particles:1.6,  aniso:16, tufts:900, env:0.26, motes:true}
+  low:   {label:"נמוכה",  dpr:1,   bloom:0,    samples:0, shadow:1024, particles:0.55, aniso:4,  tufts:320, env:0,    motes:false},
+  medium:{label:"בינונית",dpr:1.5, bloom:0.16, samples:2, shadow:2048, particles:1,    aniso:8,  tufts:700, env:0.18, motes:true},
+  high:  {label:"גבוהה",  dpr:2,   bloom:0.24, samples:4, shadow:4096, particles:1.6,  aniso:16, tufts:1100, env:0.26, motes:true}
 };
 function detectQuality(){
   var ua=navigator.userAgent||"";
@@ -2293,7 +2317,7 @@ function makeSoftTex(){
   x.fillStyle=g; x.fillRect(0,0,128,128);
   return new THREE.CanvasTexture(c);
 }
-function groundTexture(pal){
+function groundTexture(pal,look){
   var c=document.createElement("canvas"); c.width=c.height=2048;
   var x=c.getContext("2d");
   x.scale(2,2); /* authored in 1024-space, rendered at 2048 */
@@ -2318,59 +2342,157 @@ function groundTexture(pal){
     var ds=8+Math.random()*36;
     x.beginPath(); x.ellipse(Math.random()*1024,Math.random()*1024,ds,ds*0.5,Math.random()*3,0,7); x.fill();
   }
-  x.globalAlpha=0.55; x.lineWidth=2;
-  for(var j=0;j<2600;j++){
-    x.strokeStyle=pal.blade[Math.floor(Math.random()*pal.blade.length)];
-    var px=Math.random()*1024,py=Math.random()*1024;
-    x.beginPath(); x.moveTo(px,py); x.lineTo(px+rand(-5,5),py-rand(5,13)); x.stroke();
+  x.globalAlpha=1;
+  /* ---- native-resolution detail, different for every biome ---- */
+  x.setTransform(1,0,0,1,0,0);
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function grain(n,cols,a0,a1,s0,s1){
+    for(var k=0;k<n;k++){
+      x.fillStyle=pick(cols);
+      x.globalAlpha=a0+Math.random()*(a1-a0);
+      var gs=s0+Math.random()*(s1-s0);
+      x.fillRect(Math.random()*2048,Math.random()*2048,gs,gs*0.8);
+    }
+    x.globalAlpha=1;
   }
-  x.globalAlpha=0.8;
-  for(var k=0;k<900;k++){
-    x.fillStyle=pal.dot[Math.floor(Math.random()*pal.dot.length)];
-    x.fillRect(Math.random()*1024,Math.random()*1024,2.4,2.4);
-  }
-  if(pal.ember){ /* faint glowing flecks in the ash */
-    for(var e=0;e<260;e++){
-      x.fillStyle=Math.random()<0.5?"rgba(255,122,44,.5)":"rgba(255,180,80,.4)";
-      x.globalAlpha=0.25+Math.random()*0.5;
-      x.fillRect(Math.random()*1024,Math.random()*1024,2.6,2.6);
+  function stones(n,lightTop){
+    for(var k=0;k<n;k++){
+      var sx=Math.random()*2048, sy=Math.random()*2048, ss=rand(3,9);
+      x.fillStyle="rgba(30,26,20,.32)";
+      x.beginPath(); x.ellipse(sx+ss*0.35,sy+ss*0.45,ss,ss*0.55,0,0,7); x.fill();
+      x.fillStyle=lightTop&&Math.random()<0.7?"rgba(244,248,252,.85)":pick(pal.pebble);
+      x.beginPath(); x.ellipse(sx,sy,ss,ss*0.62,rand(0,3),0,7); x.fill();
     }
   }
-  x.globalAlpha=1;
-  /* extra native-resolution detail: individual blades and pebbles */
-  x.setTransform(1,0,0,1,0,0);
-  x.lineWidth=2;
-  for(var b=0;b<7000;b++){
-    x.strokeStyle=pal.blade2[Math.floor(Math.random()*pal.blade2.length)];
-    var bx=Math.random()*2048, by=Math.random()*2048;
-    x.beginPath(); x.moveTo(bx,by); x.lineTo(bx+rand(-6,6),by-rand(7,17)); x.stroke();
+  function cracks(n,col,alpha,lw){
+    x.strokeStyle=col; x.lineWidth=lw||2; x.globalAlpha=alpha;
+    for(var k=0;k<n;k++){
+      var cx=Math.random()*2048, cy=Math.random()*2048, ca=Math.random()*Math.PI*2;
+      x.beginPath(); x.moveTo(cx,cy);
+      for(var cs=0;cs<5;cs++){ ca+=rand(-0.6,0.6);
+        cx+=Math.cos(ca)*rand(16,44); cy+=Math.sin(ca)*rand(16,44); x.lineTo(cx,cy); }
+      x.stroke();
+    }
+    x.globalAlpha=1;
   }
-  for(var p=0;p<1600;p++){
-    x.fillStyle=pal.pebble[Math.floor(Math.random()*pal.pebble.length)];
-    x.fillRect(Math.random()*2048,Math.random()*2048,3,3);
+  function bladeClumps(clusters,per){
+    x.lineWidth=2;
+    for(var k=0;k<clusters;k++){
+      var cx=Math.random()*2048, cy=Math.random()*2048;
+      for(var b=0;b<per;b++){
+        x.strokeStyle=pick(pal.blade2);
+        var bx=cx+rand(-16,16), by=cy+rand(-10,10);
+        x.beginPath(); x.moveTo(bx,by);
+        x.quadraticCurveTo(bx+rand(-4,4),by-rand(6,11),bx+rand(-9,9),by-rand(11,20));
+        x.stroke();
+      }
+    }
   }
-  /* stones with a lit top and shadow side, dry cracks, worn soil */
-  for(var st=0;st<900;st++){
-    var stx=Math.random()*2048, sty=Math.random()*2048, sts=rand(3,9);
-    x.fillStyle="rgba(30,26,20,.35)";
-    x.beginPath(); x.ellipse(stx+sts*0.35,sty+sts*0.45,sts,sts*0.55,0,0,7); x.fill();
-    x.fillStyle=pal.pebble[Math.floor(Math.random()*pal.pebble.length)];
-    x.beginPath(); x.ellipse(stx,sty,sts,sts*0.62,rand(0,3),0,7); x.fill();
+  function wornSoil(n){
+    for(var k=0;k<n;k++){
+      x.fillStyle=pick(pal.dirt);
+      x.globalAlpha=0.08+Math.random()*0.16;
+      var ws=rand(26,95);
+      x.beginPath(); x.ellipse(Math.random()*2048,Math.random()*2048,ws,ws*0.5,rand(0,3),0,7); x.fill();
+    }
+    x.globalAlpha=1;
   }
-  x.strokeStyle="rgba(52,44,32,.4)"; x.lineWidth=2;
-  for(var cr=0;cr<120;cr++){
-    var crx=Math.random()*2048, cry=Math.random()*2048, cra=Math.random()*Math.PI*2;
-    x.beginPath(); x.moveTo(crx,cry);
-    for(var cs=0;cs<5;cs++){ cra+=rand(-0.6,0.6); crx+=Math.cos(cra)*rand(16,44); cry+=Math.sin(cra)*rand(16,44); x.lineTo(crx,cry); }
-    x.stroke();
+  if(look==="desert"||look==="canyon"){
+    /* wind ripples in the sand: wavy light/shadow line pairs */
+    x.save(); x.translate(1024,1024); x.rotate(rand(0,Math.PI));
+    for(var rp=-1500;rp<1500;rp+=rand(13,22)){
+      var ph=rand(0,9), amp=rand(3,7), wl=rand(90,170);
+      for(var pass=0;pass<2;pass++){
+        x.strokeStyle=pass?"rgba(118,84,44,.13)":"rgba(255,242,214,.13)";
+        x.lineWidth=pass?3.4:2.4;
+        x.beginPath();
+        for(var rx=-1500;rx<=1500;rx+=42){
+          var ry=rp+pass*4+Math.sin(rx/wl*Math.PI*2+ph)*amp;
+          if(rx===-1500) x.moveTo(rx,ry); else x.lineTo(rx,ry);
+        }
+        x.stroke();
+      }
+    }
+    x.restore();
+    grain(9000,pal.pebble,0.25,0.6,1.6,3.2);
+    bladeClumps(90,4); /* sparse dry scrub */
+    stones(650,false);
+    cracks(85,"rgba(96,64,36,.5)",0.55,2);
+    wornSoil(110);
+  }else if(look==="snow"){
+    /* soft drifts and blue shadow hollows */
+    for(var dr=0;dr<170;dr++){
+      x.fillStyle=Math.random()<0.6?"rgba(255,255,255,.13)":"rgba(158,188,220,.13)";
+      var dws=rand(50,170);
+      x.beginPath(); x.ellipse(Math.random()*2048,Math.random()*2048,dws,dws*0.32,rand(0,3),0,7); x.fill();
+    }
+    /* sastrugi: wind-carved ridges */
+    x.strokeStyle="rgba(186,208,232,.3)"; x.lineWidth=2.4;
+    for(var sa2=0;sa2<210;sa2++){
+      var sax=Math.random()*2048, say=Math.random()*2048, saa=rand(-0.4,0.4);
+      x.beginPath(); x.moveTo(sax,say);
+      x.quadraticCurveTo(sax+Math.cos(saa)*34,say+Math.sin(saa)*34-6,
+        sax+Math.cos(saa)*rand(55,95),say+Math.sin(saa)*rand(55,95));
+      x.stroke();
+    }
+    stones(240,true); /* snow-capped stones */
+    /* sparkle glints */
+    grain(1000,["rgba(255,255,255,.9)"],0.35,0.9,1.6,2.8);
+    x.strokeStyle="rgba(255,255,255,.85)"; x.lineWidth=1.4;
+    for(var gl=0;gl<130;gl++){
+      var gx2=Math.random()*2048, gy2=Math.random()*2048, gr=rand(3,6);
+      x.beginPath();
+      x.moveTo(gx2-gr,gy2); x.lineTo(gx2+gr,gy2);
+      x.moveTo(gx2,gy2-gr); x.lineTo(gx2,gy2+gr);
+      x.stroke();
+    }
+  }else if(look==="volcano"){
+    /* basalt plates with dark seams */
+    for(var pl=0;pl<270;pl++){
+      var pcx=Math.random()*2048, pcy=Math.random()*2048, pr=rand(20,58);
+      var pn=5+Math.floor(Math.random()*3), pa0=rand(0,3);
+      x.fillStyle=pick(pal.shades); x.globalAlpha=0.32+Math.random()*0.25;
+      x.beginPath();
+      for(var pv=0;pv<pn;pv++){
+        var pa=pa0+pv/pn*Math.PI*2, prr=pr*rand(0.72,1.1);
+        var px2=pcx+Math.cos(pa)*prr, py2=pcy+Math.sin(pa)*prr*0.78;
+        if(pv===0) x.moveTo(px2,py2); else x.lineTo(px2,py2);
+      }
+      x.closePath(); x.fill();
+      x.globalAlpha=0.5; x.strokeStyle="rgba(16,12,10,.65)"; x.lineWidth=2.4; x.stroke();
+    }
+    x.globalAlpha=1;
+    grain(7500,["rgba(190,175,160,.5)","rgba(24,20,18,.55)","rgba(120,105,92,.5)"],0.25,0.6,1.6,3.4);
+    stones(750,false);
+    cracks(70,"rgba(14,11,10,.7)",0.7,2.6);
+    cracks(34,"rgba(255,110,40,.4)",0.5,1.6); /* heat hairlines */
+    grain(320,["rgba(255,122,44,.65)","rgba(255,180,80,.55)"],0.3,0.75,2,3.4);
+  }else if(look==="midnight"){
+    /* rocky scree and crystal glints under moonlight */
+    for(var sh=0;sh<520;sh++){
+      var shx=Math.random()*2048, shy=Math.random()*2048, shs=rand(5,17), sha=rand(0,3);
+      x.fillStyle=pick(pal.shades); x.globalAlpha=0.4+Math.random()*0.35;
+      x.beginPath();
+      x.moveTo(shx+Math.cos(sha)*shs,shy+Math.sin(sha)*shs*0.7);
+      x.lineTo(shx+Math.cos(sha+2.2)*shs*0.8,shy+Math.sin(sha+2.2)*shs*0.6);
+      x.lineTo(shx+Math.cos(sha+4.1)*shs*0.9,shy+Math.sin(sha+4.1)*shs*0.65);
+      x.closePath(); x.fill();
+    }
+    x.globalAlpha=1;
+    grain(6500,pal.pebble,0.25,0.55,1.6,3.2);
+    bladeClumps(130,4);
+    stones(560,false);
+    cracks(55,"rgba(10,14,30,.6)",0.6,2.2);
+    grain(280,["rgba(150,210,255,.8)","rgba(190,225,255,.7)"],0.35,0.85,1.8,3);
+    wornSoil(80);
+  }else{ /* valley / jungle / coast: living grassland */
+    bladeClumps(950,7);
+    grain(1500,pal.dirt.concat(pal.dot),0.18,0.42,2,4.4); /* leaf litter */
+    grain(1600,pal.pebble,0.3,0.6,2,3.4);
+    stones(340,false);
+    cracks(24,"rgba(70,60,40,.4)",0.4,1.8);
+    wornSoil(130);
   }
-  for(var wp=0;wp<170;wp++){
-    x.fillStyle=pal.dirt[Math.floor(Math.random()*pal.dirt.length)];
-    x.globalAlpha=0.08+Math.random()*0.16;
-    var ws=rand(26,95);
-    x.beginPath(); x.ellipse(Math.random()*2048,Math.random()*2048,ws,ws*0.5,rand(0,3),0,7); x.fill();
-  }
-  x.globalAlpha=1;
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;
   t.repeat.set(Math.max(6,Math.round(WORLD.w/13)),Math.max(4,Math.round(WORLD.d/11.3)));
@@ -2391,6 +2513,9 @@ function roadTexture(repeatX,pal){
   }
   x.globalAlpha=0.5; x.fillStyle=pal.track;
   x.fillRect(0,22,256,13); x.fillRect(0,93,256,13); /* wheel tracks */
+  x.globalAlpha=0.16; x.fillRect(0,44,256,40); /* worn centre */
+  x.globalAlpha=0.12; x.fillStyle="#fff6dc";
+  x.fillRect(0,8,256,11); x.fillRect(0,109,256,11); /* pale dust shoulders */
   x.globalAlpha=0.85; x.fillStyle=pal.edge;
   x.fillRect(0,3,256,4); x.fillRect(0,121,256,4);
   x.fillStyle=pal.dash;
@@ -2485,11 +2610,12 @@ function waterMaterial(deep,shallow,spark){
       " float w1=sin(vUv.x*34.0+uTime*1.7)*sin(vUv.y*29.0-uTime*1.3);"+
       " float w2=sin(r*26.0-uTime*2.6);"+
       " float w3=sin((vUv.x+vUv.y)*52.0-uTime*2.2);"+
-      " vec3 c=mix(uDeep,uShallow,0.42+0.28*w1+0.18*w2);"+
+      " vec3 c=mix(uDeep,uShallow,clamp(0.30+0.30*w1+0.16*w2+0.34*smoothstep(0.15,0.95,r),0.0,1.0));"+
       " c+=uSpark*pow(max(w3,0.0),7.0)*0.35;"+
       " c+=uSpark*pow(max(w1*w2,0.0),3.0)*0.18;"+
+      " c+=uSpark*pow(max(0.0,1.0-abs(vUv.y-0.30)*2.6),3.0)*0.05;"+
       " float foam=smoothstep(0.8,0.97,r)*(0.45+0.4*sin(r*44.0-uTime*2.2));"+
-      " c=mix(c,vec3(0.88,0.92,0.94),clamp(foam,0.0,0.45));"+
+      " c=mix(c,vec3(0.82,0.87,0.88),clamp(foam,0.0,0.45));"+
       " float a=0.95*smoothstep(1.0,0.86,r);"+
       " gl_FragColor=vec4(c,a); }"
   });
@@ -2508,12 +2634,12 @@ function lavaMaterial(){
       "        +0.6*sin((vUv.x-vUv.y)*27.0+uTime*0.8)"+
       "        +0.4*sin(r*20.0-uTime*1.15);"+
       " float heat=clamp(0.62+0.34*n,0.0,1.25);"+
-      " vec3 crust=vec3(0.13,0.08,0.07);"+
-      " vec3 lava=vec3(1.0,0.34,0.08);"+
-      " vec3 hot=vec3(0.92,0.62,0.22);"+
+      " vec3 crust=vec3(0.10,0.075,0.07);"+
+      " vec3 lava=vec3(0.92,0.32,0.09);"+
+      " vec3 hot=vec3(0.88,0.55,0.20);"+
       " vec3 c=mix(crust,lava,smoothstep(0.32,0.72,heat));"+
       " c=mix(c,hot,smoothstep(0.82,1.18,heat));"+
-      " c*=1.18;"+
+      " c*=1.06;"+
       " float a=smoothstep(1.0,0.9,r);"+
       " gl_FragColor=vec4(c,a); }"
   });
@@ -2553,9 +2679,9 @@ function buildTerrain(){
   });
 
   /* ground */
-  var groundTex=own(groundTexture(MAP.ground));
+  var groundTex=own(groundTexture(MAP.ground,mapId));
   var ground=new THREE.Mesh(own(new THREE.PlaneGeometry(WORLD.w+76,WORLD.d+76)),
-    stdMat({map:groundTex,bumpMap:groundTex,bumpScale:0.16,roughness:1,metalness:0}));
+    stdMat({map:groundTex,bumpMap:groundTex,bumpScale:0.22,roughness:1,metalness:0}));
   ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; mapGroup.add(ground);
 
   /* roads: between the bases on a duel; spokes from every base to the
@@ -2566,7 +2692,7 @@ function buildTerrain(){
   function addRoad(len,wid,cx,cz,ang,rep){
     var tex=own(roadTexture(rep,MAP.road));
     var m=new THREE.Mesh(own(new THREE.PlaneGeometry(len,wid)),
-      stdMat({map:tex,bumpMap:tex,bumpScale:0.14,roughness:1,metalness:0,
+      stdMat({map:tex,bumpMap:tex,bumpScale:0.1,roughness:1,metalness:0,
         transparent:true,depthWrite:false}));
     m.rotation.x=-Math.PI/2; m.rotation.z=-ang;
     m.position.set(cx,0.03,cz); m.receiveShadow=true; m.renderOrder=1; mapGroup.add(m);
@@ -2631,7 +2757,7 @@ function buildTerrain(){
     ? stdMat({color:0x8a3416,roughness:0.8,flatShading:true,emissive:0xd94e14,emissiveIntensity:0.5,map:rockTex,bumpMap:rockTex,bumpScale:0.4})
     : stdMat({color:MAP.cap,roughness:0.82,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.3});
   var leafyHills=(mapId==="valley"||mapId==="jungle"||mapId==="coast");
-  var hillMat=stdMat({color:MAP.hill,roughness:1,flatShading:true,
+  var hillMat=stdMat({color:MAP.hill,roughness:1,flatShading:!leafyHills,
     map:leafyHills?foliageTex:rockTex,bumpMap:leafyHills?foliageTex:rockTex,bumpScale:0.35});
   /* jittered rock silhouette instead of a perfect cone */
   function rockyGeo(geo2,amt){
@@ -2639,23 +2765,66 @@ function buildTerrain(){
     for(var vi=0;vi<pos.count;vi++){
       var vx=pos.getX(vi), vy=pos.getY(vi), vz=pos.getZ(vi);
       var ang=Math.atan2(vz,vx);
-      var n=Math.sin(ang*3.1+vy*0.32)*0.55+Math.sin(ang*7.3-vy*0.21)*0.3+Math.sin(ang*13.7+vy*0.53)*0.15;
+      var n=Math.sin(ang*3.1+vy*0.32)*0.5+Math.sin(ang*7.3-vy*0.21)*0.28+Math.sin(ang*13.7+vy*0.53)*0.14
+           +(Math.abs(Math.sin(ang*5.2+vy*0.17))-0.5)*0.42; /* gullies */
       var rr=1+n*amt;
       pos.setX(vi,vx*rr); pos.setZ(vi,vz*rr);
     }
     geo2.computeVertexNormals();
     return geo2;
   }
+  /* irregular silhouette for canopies, rocks and hills: smooth
+     angular noise so nothing reads as a perfect primitive.
+     Displacement is a pure function of position, so duplicated
+     vertices move together and merged seams never crack. */
+  function roughen(geo2,amt,phase){
+    var pos=geo2.attributes.position, ph=phase||rand(0,20);
+    for(var vi=0;vi<pos.count;vi++){
+      var vx=pos.getX(vi), vy=pos.getY(vi), vz=pos.getZ(vi);
+      var len=Math.sqrt(vx*vx+vy*vy+vz*vz); if(len<0.001) continue;
+      var hr2=Math.sqrt(vx*vx+vz*vz), n;
+      if(hr2<len*0.06){ n=Math.sin(ph+vy*2.1)*0.3; }
+      else{
+        var ang=Math.atan2(vz,vx);
+        n=Math.sin(ang*3+ph+vy*1.7)*0.5+Math.sin(ang*6-ph*1.3-vy*2.9)*0.32
+         +Math.sin(ang*11+ph*2.1+vy*4.7)*0.18;
+      }
+      var rr=1+n*amt;
+      pos.setXYZ(vi,vx*rr,vy*(1+n*amt*0.55),vz*rr);
+    }
+    geo2.computeVertexNormals();
+    return geo2;
+  }
+  /* wobbly natural shoreline instead of a perfect ellipse; the
+     same phase on rim and disc keeps them matched */
+  function shoreJitter(geo2,phase){
+    var pos=geo2.attributes.position;
+    for(var vi=0;vi<pos.count;vi++){
+      var vx=pos.getX(vi), vy=pos.getY(vi);
+      var r=Math.sqrt(vx*vx+vy*vy); if(r<0.001) continue;
+      var a=Math.atan2(vy,vx);
+      var rr=1+0.05*Math.sin(a*3+phase)+0.038*Math.sin(a*7+phase*1.7)
+              +0.024*Math.sin(a*13+phase*0.6);
+      pos.setXY(vi,vx*rr,vy*rr);
+    }
+    geo2.computeVertexNormals();
+    return geo2;
+  }
   function mountain(mx,mz,mh,mr){
-    if(mapId==="desert"||mapId==="canyon"){ /* flat-topped mesa */
-      decorAdd(mMat,rockyGeo(new THREE.CylinderGeometry(mr*0.55,mr,mh,11,3),0.16),mx,mh/2-1,mz,0,rand(0,3),0);
-      decorAdd(capMat,rockyGeo(new THREE.CylinderGeometry(mr*0.58,mr*0.58,0.8,11),0.1),mx,mh-0.9,mz,0,rand(0,3),0);
+    if(mapId==="desert"||mapId==="canyon"){ /* flat-topped mesa with a talus skirt */
+      decorAdd(mMat,rockyGeo(new THREE.CylinderGeometry(mr*0.55,mr,mh,15,4),0.17),mx,mh/2-1,mz,0,rand(0,3),0);
+      decorAdd(capMat,rockyGeo(new THREE.CylinderGeometry(mr*0.58,mr*0.6,0.9,15,1),0.1),mx,mh-0.9,mz,0,rand(0,3),0);
+      decorAdd(hillMat,rockyGeo(new THREE.CylinderGeometry(mr*0.98,mr*1.38,mh*0.2,15,2),0.14),mx,mh*0.1-1,mz,0,rand(0,3),0);
     }else{
-      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr,mh,11,4),0.2),mx,mh/2-1,mz,0,rand(0,3),0);
-      decorAdd(capMat,rockyGeo(new THREE.ConeGeometry(mr*0.38,mh*0.36,10,2),0.16),mx,mh-mh*0.18-1,mz,0,rand(0,3),0);
-      /* a shoulder peak so the range reads as real ridges */
-      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr*0.62,mh*0.66,9,3),0.2),
+      /* foothill skirt so the peak grows out of the plain */
+      decorAdd(hillMat,rockyGeo(new THREE.ConeGeometry(mr*1.42,mh*0.3,15,2),0.15),mx,mh*0.15-1,mz,0,rand(0,3),0);
+      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr,mh,17,5),0.23),mx,mh/2-1,mz,0,rand(0,3),0);
+      decorAdd(capMat,rockyGeo(new THREE.ConeGeometry(mr*0.4,mh*0.38,14,3),0.2),mx,mh-mh*0.19-1,mz,0,rand(0,3),0);
+      /* shoulder peaks so the range reads as real ridges */
+      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr*0.62,mh*0.66,13,4),0.22),
         mx+mr*0.72,mh*0.33-1,mz+rand(-3,3),0,rand(0,3),0);
+      decorAdd(mMat,rockyGeo(new THREE.ConeGeometry(mr*0.45,mh*0.48,11,3),0.22),
+        mx-mr*0.78,mh*0.24-1,mz+rand(-4,4),0,rand(0,3),0);
     }
   }
   var topPeaks=Math.max(11,Math.round(WORLD.w/9.5));
@@ -2675,17 +2844,18 @@ function buildTerrain(){
     else if(side===2){ hx=rand(-WORLD.w/2-16,-WORLD.w/2-7); hz=rand(-WORLD.d/2-2,WORLD.d/2+2); }
     else{ hx=rand(WORLD.w/2+7,WORLD.w/2+16); hz=rand(-WORLD.d/2-2,WORLD.d/2+2); }
     var hr=rand(7,13);
-    decorAdd(hillMat,new THREE.SphereGeometry(1,10,7),hx,-hr*0.16,hz,0,rand(0,3),0,hr,hr*0.34,hr*0.8);
+    decorAdd(hillMat,roughen(new THREE.SphereGeometry(1,14,9),0.07),hx,-hr*0.16,hz,0,rand(0,3),0,
+      hr*rand(0.9,1.25),hr*rand(0.26,0.42),hr*rand(0.7,1));
   }
 
-  var trunkMat=stdMat({color:MAP.trunk,roughness:0.95,flatShading:true,map:barkTex,bumpMap:barkTex,bumpScale:0.3});
+  var trunkMat=stdMat({color:MAP.trunk,roughness:0.95,map:barkTex,bumpMap:barkTex,bumpScale:0.3});
   var rockMat=stdMat({color:MAP.rock,roughness:0.97,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.4});
   var leafMats=MAP.leaves.map(function(c){
-    return stdMat({color:c,roughness:0.95,flatShading:true,map:foliageTex,bumpMap:foliageTex,bumpScale:0.32});
+    return stdMat({color:c,roughness:0.95,map:foliageTex,bumpMap:foliageTex,bumpScale:0.38});
   });
   var snowMat=stdMat({color:0xf4f8fc,roughness:0.85,flatShading:true});
-  var cactusMat=stdMat({color:0x356e40,roughness:0.9,flatShading:true,map:foliageTex,bumpMap:foliageTex,bumpScale:0.2});
-  var palmMat=stdMat({color:0x3f8547,roughness:0.95,flatShading:true,side:THREE.DoubleSide,map:foliageTex,bumpMap:foliageTex,bumpScale:0.25});
+  var cactusMat=stdMat({color:0x356e40,roughness:0.9,map:foliageTex,bumpMap:foliageTex,bumpScale:0.2});
+  var palmMat=stdMat({color:0x3f8547,roughness:0.95,side:THREE.DoubleSide,map:foliageTex,bumpMap:foliageTex,bumpScale:0.25});
   var iceMat=stdMat({color:0xbfe0f2,roughness:0.25,metalness:0.05,flatShading:true,
     emissive:0x6fb6dd,emissiveIntensity:0.07,transparent:true,opacity:0.92});
   var emberRockMat=stdMat({color:0x6b3a26,roughness:0.9,flatShading:true,
@@ -2711,27 +2881,29 @@ function buildTerrain(){
   function addPine(tx,tz,sc,ry,snowy){
     var lm=leafMats[Math.floor(Math.random()*leafMats.length)];
     decorAdd(trunkMat,new THREE.CylinderGeometry(0.15*sc,0.26*sc,1.5*sc,8),tx,0.75*sc,tz,0,ry,0);
-    decorAdd(lm,new THREE.ConeGeometry(1.35*sc,2.4*sc,10),tx,2.2*sc,tz,0,ry,0);
-    decorAdd(lm,new THREE.ConeGeometry(1.02*sc,2.0*sc,10),tx,3.35*sc,tz,0,ry+0.4,0);
+    decorAdd(trunkMat,new THREE.CylinderGeometry(0.3*sc,0.48*sc,0.5*sc,8),tx,0.22*sc,tz,0,ry,0); /* root flare */
+    decorAdd(lm,roughen(new THREE.ConeGeometry(1.35*sc,2.4*sc,12,3),0.1),tx,2.2*sc,tz,0,ry,0);
+    decorAdd(lm,roughen(new THREE.ConeGeometry(1.02*sc,2.0*sc,12,3),0.1),tx,3.35*sc,tz,0,ry+0.4,0);
     decorAdd(leafMats[Math.floor(Math.random()*leafMats.length)],
-      new THREE.ConeGeometry(0.66*sc,1.55*sc,9),tx,4.4*sc,tz,0,ry+0.8,0);
+      roughen(new THREE.ConeGeometry(0.66*sc,1.55*sc,10,2),0.1),tx,4.4*sc,tz,0,ry+0.8,0);
     if(snowy){
-      decorAdd(snowMat,new THREE.ConeGeometry(0.95*sc,1.1*sc,10),tx,3.0*sc,tz,0,ry+0.2,0);
-      decorAdd(snowMat,new THREE.ConeGeometry(0.5*sc,0.9*sc,9),tx,4.75*sc,tz,0,ry+0.8,0);
+      decorAdd(snowMat,roughen(new THREE.ConeGeometry(0.95*sc,1.1*sc,12,2),0.06),tx,3.0*sc,tz,0,ry+0.2,0);
+      decorAdd(snowMat,roughen(new THREE.ConeGeometry(0.5*sc,0.9*sc,10,2),0.06),tx,4.75*sc,tz,0,ry+0.8,0);
     }
     var bo=rotOff(0.8*sc,0.3*sc,ry);
-    decorAdd(lm,new THREE.SphereGeometry(0.34*sc,8,6),tx+bo.x,1.15*sc,tz+bo.z,0,ry,0,1,0.75,1);
+    decorAdd(lm,roughen(new THREE.SphereGeometry(0.34*sc,8,6),0.12),tx+bo.x,1.15*sc,tz+bo.z,0,ry,0,1,0.75,1);
   }
   function addRoundTree(tx,tz,sc,ry){
     var lm=leafMats[Math.floor(Math.random()*leafMats.length)];
     decorAdd(trunkMat,new THREE.CylinderGeometry(0.17*sc,0.3*sc,1.9*sc,8),tx,0.95*sc,tz,0,ry,0);
+    decorAdd(trunkMat,new THREE.CylinderGeometry(0.34*sc,0.52*sc,0.5*sc,8),tx,0.22*sc,tz,0,ry,0); /* root flare */
     decorAddDir(trunkMat,new THREE.CylinderGeometry(0.07*sc,0.12*sc,1.3*sc,6),
       tx+Math.cos(ry)*0.4*sc,2.1*sc,tz+Math.sin(ry)*0.4*sc,Math.cos(ry)*0.7,1,Math.sin(ry)*0.7);
-    decorAdd(lm,new THREE.SphereGeometry(1.45*sc,10,8),tx,3.1*sc,tz,0,ry,0,1,0.88,1);
+    decorAdd(lm,roughen(new THREE.SphereGeometry(1.45*sc,13,10),0.11),tx,3.1*sc,tz,0,ry,0,1,0.88,1);
     decorAdd(leafMats[Math.floor(Math.random()*leafMats.length)],
-      new THREE.SphereGeometry(1.0*sc,9,7),tx+0.9*sc,2.5*sc,tz+0.4*sc,0,ry,0,1,0.85,1);
+      roughen(new THREE.SphereGeometry(1.0*sc,11,8),0.11),tx+0.9*sc,2.5*sc,tz+0.4*sc,0,ry,0,1,0.85,1);
     decorAdd(leafMats[Math.floor(Math.random()*leafMats.length)],
-      new THREE.SphereGeometry(0.85*sc,9,7),tx-0.85*sc,2.7*sc,tz-0.5*sc,0,ry,0,1,0.85,1);
+      roughen(new THREE.SphereGeometry(0.85*sc,11,8),0.11),tx-0.85*sc,2.7*sc,tz-0.5*sc,0,ry,0,1,0.85,1);
     if((mapId==="valley"||mapId==="jungle"||mapId==="coast")&&Math.random()<0.6){ /* blossom / fruit dots */
       var fm=flowerMats[Math.floor(Math.random()*flowerMats.length)];
       for(var fi=0;fi<7;fi++){
@@ -2765,11 +2937,13 @@ function buildTerrain(){
         (px+nx)/2,py+0.55*sc,(pz+nz)/2,lx,1,lz);
       px=nx; pz=nz; py+=1.05*sc;
     }
-    for(var fr=0;fr<8;fr++){
-      var fa=fr/8*Math.PI*2+rand(-0.2,0.2);
+    for(var fr=0;fr<11;fr++){
+      var fa=fr/11*Math.PI*2+rand(-0.2,0.2);
       var dx=Math.cos(fa), dz=Math.sin(fa);
-      decorAddDir(palmMat,new THREE.ConeGeometry(0.34*sc,3.1*sc,5),
-        px+dx*1.25*sc,py+0.32*sc,pz+dz*1.25*sc,dx,-0.42,dz,1,1,0.32);
+      var inner=fr%3===0; /* shorter raised fronds inside the drooping ring */
+      var fl2=(inner?2.1:3.2)*sc, droop=inner?-0.08:-0.58;
+      decorAddDir(palmMat,roughen(new THREE.ConeGeometry(0.21*sc,fl2,5,2),0.08),
+        px+dx*fl2*0.4,py+(inner?0.55:0.3)*sc,pz+dz*fl2*0.4,dx,droop,dz,1,1,0.3);
     }
     decorAdd(trunkMat,new THREE.SphereGeometry(0.24*sc,7,6),px,py+0.1*sc,pz,0,0,0);
   }
@@ -2784,13 +2958,13 @@ function buildTerrain(){
   }
   function addRock(tx,tz,rs,ry){
     var mat=(mapId==="volcano"&&Math.random()<0.4)?emberRockMat:rockMat;
-    decorAdd(mat,new THREE.DodecahedronGeometry(1,0),tx,0.3*rs,tz,
+    decorAdd(mat,roughen(new THREE.DodecahedronGeometry(1,1),0.17),tx,0.3*rs,tz,
       rand(0,3),rand(0,3),rand(0,3),rs,rs*0.62,rs*rand(0.7,1));
     var ro=rotOff(rs*0.9,rs*0.4,ry);
-    decorAdd(rockMat,new THREE.DodecahedronGeometry(1,0),tx+ro.x,0.16*rs,tz+ro.z,
+    decorAdd(rockMat,roughen(new THREE.DodecahedronGeometry(1,0),0.15),tx+ro.x,0.16*rs,tz+ro.z,
       rand(0,3),rand(0,3),0,rs*0.5,rs*0.34,rs*0.5);
     if(mapId==="snow")
-      decorAdd(snowMat,new THREE.SphereGeometry(0.7*rs,8,6),tx,0.55*rs,tz,0,ry,0,1,0.35,1);
+      decorAdd(snowMat,roughen(new THREE.SphereGeometry(0.7*rs,9,6),0.05),tx,0.55*rs,tz,0,ry,0,1,0.35,1);
     if(mapId==="volcano"&&Math.random()<0.5) /* obsidian spike */
       decorAdd(stdMat({color:0x1e1a24,roughness:0.25,metalness:0.3,flatShading:true}),
         new THREE.ConeGeometry(0.32*rs,1.9*rs,5),tx+rs*0.7,0.8*rs,tz-rs*0.3,rand(-0.2,0.2),ry,rand(-0.2,0.2));
@@ -2800,9 +2974,9 @@ function buildTerrain(){
   }
   function addBush(tx,tz,sc,ry){
     var lm=leafMats[Math.floor(Math.random()*leafMats.length)];
-    decorAdd(lm,new THREE.SphereGeometry(0.62*sc,8,6),tx,0.42*sc,tz,0,ry,0,1,0.72,1);
+    decorAdd(lm,roughen(new THREE.SphereGeometry(0.62*sc,10,7),0.12),tx,0.42*sc,tz,0,ry,0,1,0.72,1);
     decorAdd(leafMats[Math.floor(Math.random()*leafMats.length)],
-      new THREE.SphereGeometry(0.45*sc,8,6),tx+0.5*sc,0.34*sc,tz+0.25*sc,0,ry,0,1,0.7,1);
+      roughen(new THREE.SphereGeometry(0.45*sc,9,7),0.12),tx+0.5*sc,0.34*sc,tz+0.25*sc,0,ry,0,1,0.7,1);
     if(mapId==="valley"||mapId==="jungle"||mapId==="coast"){
       var fm=flowerMats[Math.floor(Math.random()*flowerMats.length)];
       for(var fi=0;fi<5;fi++)
@@ -2867,6 +3041,30 @@ function buildTerrain(){
     }
     placed++;
   }
+  /* fallen logs and stumps in the wooded biomes */
+  if(mapId==="valley"||mapId==="jungle"||mapId==="coast"||mapId==="snow"){
+    var stumpTopMat=stdMat({color:0xc8b088,roughness:0.9,map:barkTex});
+    for(var lgi=0;lgi<Math.round(16*Math.sqrt(MAP_AREA));lgi++){
+      var lx3=rand(-WORLD.w/2+4,WORLD.w/2-4), lz3=rand(-WORLD.d/2+4,WORLD.d/2-4);
+      if(!clearSpot(lx3,lz3,0.5)) continue;
+      var la3=rand(0,Math.PI*2);
+      if(Math.random()<0.55){ /* mossy / snow-dusted log */
+        var llen=rand(2.2,3.6), lr2=rand(0.24,0.38);
+        decorAddDir(trunkMat,new THREE.CylinderGeometry(lr2*0.85,lr2,llen,8),
+          lx3,lr2*0.82,lz3,Math.cos(la3),0.03,Math.sin(la3));
+        if(mapId==="snow")
+          decorAdd(snowMat,roughen(new THREE.SphereGeometry(lr2*1.4,8,6),0.05),
+            lx3,lr2*1.45,lz3,0,la3,0,1.6,0.4,1);
+        else
+          decorAdd(leafMats[1],roughen(new THREE.SphereGeometry(lr2*1.5,8,6),0.14),
+            lx3+rand(-0.7,0.7),lr2*1.5,lz3+rand(-0.7,0.7),0,la3,0,1.5,0.45,1);
+      }else{ /* stump with a pale cut top */
+        var sr2=rand(0.34,0.52), sh2=rand(0.45,0.8);
+        decorAdd(trunkMat,new THREE.CylinderGeometry(sr2,sr2*1.25,sh2,9),lx3,sh2/2,lz3,0,la3,0);
+        decorAdd(stumpTopMat,new THREE.CircleGeometry(sr2*0.96,12),lx3,sh2+0.012,lz3,-Math.PI/2,0,la3);
+      }
+    }
+  }
   /* snowmen keeping watch over the frozen lake */
   if(mapId==="snow"){
     [[11,13],[-11,-13]].forEach(function(p){
@@ -2891,7 +3089,7 @@ function buildTerrain(){
   }
   /* glowing lava cracks across the ash */
   if(mapId==="volcano"){
-    var crackMat=own(new THREE.MeshBasicMaterial({color:0xff7a2c,transparent:true,opacity:0.75,depthWrite:false}));
+    var crackMat=own(new THREE.MeshBasicMaterial({map:softTex,color:0xff7a2c,transparent:true,opacity:0.75,depthWrite:false}));
     crackMat.userData.noCast=true;
     mapLife.sparkMats.push({mat:crackMat,base:0.75,amp:0.22,speed:2.1});
     for(var ci2=0;ci2<Math.round(46*Math.sqrt(MAP_AREA));ci2++){
@@ -2899,23 +3097,23 @@ function buildTerrain(){
       var nearBase=false;
       anchors.forEach(function(a){ if(dist2(cx,cz,a[0],a[1])<15*15) nearBase=true; });
       if(nearBase) continue;
-      decorAdd(crackMat,new THREE.PlaneGeometry(rand(1.6,4.2),rand(0.1,0.24)),
+      decorAdd(crackMat,new THREE.PlaneGeometry(rand(2.4,5.2),rand(0.4,0.8)),
         cx,0.045,cz,-Math.PI/2,0,rand(0,Math.PI));
     }
   }
   /* soft ground-tone decals for a hand-painted feel */
   MAP.decal.forEach(function(col,di){
-    var dm=own(new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.3,depthWrite:false}));
+    var dm=own(new THREE.MeshBasicMaterial({map:softTex,color:col,transparent:true,opacity:0.38,depthWrite:false}));
     dm.userData.noCast=true;
     for(var dci=0;dci<Math.round(42*Math.sqrt(MAP_AREA));dci++){
       var dx2=rand(-WORLD.w/2+2,WORLD.w/2-2), dz2=rand(-WORLD.d/2+2,WORLD.d/2-2);
-      decorAdd(dm,new THREE.CircleGeometry(1,18),dx2,0.02+di*0.004,dz2,
+      decorAdd(dm,new THREE.PlaneGeometry(2,2),dx2,0.02+di*0.004,dz2,
         -Math.PI/2,0,rand(0,3),rand(2.2,5.5),rand(1.4,3.2),1);
     }
   });
 
   /* old battle scars: scorch marks and crater rims across no-man's-land */
-  var scorchMat=own(new THREE.MeshBasicMaterial({color:0x171310,transparent:true,opacity:0.26,depthWrite:false}));
+  var scorchMat=own(new THREE.MeshBasicMaterial({map:softTex,color:0x171310,transparent:true,opacity:0.36,depthWrite:false}));
   scorchMat.userData.noCast=true;
   var craterMat=stdMat({color:mapId==="snow"?0xbccddd:(mapId==="midnight"?0x3c4470:0x6b5a44),roughness:1,flatShading:true,map:rockTex,bumpMap:rockTex,bumpScale:0.3});
   craterMat.userData.noCast=true;
@@ -2928,37 +3126,38 @@ function buildTerrain(){
     blockers.forEach(function(bl){ if(dist2(crx2,crz2,bl.x,bl.z)<Math.pow(bl.r+1,2)) inFeat=true; });
     if(inFeat) continue;
     var crr=rand(0.9,2.3);
-    decorAdd(scorchMat,new THREE.CircleGeometry(1,20),crx2,0.035,crz2,
+    decorAdd(scorchMat,new THREE.PlaneGeometry(2,2),crx2,0.035,crz2,
       -Math.PI/2,0,rand(0,3),crr*rand(1.15,1.6),crr,1);
-    decorAdd(craterMat,new THREE.RingGeometry(0.84,1,18),crx2,0.05,crz2,
-      -Math.PI/2,0,rand(0,3),crr,crr*rand(0.8,1),1);
+    decorAdd(craterMat,roughen(new THREE.TorusGeometry(0.92,0.15,7,26),0.13),crx2,0.03,crz2,
+      -Math.PI/2,0,rand(0,3),crr,crr*rand(0.8,1),0.55);
     if(Math.random()<0.6)
-      decorAdd(rockMat,new THREE.DodecahedronGeometry(1,0),
+      decorAdd(rockMat,roughen(new THREE.DodecahedronGeometry(1,0),0.15),
         crx2+rand(-1,1)*crr,0.14,crz2+rand(-1,1)*crr,rand(0,3),rand(0,3),0,0.32,0.2,0.3);
   }
 
   /* ---- terrain features: ponds, oasis, frozen lake, lava pools ---- */
   MAP.features.forEach(function(f){
     var rimCol=f.kind==="lava"?0x33261f:(f.kind==="ice"?0xeef4fa:0xd9c491);
-    var rim=new THREE.Mesh(own(new THREE.RingGeometry(0.9,1.12,42)),
+    var shorePhase=rand(0,20);
+    var rim=new THREE.Mesh(own(shoreJitter(new THREE.RingGeometry(0.88,1.14,56),shorePhase)),
       stdMat({color:rimCol,roughness:1,flatShading:true}));
     rim.rotation.x=-Math.PI/2; rim.position.set(f.x,0.045,f.z);
     rim.scale.set(f.rx,f.rz,1); rim.receiveShadow=true; mapGroup.add(rim);
     var disc;
     if(f.kind==="ice"){
       var itex=own(iceTexture());
-      disc=new THREE.Mesh(own(new THREE.CircleGeometry(1,46)),
-        stdMat({map:itex,roughness:0.16,metalness:0.06}));
+      disc=new THREE.Mesh(own(shoreJitter(new THREE.CircleGeometry(1,56),shorePhase)),
+        stdMat({map:itex,bumpMap:itex,bumpScale:0.05,roughness:0.3,metalness:0.06}));
       disc.receiveShadow=true;
     }else if(f.kind==="lava"){
       var lm2=lavaMaterial();
       mapLife.waters.push(lm2);
-      disc=new THREE.Mesh(own(new THREE.CircleGeometry(1,42)),lm2);
+      disc=new THREE.Mesh(own(shoreJitter(new THREE.CircleGeometry(1,56),shorePhase)),lm2);
       disc.renderOrder=2;
     }else{
-      var wm=waterMaterial(0x0e4258,0x2b84a8,0xffe2b0);
+      var wm=waterMaterial(0x123c4e,0x35748e,0xf2ddba);
       mapLife.waters.push(wm);
-      disc=new THREE.Mesh(own(new THREE.CircleGeometry(1,42)),wm);
+      disc=new THREE.Mesh(own(shoreJitter(new THREE.CircleGeometry(1,56),shorePhase)),wm);
       disc.renderOrder=2;
     }
     disc.rotation.x=-Math.PI/2; disc.position.set(f.x,0.07,f.z);
@@ -2997,7 +3196,7 @@ function buildTerrain(){
       for(var li=0;li<7;li++){
         var la=rand(0,Math.PI*2), lr=Math.sqrt(Math.random())*0.72;
         var lx2=f.x+Math.cos(la)*f.rx*lr, lz2=f.z+Math.sin(la)*f.rz*lr;
-        decorAdd(padMat,new THREE.CircleGeometry(rand(0.32,0.55),10),lx2,0.1,lz2,-Math.PI/2,0,rand(0,3));
+        decorAdd(padMat,shoreJitter(new THREE.CircleGeometry(rand(0.32,0.55),14),rand(0,20)),lx2,0.1,lz2,-Math.PI/2,0,rand(0,3));
         if(Math.random()<0.4)
           decorAdd(flowerMats[0],new THREE.SphereGeometry(0.13,7,6),lx2,0.2,lz2,0,0,0,1,0.75,1);
       }
@@ -3023,11 +3222,37 @@ function buildTerrain(){
     mapGroup.add(mesh);
   });
 
-  /* instanced ground tufts (grass / dry shrubs / snow sparkles / ash) */
-  var tuftGeo=own(new THREE.ConeGeometry(0.23,1.2,5));
-  var tuftCap=Math.min(3050,Math.round(900*MAP_AREA));
+  /* instanced ground tufts: fans of bent blades with a dark base
+     and pale tips (grass / dry scrub / frost / ash tufts) */
+  function tuftGeometry(){
+    var pos=[],col=[],idx=[],vi=0, blades=7;
+    for(var b=0;b<blades;b++){
+      var a=b/blades*Math.PI*2+rand(-0.3,0.3);
+      var lean=rand(0.18,0.42), h=rand(0.75,1.15), w=0.055;
+      var dx=Math.cos(a), dz=Math.sin(a), px=-dz, pz=dx;
+      var bx=dx*0.06, bz=dz*0.06;
+      var mx=bx+dx*lean*0.45, mz=bz+dz*lean*0.45, my=h*0.55;
+      var tx2=bx+dx*lean, tz2=bz+dz*lean;
+      pos.push(bx-px*w,0,bz-pz*w, bx+px*w,0,bz+pz*w,
+               mx-px*w*0.6,my,mz-pz*w*0.6, mx+px*w*0.6,my,mz+pz*w*0.6,
+               tx2,h,tz2);
+      col.push(0.3,0.3,0.28, 0.3,0.3,0.28,
+               0.6,0.62,0.56, 0.6,0.62,0.56, 1,1,0.94);
+      idx.push(vi,vi+1,vi+2, vi+1,vi+3,vi+2, vi+2,vi+3,vi+4);
+      vi+=5;
+    }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+  var tuftGeo=own(tuftGeometry());
+  var tuftCap=Math.min(3600,Math.round(1100*MAP_AREA));
   var tuft=new THREE.InstancedMesh(tuftGeo,
-    stdMat({color:0xffffff,roughness:0.95,flatShading:true}),tuftCap);
+    stdMat({color:0xffffff,roughness:0.95,side:THREE.DoubleSide,vertexColors:true}),tuftCap);
+  var tuftH=mapId==="snow"?0.5:(mapId==="volcano"?0.55:
+    ((mapId==="desert"||mapId==="canyon")?0.75:1));
   var dummy=new THREE.Object3D(), tuftCol=new THREE.Color();
   var ti=0, tguard=0;
   while(ti<tuftCap&&tguard++<34000){
@@ -3044,12 +3269,13 @@ function buildTerrain(){
     for(var bj=0;bj<blockers.length;bj++)
       if(dist2(gx,gz,blockers[bj].x,blockers[bj].z)<blockers[bj].r*blockers[bj].r) inBlock=true;
     if(inBlock) continue;
-    dummy.position.set(gx,0.5,gz);
-    dummy.rotation.set(rand(-0.2,0.2),rand(0,3),rand(-0.2,0.2));
-    var gs=rand(0.7,1.6); dummy.scale.set(gs*rand(0.75,1.15),gs*rand(1,1.85),gs*rand(0.75,1.15));
+    dummy.position.set(gx,0,gz);
+    dummy.rotation.set(rand(-0.07,0.07),rand(0,Math.PI*2),rand(-0.07,0.07));
+    var gs=rand(0.75,1.55);
+    dummy.scale.set(gs*rand(0.85,1.2),gs*rand(0.8,1.4)*tuftH,gs*rand(0.85,1.2));
     dummy.updateMatrix();
     tuft.setMatrixAt(ti,dummy.matrix);
-    tuftCol.setHSL(MAP.tuft[0]+Math.random()*0.04,MAP.tuft[1],MAP.tuft[2]+Math.random()*MAP.tuft[3]);
+    tuftCol.setHSL(MAP.tuft[0]+Math.random()*0.04,MAP.tuft[1],MAP.tuft[2]+0.05+Math.random()*MAP.tuft[3]);
     tuft.setColorAt(ti,tuftCol);
     ti++;
   }
@@ -3057,6 +3283,35 @@ function buildTerrain(){
   mapGroup.add(tuft);
   tuftMesh=tuft; tuftTotal=ti;
   own(tuft);
+
+  /* scattered stones and ground clutter */
+  var pebGeo=own(roughen(new THREE.DodecahedronGeometry(1,0),0.18));
+  var pebCap=Math.min(950,Math.round(340*MAP_AREA));
+  var peb=new THREE.InstancedMesh(pebGeo,
+    stdMat({color:0xffffff,roughness:0.97,flatShading:true}),pebCap);
+  var pebBase=new THREE.Color(MAP.rock), pi2=0, pguard=0;
+  while(pi2<pebCap&&pguard++<16000){
+    var qx=rand(-WORLD.w/2+2,WORLD.w/2-2), qz=rand(-WORLD.d/2+2,WORLD.d/2-2);
+    var qBad=false;
+    for(var qa=0;qa<anchors.length;qa++)
+      if(dist2(qx,qz,anchors[qa][0],anchors[qa][1])<15*15) qBad=true;
+    for(var qr=0;qr<roadSegs.length;qr++)
+      if(distToSeg(qx,qz,roadSegs[qr][0],roadSegs[qr][1],roadSegs[qr][2],roadSegs[qr][3])<3.2) qBad=true;
+    for(var qb=0;qb<blockers.length;qb++)
+      if(dist2(qx,qz,blockers[qb].x,blockers[qb].z)<blockers[qb].r*blockers[qb].r) qBad=true;
+    if(qBad) continue;
+    var qs=rand(0.1,0.4)*(Math.random()<0.08?2.1:1);
+    dummy.position.set(qx,qs*0.3,qz);
+    dummy.rotation.set(rand(0,3),rand(0,3),rand(0,3));
+    dummy.scale.set(qs,qs*rand(0.45,0.7),qs*rand(0.7,1.1));
+    dummy.updateMatrix();
+    peb.setMatrixAt(pi2,dummy.matrix);
+    peb.setColorAt(pi2,pebBase.clone().offsetHSL(
+      rand(-0.02,0.02),rand(-0.06,0.02),rand(-0.09,0.09)));
+    pi2++;
+  }
+  peb.count=pi2; peb.receiveShadow=true;
+  mapGroup.add(peb); own(peb);
 
   /* ---- living details ---- */
   /* drifting cloud shadows */
@@ -3130,13 +3385,14 @@ function buildTerrain(){
           new THREE.Vector3(Math.cos(la2)*lean2,1,Math.sin(la2)*lean2).normalize());
         px3+=Math.cos(la2)*lean2*sc2; pz3+=Math.sin(la2)*lean2*sc2; py3+=1.05*sc2;
       }
-      for(var fr2=0;fr2<8;fr2++){
-        var fa2=fr2/8*Math.PI*2;
-        var frond=tmesh(new THREE.ConeGeometry(0.34*sc2,3.1*sc2,5),palmMat,
-          px3+Math.cos(fa2)*1.25*sc2,py3+0.32*sc2,pz3+Math.sin(fa2)*1.25*sc2);
+      for(var fr2=0;fr2<11;fr2++){
+        var fa2=fr2/11*Math.PI*2;
+        var inner2=fr2%3===0, fl3=(inner2?2.1:3.2)*sc2;
+        var frond=tmesh(roughen(new THREE.ConeGeometry(0.21*sc2,fl3,5,2),0.08),palmMat,
+          px3+Math.cos(fa2)*fl3*0.4,py3+(inner2?0.55:0.3)*sc2,pz3+Math.sin(fa2)*fl3*0.4);
         frond.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
-          new THREE.Vector3(Math.cos(fa2),-0.42,Math.sin(fa2)).normalize());
-        frond.scale.set(1,1,0.32);
+          new THREE.Vector3(Math.cos(fa2),inner2?-0.08:-0.58,Math.sin(fa2)).normalize());
+        frond.scale.set(1,1,0.3);
       }
     }else if(mapId==="volcano"){ /* dead tree creaking in the hot wind */
       var dt2=tmesh(new THREE.CylinderGeometry(0.1*sc2,0.3*sc2,3.1*sc2,7),trunkMat,0,1.5*sc2,0);
@@ -3151,17 +3407,17 @@ function buildTerrain(){
     }else{ /* pine (snowy on the snow map) or round leafy tree */
       tmesh(new THREE.CylinderGeometry(0.16*sc2,0.28*sc2,1.7*sc2,8),trunkMat,0,0.85*sc2,0);
       if(mapId==="snow"||mapId==="midnight"||Math.random()<0.5){
-        tmesh(new THREE.ConeGeometry(1.4*sc2,2.5*sc2,10),lm2,0,2.4*sc2,0);
-        tmesh(new THREE.ConeGeometry(1.05*sc2,2.1*sc2,10),lm2,0,3.6*sc2,0);
-        tmesh(new THREE.ConeGeometry(0.68*sc2,1.6*sc2,9),lm2,0,4.7*sc2,0);
+        tmesh(roughen(new THREE.ConeGeometry(1.4*sc2,2.5*sc2,12,3),0.1),lm2,0,2.4*sc2,0);
+        tmesh(roughen(new THREE.ConeGeometry(1.05*sc2,2.1*sc2,12,3),0.1),lm2,0,3.6*sc2,0);
+        tmesh(roughen(new THREE.ConeGeometry(0.68*sc2,1.6*sc2,10,2),0.1),lm2,0,4.7*sc2,0);
         if(mapId==="snow"){
           tmesh(new THREE.ConeGeometry(0.98*sc2,1.1*sc2,10),snowMat,0,3.25*sc2,0);
           tmesh(new THREE.ConeGeometry(0.5*sc2,0.9*sc2,9),snowMat,0,5.05*sc2,0);
         }
       }else{
-        var blob1=tmesh(new THREE.SphereGeometry(1.5*sc2,10,8),lm2,0,3.2*sc2,0);
+        var blob1=tmesh(roughen(new THREE.SphereGeometry(1.5*sc2,13,10),0.11),lm2,0,3.2*sc2,0);
         blob1.scale.y=0.88;
-        var blob2=tmesh(new THREE.SphereGeometry(1.0*sc2,9,7),
+        var blob2=tmesh(roughen(new THREE.SphereGeometry(1.0*sc2,11,8),0.11),
           leafMats[Math.floor(Math.random()*leafMats.length)],0.95*sc2,2.6*sc2,0.4*sc2);
         blob2.scale.y=0.85;
       }
@@ -3403,17 +3659,17 @@ function initScene(){
     cloud.userData.speed=rand(0.7,1.6);
     scene.add(cloud); clouds.push(cloud);
   }
-  hemiLight=new THREE.HemisphereLight(MAP.hemiSky,MAP.hemiGround,0.5); scene.add(hemiLight);
+  hemiLight=new THREE.HemisphereLight(MAP.hemiSky,MAP.hemiGround,0.55); scene.add(hemiLight);
   var sun=new THREE.DirectionalLight(MAP.sunCol,MAP.sunI);
   sun.position.set(-62,52,38); sun.castShadow=true;
   sun.shadow.mapSize.set(QUALITY[qualityLevel].shadow,QUALITY[qualityLevel].shadow);
   sun.shadow.camera.left=-58; sun.shadow.camera.right=58;
   sun.shadow.camera.top=50; sun.shadow.camera.bottom=-50;
   sun.shadow.camera.near=8; sun.shadow.camera.far=275;
-  sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.05; sun.shadow.radius=3;
+  sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.08; sun.shadow.radius=3;
   scene.add(sun); scene.add(sun.target);
   sunLight=sun;
-  fillLight=new THREE.DirectionalLight(MAP.fill,0.26);
+  fillLight=new THREE.DirectionalLight(MAP.fill,0.22);
   fillLight.position.set(55,38,-45); scene.add(fillLight);
   flashLight=new THREE.PointLight(0xffb36b,0,34,1.6); scene.add(flashLight);
 
@@ -4545,6 +4801,7 @@ function newGame(){
     }
   });
   cam.x=MAP.me[0]*0.82; cam.z=MAP.me[1]*0.82; cam.dist=players>2?62:56;
+  minimapState=null; minimapNoteText="";
   var note=$("mapNote");
   if(note) note.textContent=t("mapNote",MAP.name,players);
   G.log=[];
@@ -6510,9 +6767,122 @@ function updateSelPanel(){
   $("selTitle").textContent=title;
   $("attackMoveBtn").classList.toggle("on",!!G.attackMoveArm);
 }
+/* ================= Minimap / radar =================
+   The map is a radar screen: it only opens once a finished Radar
+   stands, and it falls the moment power runs short (use > cap —
+   the same low-power state that silences the turrets) or the
+   Radar itself is lost. Selling the Radar drops it too. */
+var minimapState=null, minimapNoteText="", minimapFlashAt=0;
+function minimapStatus(){
+  if(!hasBuilding("me","radar")) return "noradar";
+  if(powerOf("me").low) return "lowpower";
+  return "online";
+}
+function refreshMinimapState(){
+  var st=minimapStatus(), prev=minimapState;
+  if(st!==prev){
+    minimapState=st;
+    minimapFlashAt=performance.now();
+    $("minimap").classList.toggle("off",st!=="online");
+    $("mapNote").classList.toggle("off",st!=="online");
+    /* announce real transitions during a battle only — not the
+       opening state, the menu backdrop, or the game-over screen */
+    if(prev!==null&&G.started&&!G.over){
+      if(st==="online"){
+        logMsg(t("mapOnlineLog")); readySound();
+        eva("Radar online.","radarOnline",8000);
+      }else if(st==="lowpower"){
+        logMsg(t("mapOfflinePowerAlert"));
+        alertMsg(t("mapOfflinePowerAlert"),"mapOffline",10);
+      }else{
+        logMsg(t("mapOfflineRadarAlert"));
+        alertMsg(t("mapOfflineRadarAlert"),"mapOffline",10);
+        eva("Radar offline.","radarOffline",8000);
+      }
+    }
+  }
+  var note=st==="online"?t("mapNote",MAP.name,players)
+    :st==="lowpower"?t("mapNoteLowPower")
+    :techLocked("building","radar")?t("mapNoteRadarLocked",unlockMissionNum("building","radar"))
+    :sitesOf("me","radar").length?t("mapNoteRadarBuilding")
+    :t("mapNoteNoRadar");
+  if(note!==minimapNoteText){
+    minimapNoteText=note;
+    $("mapNote").textContent=note;
+    $("minimap").setAttribute("aria-label",
+      st==="online"?t("minimapAria"):note);
+  }
+  return st;
+}
+function minimapFlash(x,W,H){
+  if(reducedMotion) return;
+  var age=performance.now()-minimapFlashAt;
+  if(age<0||age>380) return;
+  x.fillStyle="rgba(215,230,200,"+(0.34*(1-age/380)).toFixed(3)+")";
+  x.fillRect(0,0,W,H);
+}
+function drawMinimapOffline(x,W,H,st){
+  var now=performance.now(), cx=W/2, cy=H/2;
+  x.fillStyle="#0a0f0d"; x.fillRect(0,0,W,H);
+  /* dead scope: faint range rings and crosshair, no signal */
+  x.strokeStyle="rgba(157,179,138,.14)"; x.lineWidth=1;
+  [0.32,0.62,0.92].forEach(function(f){
+    x.beginPath(); x.arc(cx,cy,H/2*f,0,7); x.stroke();
+  });
+  x.beginPath();
+  x.moveTo(cx-H/2,cy); x.lineTo(cx+H/2,cy);
+  x.moveTo(cx,cy-H/2); x.lineTo(cx,cy+H/2); x.stroke();
+  /* static noise — heavier, with a rolling dark band, when the
+     power is out */
+  var n=reducedMotion?140:(st==="lowpower"?620:380);
+  for(var i=0;i<n;i++){
+    var a=Math.random()*(st==="lowpower"?0.20:0.13);
+    x.fillStyle="rgba(190,205,175,"+a.toFixed(3)+")";
+    x.fillRect(Math.random()*W,Math.random()*H,2,1.4);
+  }
+  if(st==="lowpower"&&!reducedMotion){
+    var ry=((now/9)%(H+70))-35;
+    var grad=x.createLinearGradient(0,ry-26,0,ry+26);
+    grad.addColorStop(0,"rgba(0,0,0,0)");
+    grad.addColorStop(0.5,"rgba(0,0,0,.45)");
+    grad.addColorStop(1,"rgba(0,0,0,0)");
+    x.fillStyle=grad; x.fillRect(0,ry-26,W,52);
+  }
+  /* scanlines */
+  x.fillStyle="rgba(0,0,0,.16)";
+  for(var sy=0;sy<H;sy+=3) x.fillRect(0,sy,W,1);
+  /* message plate */
+  x.fillStyle="rgba(5,8,6,.74)";
+  x.beginPath();
+  if(x.roundRect) x.roundRect(cx-158,cy-44,316,88,9);
+  else x.rect(cx-158,cy-44,316,88);
+  x.fill();
+  x.strokeStyle=st==="lowpower"?"rgba(216,160,138,.4)":"rgba(200,178,138,.35)";
+  x.lineWidth=1; x.stroke();
+  var blink=st==="lowpower"&&!reducedMotion
+    ?0.72+0.28*Math.sin(now/190):1;
+  x.save();
+  x.globalAlpha=blink;
+  x.textAlign="center"; x.textBaseline="middle";
+  try{ x.direction=lang==="he"?"rtl":"ltr"; }catch(e){}
+  x.fillStyle=st==="lowpower"?"#d8a08a":"#c8b28a";
+  x.font="800 31px Rubik, sans-serif";
+  x.fillText(t(st==="lowpower"?"mapOffLowPowerTitle":"mapOffNoRadarTitle"),cx,cy-17);
+  x.globalAlpha=0.92;
+  x.fillStyle="#a9b79b";
+  x.font="600 15.5px Rubik, sans-serif";
+  x.fillText(t(st==="lowpower"?"mapOffLowPowerSub":"mapOffNoRadarSub"),cx,cy+18);
+  x.restore();
+  /* vignette */
+  var vg=x.createRadialGradient(cx,cy,H*0.34,cx,cy,H*0.78);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.5)");
+  x.fillStyle=vg; x.fillRect(0,0,W,H);
+}
 function drawMinimap(){
   var cv=$("minimap"), x=cv.getContext("2d");
   var W=cv.width,H=cv.height;
+  var st=refreshMinimapState();
+  if(st!=="online"){ drawMinimapOffline(x,W,H,st); minimapFlash(x,W,H); return; }
   x.fillStyle=MAP.mini.bg; x.fillRect(0,0,W,H);
   x.fillStyle=MAP.mini.patch;
   for(var i=0;i<40;i++) x.fillRect((i*97)%W,(i*61)%H,26,14);
@@ -6573,10 +6943,23 @@ function drawMinimap(){
       }
     }
   });
+  /* radar sweep rolling out from your command center */
+  if(!reducedMotion){
+    var hq=buildingsOf("me","hq")[0];
+    var sx=hq?mx(hq.x):W/2, sy=hq?mz(hq.z):H/2;
+    var sa=performance.now()/1500, sr=Math.hypot(W,H);
+    x.fillStyle="rgba(185,196,142,.09)";
+    x.beginPath(); x.moveTo(sx,sy);
+    x.arc(sx,sy,sr,sa-0.55,sa); x.closePath(); x.fill();
+    x.strokeStyle="rgba(185,196,142,.38)"; x.lineWidth=1.4;
+    x.beginPath(); x.moveTo(sx,sy);
+    x.lineTo(sx+Math.cos(sa)*sr,sy+Math.sin(sa)*sr); x.stroke();
+  }
   /* camera viewport approx */
   var vw=cam.dist*1.25/WORLD.w*W, vh=cam.dist*0.78/WORLD.d*H;
   x.strokeStyle="rgba(255,255,255,.9)"; x.lineWidth=1.6;
   x.strokeRect(mx(cam.x)-vw/2,mz(cam.z)-vh/2,vw,vh);
+  minimapFlash(x,W,H);
 }
 
 /* ================= Input ================= */
@@ -6840,12 +7223,21 @@ function initInput(){
   /* minimap */
   var mm=$("minimap"), mmDrag=false;
   function mmJump(ev){
+    if(minimapStatus()!=="online") return;
     var r=mm.getBoundingClientRect();
     var fx=(ev.clientX-r.left)/r.width, fy=(ev.clientY-r.top)/r.height;
     cam.x=fx*WORLD.w-WORLD.w/2;
     cam.z=fy*WORLD.d-WORLD.d/2;
   }
-  mm.addEventListener("pointerdown",function(ev){ mmDrag=true; mm.setPointerCapture(ev.pointerId); mmJump(ev); });
+  mm.addEventListener("pointerdown",function(ev){
+    if(minimapStatus()!=="online"){
+      deniedSound();
+      if(G&&G.started&&!G.over)
+        alertMsg(minimapNoteText||t("mapNoteNoRadar"),"mapOffTap",6);
+      return;
+    }
+    mmDrag=true; mm.setPointerCapture(ev.pointerId); mmJump(ev);
+  });
   mm.addEventListener("pointermove",function(ev){ if(mmDrag) mmJump(ev); });
   mm.addEventListener("pointerup",function(){ mmDrag=false; });
 }
