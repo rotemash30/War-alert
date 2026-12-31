@@ -278,6 +278,11 @@
   .startbtn:hover{filter:brightness(1.1)}
   .startbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   #startOverlay .helpPanel{margin:0 20px 20px}
+  .visitsLine{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(120,150,200,.22);
+    text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);
+    font-variant-numeric:tabular-nums;line-height:1.5}
+  .visitsLine[hidden]{display:none}
+  .visitsLine b{color:#e8c87a;font-weight:900}
   .bigresult{font-size:54px;text-align:center;line-height:1;margin-bottom:6px}
   .center{text-align:center}
   /* ---------- battle results table (game-over card) ---------- */
@@ -576,6 +581,7 @@
           </div>
           <button class="helpBtn" id="helpBtn" aria-expanded="false" aria-controls="helpPanel" data-i18n-html="helpBtnHtml">How to play? Click for instructions <span class="chev">▾</span></button>
           <button class="helpBtn" id="watchIntroBtn" type="button" data-i18n="watchIntro">▶ Watch the intro</button>
+          <div class="visitsLine" id="visitsLine" aria-live="polite" hidden></div>
         </aside>
         <button class="startbtn" id="startBtn" data-i18n="startBtn">To battle!</button>
       </div>
@@ -680,6 +686,7 @@ en:{
   startBtn:"To battle!", againBtn:"New game",
   introSkip:"Skip intro", introSoundOn:"Sound on", introSoundOff:"Sound off",
   introAria:"War on Land intro video", watchIntro:"▶ Watch the intro",
+  visitsToday:"Visits today: {0}", visitsTotal:"Total visits: {0}",
   about1:"The game is real-time, Red Alert style: build a base, harvest gold with trucks, raise an army of soldiers, robots, tanks and attack helicopters — and destroy every enemy building before they destroy yours. Everything happens now, no turns. With cinematic war sound — cannon fire, explosions, radio reports and battle music — and natural, realistic battlefield colors. Speakers recommended.",
   about2:"And now eight living battlefields to choose from — and every one of them bigger than before: a green valley with lakes and birds, a golden desert with oases, a snowfield with a frozen lake, a volcano with boiling lava and embers in the air, plus four new maps: an emerald jungle, a red canyon, an azure coast around a lagoon, and a midnight ridge of glowing crystals. Battles of up to 4 players, you against up to three rivals in different colors who also fight each other — and a repair vehicle that fixes damaged units and buildings.",
   about3:"And new soldiers from the barracks: bazooka troopers who blow up tanks and helicopters, long-range snipers, and grenadiers with area damage. Build an Armory to research stronger weapons and armor for your soldiers and vehicles.",
@@ -947,6 +954,7 @@ he:{
   startBtn:"לצאת לקרב!", againBtn:"משחק חדש",
   introSkip:"דלג על הסרטון", introSoundOn:"הפעל סאונד", introSoundOff:"השתק",
   introAria:"סרטון הפתיחה של War on Land", watchIntro:"▶ צפה בסרטון הפתיחה",
+  visitsToday:"כניסות היום: {0}", visitsTotal:"סך כל הכניסות: {0}",
   about1:"המשחק עבר לזמן אמת, בסגנון רד אלרט: בנה בסיס, קצור זהב עם משאיות, הקם צבא של חיילים, רובוטים, טנקים ומסוקי קרב — והשמד את כל מבני האויב לפני שהוא משמיד את שלך. הכול קורה עכשיו, בלי תורות. עם סאונד מלחמה קולנועי — ירי תותחים, פיצוצים, דיווחי קשר ומוזיקת קרב — וצבעי שדה קרב טבעיים וריאליסטיים. מומלץ עם רמקולים.",
   about2:"ועכשיו שמונה שדות קרב חיים לבחירה — וכולם גדולים מבעבר: עמק ירוק עם אגמים וציפורים, מדבר זהב עם נאות מדבר, שדה שלג עם אגם קפוא, הר געש עם לבה רותחת וגחלים באוויר, ועוד ארבע מפות חדשות: ג׳ונגל אזמרגדי, קניון אדום, חוף תכלת סביב לגונה, ורכס חצות עם גבישים זוהרים. קרבות של עד 4 שחקנים, אתה מול עד שלושה יריבים בצבעים שונים שגם נלחמים זה בזה — ורכב תיקון שמתקן יחידות ומבנים פגועים.",
   about3:"ועכשיו גם חיילים חדשים מהצריף: חיילי בזוקה שמפוצצים טנקים ומסוקים, צלפים בטווח ארוך, וחיילי רימונים עם נזק אזורי. בנה נשקייה כדי לחקור נשק ושריון חזקים יותר לחיילים ולרכבים.",
@@ -1248,7 +1256,61 @@ function applyLang(l){
   if(typeof updateStartBtn==="function") updateStartBtn();
   if(typeof updateIntroLabels==="function") updateIntroLabels();
   if(typeof updateObjectiveHUD==="function") updateObjectiveHUD();
+  if(typeof renderVisits==="function") renderVisits();
 }
+
+/* ================= Visit counter (anonymous) =================
+   A tiny public counter (Abacus) so the owner can see how many
+   visits the game gets: today and in total. No personal data is
+   sent — just two key names. Each browser session counts once
+   (sessionStorage guard, keyed by the visitor's local date, so a
+   session that crosses midnight counts the new day too); later
+   loads in the same session only read. Any failure (offline,
+   blocked, API down) leaves the line hidden and never blocks
+   or slows the game. */
+var visitCounts={today:null,total:null};
+function renderVisits(){
+  var el=document.getElementById("visitsLine");
+  if(!el) return;
+  var parts=[];
+  function fmt(n){ return Math.round(n).toLocaleString(lang==="he"?"he-IL":"en-US"); }
+  if(visitCounts.today!==null)
+    parts.push(t("visitsToday","<b>"+fmt(visitCounts.today)+"</b>"));
+  if(visitCounts.total!==null)
+    parts.push(t("visitsTotal","<b>"+fmt(visitCounts.total)+"</b>"));
+  if(!parts.length){ el.hidden=true; el.innerHTML=""; return; }
+  el.innerHTML=parts.join(" · ");
+  el.hidden=false;
+}
+function countVisit(){
+  try{
+    if(typeof fetch!=="function") return;
+    var NS="war-on-land-rotemash30-2026";
+    var now=new Date();
+    function pad(n){ return (n<10?"0":"")+n; }
+    var dayKey="visits-"+now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    var counted=false;
+    try{ counted=window.sessionStorage.getItem("warOnLand.visitCounted")===dayKey; }catch(e){}
+    var verb=counted?"get":"hit";
+    if(!counted){
+      try{ window.sessionStorage.setItem("warOnLand.visitCounted",dayKey); }catch(e){}
+    }
+    function fetchCount(key,slot){
+      fetch("https://abacus.jasoncameron.dev/"+verb+"/"+NS+"/"+key,
+        {method:"GET",cache:"no-store"})
+        .then(function(r){ if(!r.ok) throw new Error("counter "+r.status); return r.json(); })
+        .then(function(d){
+          if(d&&typeof d.value==="number"&&isFinite(d.value)){
+            visitCounts[slot]=d.value; renderVisits();
+          }
+        })
+        .catch(function(){ /* silent: the line simply stays hidden */ });
+    }
+    fetchCount(dayKey,"today");
+    fetchCount("visits-total","total");
+  }catch(e){ /* never let the counter touch the game */ }
+}
+countVisit();
 
 window.addEventListener("error",function(e){
   var d=document.createElement("div"); d.className="glerr";
