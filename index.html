@@ -48,11 +48,15 @@
   #hint{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;
     font-weight:700;font-size:14px;color:#12203a;background:linear-gradient(180deg,#ffe9a8,var(--gold));
     border:1px solid #b97e0e;padding:6px 18px;border-radius:8px;white-space:nowrap;max-width:94%;display:none}
-  #selPanel{position:absolute;bottom:12px;left:12px;z-index:8;display:none;
-    background:rgba(10,17,30,.92);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:min(430px,92%)}
-  #selPanel .t{font-family:"Rubik",sans-serif;font-weight:800;font-size:14.5px;margin-bottom:7px}
-  #selPanel .row{display:flex;gap:6px;flex-wrap:wrap}
-  .cbtn{background:#16263f;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;min-height:36px}
+  #selPanel{position:absolute;bottom:10px;left:10px;z-index:8;display:none;
+    background:rgba(10,17,30,.92);border:1px solid var(--line);border-radius:10px;padding:7px 9px;max-width:min(360px,88%)}
+  #selPanel .t{font-family:"Rubik",sans-serif;font-weight:800;font-size:13px;margin-bottom:5px}
+  #selPanel .row{display:flex;gap:5px;flex-wrap:wrap}
+  /* single unit selected: no options window, just a small count chip */
+  #selPanel.compact{padding:5px 10px;border-radius:999px}
+  #selPanel.compact .t{margin-bottom:0;font-size:12.5px}
+  #selPanel.compact .row{display:none}
+  .cbtn{background:#16263f;border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-weight:700;font-size:12.5px;min-height:30px}
   .cbtn:hover{border-color:var(--teal)}
   .cbtn.on{border-color:var(--gold);color:var(--gold)}
   .cbtn.danger:hover{border-color:var(--red)}
@@ -832,6 +836,8 @@ en:{
   placingSuffix:" — pick a spot on the map",
   selHp:"{0} · HP {1}/{2}", selOwned:" · owned by {0}",
   selConstructing:"{0} · building {1}% · HP {2}/{3}",
+  selUnitsInfo:"{0} of {1} units selected",
+  selUnitInfo:"1 of {0} units selected",
   cancelConstruction:"Cancel construction",
   grenadeHint:"Grenadiers cannot hit helicopters — send bazooka or rifle soldiers!",
   repairOnWay:"Repair vehicle on its way to repair",
@@ -1097,6 +1103,8 @@ he:{
   placingSuffix:" — בחר מקום על המפה",
   selHp:"{0} · חיים {1}/{2}", selOwned:" · של {0}",
   selConstructing:"{0} · בבנייה {1}% · חיים {2}/{3}",
+  selUnitsInfo:"נבחרו {0} מתוך {1} יחידות",
+  selUnitInfo:"נבחרה יחידה אחת מתוך {0}",
   cancelConstruction:"בטל בנייה",
   grenadeHint:"חיילי רימונים לא פוגעים במסוקים — שלח חיילי בזוקה או רובה!",
   repairOnWay:"רכב התיקון בדרך לתקן",
@@ -7192,6 +7200,9 @@ function updateSelPanel(){
   var panel=$("selPanel");
   if(!G||(!G.selected.length&&!G.selBuilding)){ panel.style.display="none"; return; }
   panel.style.display="block";
+  /* one unit selected: no options window — just a small count chip */
+  var single=!G.selBuilding&&G.selected.length===1;
+  panel.classList.toggle("compact",single);
   var title;
   if(G.selBuilding){
     var b=G.selBuilding;
@@ -7214,17 +7225,27 @@ function updateSelPanel(){
     $("sellBtn").hidden=b.side!=="me"||b.type==="hq";
     $("sellBtn").textContent=b.constructing?t("cancelConstruction"):t("sellBuilding");
     $("attackMoveBtn").style.display="none"; $("stopBtn").style.display="none";
+    $("armyBtn").style.display="";
   }else{
     var counts={};
     G.selected.forEach(function(u){ counts[u.type]=(counts[u.type]||0)+1; });
-    title=Object.keys(counts).map(function(t){return UNITS[t].name+" ×"+counts[t];}).join(" · ");
+    var types=Object.keys(counts), n=G.selected.length;
+    /* unit-count info: how many are selected out of all your units,
+       then the breakdown by type (a single type needs no ×count) */
+    title=(n===1?t("selUnitInfo",unitsOf("me").length)
+      :t("selUnitsInfo",n,unitsOf("me").length))+" · "+
+      (types.length===1?UNITS[types[0]].name
+        :types.map(function(ty){return UNITS[ty].name+" ×"+counts[ty];}).join(" · "));
     var upNames=UPGRADE_ORDER.filter(function(id){
       return hasUpgrade("me",id)&&G.selected.some(function(u){
         return upgradeClass(u.type)===UPGRADES[id].cls; });
     }).map(function(id){ return "★ "+UPGRADES[id].name; });
     if(upNames.length) title+=" · "+upNames.join(" · ");
     $("sellBtn").hidden=true;
-    $("attackMoveBtn").style.display=""; $("stopBtn").style.display="";
+    var optDisplay=single?"none":"";
+    $("attackMoveBtn").style.display=optDisplay;
+    $("stopBtn").style.display=optDisplay;
+    $("armyBtn").style.display=optDisplay;
   }
   $("selTitle").textContent=title;
   $("attackMoveBtn").classList.toggle("on",!!G.attackMoveArm);
