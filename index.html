@@ -276,6 +276,39 @@
   #startOverlay .helpPanel{margin:0 20px 20px}
   .bigresult{font-size:54px;text-align:center;line-height:1;margin-bottom:6px}
   .center{text-align:center}
+  /* ---------- battle results table (game-over card) ---------- */
+  #overOverlay.won .card{border-top-color:var(--gold)}
+  #overOverlay .startbtn{margin-top:9px}
+  .resWrap{margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;background:rgba(8,14,26,.55);
+    box-shadow:inset 0 1px 0 rgba(190,215,255,.07)}
+  .resTable{width:100%;border-collapse:collapse;font-size:14.5px}
+  .resTable caption{caption-side:top;text-align:start;padding:11px 14px 9px;
+    font-family:"Rubik",sans-serif;font-weight:900;font-size:16px;color:#e8c87a;
+    background:linear-gradient(180deg,rgba(217,164,65,.16),rgba(217,164,65,.05));
+    border-bottom:1px solid rgba(217,164,65,.45)}
+  .resTable th{font-family:"Rubik",sans-serif;font-size:11.5px;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    padding:7px 14px 6px;border-bottom:1px solid var(--line);
+    background:rgba(13,22,38,.7)}
+  .resTable th:first-child{text-align:start}
+  .resTable th:last-child{text-align:end}
+  .resTable td{padding:8px 14px;border-bottom:1px dashed rgba(120,150,200,.16);
+    line-height:1.4}
+  .resTable tbody tr:last-child td{border-bottom:none}
+  .resTable tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+  .resTable td.k{color:var(--muted);font-weight:600;text-align:start}
+  .resTable td.v{color:var(--ink);font-weight:800;text-align:end;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .resTable td.v.gold{color:#e8c87a}
+  @media (max-width:860px){
+    .bigresult{font-size:42px}
+    .resTable{font-size:13.5px}
+    .resTable caption{padding:9px 12px 7px;font-size:15px}
+    .resTable th{padding:6px 12px 5px}
+    .resTable td{padding:6px 12px}
+    .menubtn{padding:11px 12px;font-size:15px}
+  }
   .glerr{position:absolute;inset:auto 12px 12px 12px;z-index:30;background:rgba(120,20,20,.94);color:#fff;
     border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700}
   @media (max-width:860px){
@@ -379,7 +412,7 @@
     background:rgba(10,17,30,.9);border:1px solid rgba(217,164,65,.55);
     padding:7px 13px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.45);
     unicode-bidi:plaintext;text-align:start}
-  .menubtn{margin-top:9px}
+  .menubtn{margin-top:9px;border-style:solid;background:rgba(22,38,63,.92);padding:13px 14px;font-size:16px}
   .helpBtn[hidden],.startbtn[hidden]{display:none}
   @media (max-width:860px){
     .missionGrid{grid-template-columns:1fr 1fr;gap:8px}
@@ -452,7 +485,7 @@
       <button data-lang="he" aria-pressed="false">עברית</button>
     </div>
     <div id="log"><h3 data-i18n="logTitle">Battle reports</h3><ul id="logList"></ul></div>
-    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
+    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target. An attack order never sends it charging at the enemy — it stays put, looks for whoever is damaged nearby and repairs them; reposition it with a plain move order.<br><b>Anti-missile:</b> an Anti-Missile Battery (Buildings, after Radar) guards the sky over your base: when a giant missile comes in, each powered battery fires an interceptor with a 60% chance to destroy it mid-air. More batteries stack their chances; low power silences them.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
   </aside>
 </div>
 
@@ -556,8 +589,8 @@
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
         <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.</span></li>
         <li><span class="n">3</span><span data-i18n-html="how3"><b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Build an Armory and research in the Upgrades tab: +30% damage and +40% armor for soldiers and for vehicles — existing units upgrade too. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).</span></li>
-        <li><span class="n">4</span><span data-i18n-html="how4"><b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.</span></li>
-        <li><span class="n">5</span><span data-i18n-html="how5"><b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!</span></li>
+        <li><span class="n">4</span><span data-i18n-html="how4"><b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too. Build Anti-Missile Batteries (after Radar) to intercept giant missiles over your base — 60% success per battery, and they need power.</span></li>
+        <li><span class="n">5</span><span data-i18n-html="how5"><b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. An attack order never sends it charging at the enemy — it stays and repairs whoever is damaged nearby. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!</span></li>
       </ul>
       <h2 data-i18n="mapsTitle">The maps</h2>
       <ul class="mapGuide" id="mapGuide"></ul>
@@ -574,9 +607,10 @@
     <div class="bigresult" id="overIcon"></div>
     <h1 class="center" id="overTitle"></h1>
     <p class="center" id="overText"></p>
+    <div class="resWrap"><table class="resTable" id="resTable"></table></div>
     <button class="startbtn" id="nextBtn" data-i18n="nextMission" hidden>Next mission</button>
     <button class="startbtn" id="againBtn">New game</button>
-    <button class="helpBtn menubtn" id="menuBtn" data-i18n="backToMenu" hidden>Back to menu</button>
+    <button class="helpBtn menubtn" id="menuBtn" data-i18n="backToMenu" hidden>Back to main menu</button>
   </div>
 </div>
 
@@ -650,12 +684,12 @@ en:{
   how1:"<b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.",
   how2:"<b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.",
   how3:"<b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Build an Armory and research in the Upgrades tab: +30% damage and +40% armor for soldiers and for vehicles — existing units upgrade too. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).",
-  how4:"<b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.",
-  how5:"<b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!",
+  how4:"<b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too. Build Anti-Missile Batteries (after Radar) to intercept giant missiles over your base — 60% success per battery, and they need power.",
+  how5:"<b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. An attack order never sends it charging at the enemy — it stays and repairs whoever is damaged nearby. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!",
   setPlayers:"<b>Players:</b> 2 — you against the Reds, on a big map. 3 — the Purples join too, and the map grows again. 4 — the Oranges as well, on an enormous battlefield. More players, bigger map, and all rivals also fight each other.",
   setDiff:"<b>Difficulty:</b> Easy — small, slow attack waves. Normal — a fair fight. Hard — a fast, rich enemy.",
   setGraphics:"<b>Graphics:</b> High — natural realistic colors and soft daylight. Medium — balanced, recommended on mobile. Low — fast, for weak phones. You can switch mid-battle too, with the ✦ button at the top.",
-  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
+  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target. An attack order never sends it charging at the enemy — it stays put, looks for whoever is damaged nearby and repairs them; reposition it with a plain move order.<br><b>Anti-missile:</b> an Anti-Missile Battery (Buildings, after Radar) guards the sky over your base: when a giant missile comes in, each powered battery fires an interceptor with a 60% chance to destroy it mid-air. More batteries stack their chances; low power silences them.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
   b_hq_name:"Command Center", b_hq_desc:"Heart of the base. Allows building structures.",
   b_power_name:"Power Plant", b_power_desc:"+100 power for the base.",
   b_refinery_name:"Refinery", b_refinery_desc:"Receives gold from trucks. Comes with a truck.",
@@ -665,6 +699,7 @@ en:{
   b_helipad_name:"Helicopter Pad", b_helipad_desc:"Unlocks the Air tab: attack helicopter production.",
   b_turret_name:"Defense Turret", b_turret_desc:"Fires automatically at enemies — helicopters too.",
   b_silo_name:"Missile Silo", b_silo_desc:"Every ready silo launches a giant missile together with one launch press. Reloads every 80 seconds.",
+  b_antimissile_name:"Anti-Missile Battery", b_antimissile_desc:"Intercepts giant missiles in the sky over your base — 60% success chance per battery, one missile at a time. Needs power.",
   b_armory_name:"Armory", b_armory_desc:"Research upgrades: stronger weapons and armor for soldiers and vehicles. Open the Upgrades tab.",
   up_infDmg_name:"Soldier Weapons", up_infDmg_desc:"+30% damage for all soldiers — rifle, bazooka, sniper, grenadier. Existing soldiers too.",
   up_infArmor_name:"Soldier Armor", up_infArmor_desc:"+40% health for all soldiers, existing and new.",
@@ -696,7 +731,7 @@ en:{
   u_robot_name:"Battle Robot", u_robot_desc:"Strong against buildings and units.",
   u_tank_name:"Light Tank", u_tank_desc:"Balanced armor and cannon.",
   u_heavy_name:"Heavy Tank", u_heavy_desc:"A monster with area damage. Requires a Radar.",
-  u_repair_name:"Repair Vehicle", u_repair_desc:"Repairs damaged units and buildings near it. Click a damaged target to send it there.",
+  u_repair_name:"Repair Vehicle", u_repair_desc:"Repairs damaged units and buildings near it. Click a damaged target to send it there. Never charges on an attack order — it stays and repairs.",
   u_truck_name:"Harvester Truck", u_truck_desc:"Harvests gold automatically.",
   u_heli_name:"Attack Helicopter", u_heli_desc:"Flies over buildings and units and launches rockets. Beware defense turrets!",
   map_valley_name:"Green Valley", map_valley_desc:"Lakes, forest and birds. Bases in opposite corners.",
@@ -735,6 +770,10 @@ en:{
   constructionCancelledLog:"Construction of {0} cancelled — {1} refunded.",
   newTruckLog:"A new harvester truck rolled out to work.",
   siloPlacedLog:"The missile silo will be loaded in 20 seconds — one launch press fires every ready silo together.",
+  antimissilePlacedLog:"Anti-missile battery ready — it will try to intercept giant missiles over your base (60% per battery).",
+  interceptLog:"Anti-missile battery intercepted a giant missile in the sky!",
+  interceptMissLog:"The interceptor missed — the missile is still coming!",
+  foeInterceptLog:"{0} intercepted your giant missile!",
   heliFirstLog:"First attack helicopter in the air! Select it and send it to attack.",
   heliMoreLog:"Another attack helicopter is ready at the pad.",
   bazookaFirstLog:"First bazooka soldier ready — send him against tanks and helicopters!",
@@ -796,6 +835,7 @@ en:{
   cancelConstruction:"Cancel construction",
   grenadeHint:"Grenadiers cannot hit helicopters — send bazooka or rifle soldiers!",
   repairOnWay:"Repair vehicle on its way to repair",
+  repairNoAttack:"Repair vehicle stays put — looking for whoever needs repair",
   launchedManyLog:"{0} giant missiles launched — from every ready silo!",
   launchedOneLog:"Giant missile launched!",
   attackMoveHint:"Pick a target for attack-move",
@@ -807,7 +847,11 @@ en:{
   overWinMany:"Every rival was eliminated — you are the last one left with buildings on {0}. The land is yours, Commander.",
   overWinOne:"All enemy buildings were destroyed. The land is yours.",
   overLose:"The enemy destroyed all your buildings. Next time: more turrets, a repair vehicle at home, and an army at home.",
-  overStats:" Battle time: {0} · Buildings built: {1} · Gold harvested: {2} · Enemies destroyed: {3}",
+  resTitle:"Battle results", resStat:"Statistic", resValue:"Result",
+  resMap:"Map", resMission:"Mission", resTime:"Battle time",
+  resBuilt:"Buildings built", resEarned:"Gold harvested",
+  resKills:"Enemies destroyed", resIntercepts:"Missiles intercepted", resUnitsLeft:"Units remaining",
+  resBuildingsLeft:"Buildings remaining",
   modeAria:"Game mode", modeSkirmish:"Skirmish", modeCampaign:"Campaign",
   chooseMission:"Choose a mission", missionLabel:"Mission {0}",
   startMission:"Start Mission {0}", objectiveLabel:"Objective",
@@ -822,7 +866,7 @@ en:{
   objProgressTargets:"Targets left: {0}", objProgressRivals:"Rivals left: {0}",
   missionCompleteTitle:"Mission {0} complete!", missionFailedTitle:"Mission failed…",
   missionFailedText:"The base has fallen, Commander. Next time: more turrets, a repair vehicle at home, and an army at home — then try the mission again.",
-  nextMission:"Next mission", replayMission:"Replay mission", backToMenu:"Back to menu",
+  nextMission:"Next mission", replayMission:"Replay mission", backToMenu:"Back to main menu",
   missionStartLog:"Mission {0}: {1} — {2}",
   missionWaveAlert:"Enemy reinforcements from {0} are heading your way! ({1} units)",
   missionReinforceLog:"Reinforcements arrived! {0} units joined your army.",
@@ -849,7 +893,7 @@ en:{
   m5_obj:"Destroy all enemy Refineries and Robot Factories.",
   m5_outro:"Their production is in ruins. In desperation, the enemy is building missile silos in the snow…",
   m6_name:"Missile Winter",
-  m6_brief:"Enemy missile silos in the Snowfield can level our base from across the map. You now have the Missile Silo too — build one, spread your forces out, and destroy every enemy silo before the missiles decide the war.",
+  m6_brief:"Enemy missile silos in the Snowfield can level our base from across the map. You now have the Missile Silo too — build one, spread your forces out, and destroy every enemy silo before the missiles decide the war. You can also build Anti-Missile Batteries to intercept their missiles in the sky.",
   m6_obj:"Destroy all enemy Missile Silos.",
   m6_outro:"The silos are silent. Every army left is converging on the volcano for the final battle.",
   m7_name:"Ring of Fire",
@@ -905,12 +949,12 @@ he:{
   how1:"<b>כלכלה:</b> המשאית שלך כבר קוצרת זהב מהשדה הקרוב ומחזירה אותו לבית הזיקוק. עוד בתי זיקוק ומשאיות = עוד כסף.",
   how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, הצב אותו על המפה ליד הבסיס, והוא ייבנה שם מול העיניים. מבנה עובד רק כשהבנייה מסתיימת — ואפשר לתקוף אותו באמצע הבנייה, אז שמור על אתרי הבנייה. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט, המגדלים שותקים והמפה כבית.",
   how3:"<b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בנה נשקייה וחקור בלשונית השדרוגים: +30% נזק ו־+40% שריון לחיילים ולרכבים — גם יחידות קיימות משתדרגות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).",
-  how4:"<b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו! והרס משאית קציר לא מספיק — היריב ימכור מגדלים ומבנים כדי לקנות משאית חדשה, אז פגע גם במפעל ובבית הזיקוק שלו.",
-  how5:"<b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. המפות גדולות והבסיסים רחוקים זה מזה, עם שדה זהב ליד כל בסיס. בקרב של 3–4 שחקנים המפה גדלה עוד יותר, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!",
+  how4:"<b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו! והרס משאית קציר לא מספיק — היריב ימכור מגדלים ומבנים כדי לקנות משאית חדשה, אז פגע גם במפעל ובבית הזיקוק שלו. בנה סוללות אנטי־טילים (אחרי מכ״ם) כדי ליירט טילים ענקיים מעל הבסיס — 60% הצלחה לכל סוללה, והן דורשות חשמל.",
+  how5:"<b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. פקודת תקיפה לא שולחת אותו להסתער על האויב — הוא נשאר ומתקן את מי שפגוע לידו. המפות גדולות והבסיסים רחוקים זה מזה, עם שדה זהב ליד כל בסיס. בקרב של 3–4 שחקנים המפה גדלה עוד יותר, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!",
   setPlayers:"<b>שחקנים:</b> 2 — אתה מול האדומים, על מפה גדולה. 3 — גם הסגולים מצטרפים, והמפה גדלה עוד. 4 — גם הכתומים, על שדה קרב עצום. יותר שחקנים, מפה גדולה יותר, וכל היריבים נלחמים גם זה בזה.",
   setDiff:"<b>רמת קושי:</b> קל — גלי תקיפה קטנים ואיטיים. רגיל — קרב הוגן. קשה — אויב מהיר ועשיר.",
   setGraphics:"<b>גרפיקה:</b> גבוהה — צבעים טבעיים וריאליסטיים ואור יום רך. בינונית — מאוזנת, מומלץ בנייד. נמוכה — מהירה, לטלפונים חלשים. אפשר להחליף גם באמצע הקרב, בכפתור ✦ למעלה.",
-  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה (אחרי בניית מכ״ם עם חשמל מספיק). בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>נשקייה:</b> בונים אותה מלשונית מבנים, וחוקרים בלשונית שדרוגים — נשק ושריון לחיילים, תותחים ושריון לרכבים. גם יחידות קיימות משתדרגות, ויחידה משודרגת מסומנת בטבעת זהב.<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
+  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה (אחרי בניית מכ״ם עם חשמל מספיק). בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>נשקייה:</b> בונים אותה מלשונית מבנים, וחוקרים בלשונית שדרוגים — נשק ושריון לחיילים, תותחים ושריון לרכבים. גם יחידות קיימות משתדרגות, ויחידה משודרגת מסומנת בטבעת זהב.<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה. פקודת תקיפה לא שולחת אותו להסתער על האויב — הוא נשאר במקום, בודק מי פגוע לידו ומתקן; כדי להזיז אותו שלח אותו בתנועה רגילה.<br><b>אנטי־טילים:</b> סוללת אנטי־טילים (מבנים, אחרי מכ״ם) שומרת על השמיים מעל הבסיס: כשטיל ענק מגיע, כל סוללה עם חשמל משגרת מיירט עם 60% סיכוי להשמיד אותו באוויר. עוד סוללות מצטברות בסיכויים; בלי חשמל הן שותקות.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
   b_hq_name:"מרכז פיקוד", b_hq_desc:"לב הבסיס. מאפשר בניית מבנים.",
   b_power_name:"תחנת כוח", b_power_desc:"+100 חשמל לבסיס.",
   b_refinery_name:"בית זיקוק", b_refinery_desc:"קולט זהב מהמשאיות. מגיע עם משאית.",
@@ -920,6 +964,7 @@ he:{
   b_helipad_name:"מנחת מסוקים", b_helipad_desc:"פותח את לשונית אוויר: ייצור מסוקי קרב.",
   b_turret_name:"מגדל הגנה", b_turret_desc:"יורה אוטומטית על אויבים — גם על מסוקים.",
   b_silo_name:"משגר טילים", b_silo_desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות.",
+  b_antimissile_name:"סוללת אנטי־טילים", b_antimissile_desc:"מיירטת טילים ענקיים באוויר מעל הבסיס — 60% הצלחה לכל סוללה, טיל אחד בכל פעם. דורשת חשמל.",
   b_armory_name:"נשקייה", b_armory_desc:"מחקר שדרוגים: נשק ושריון חזקים יותר לחיילים ולרכבים. פתח את לשונית השדרוגים.",
   up_infDmg_name:"נשק חיילים", up_infDmg_desc:"+30% נזק לכל החיילים — רובה, בזוקה, צלף ורימונים. גם לחיילים קיימים.",
   up_infArmor_name:"שריון חיילים", up_infArmor_desc:"+40% חיים לכל החיילים, קיימים וחדשים.",
@@ -951,7 +996,7 @@ he:{
   u_robot_name:"רובוט קרב", u_robot_desc:"חזק נגד מבנים ויחידות.",
   u_tank_name:"טנק קל", u_tank_desc:"שריון ותותח מאוזנים.",
   u_heavy_name:"טנק כבד", u_heavy_desc:"מפלצת עם נזק אזורי. דורש מכ״ם.",
-  u_repair_name:"רכב תיקון", u_repair_desc:"מתקן יחידות ומבנים פגועים בקרבתו. לחץ על מטרה פגועה כדי לשלוח אותו אליה.",
+  u_repair_name:"רכב תיקון", u_repair_desc:"מתקן יחידות ומבנים פגועים בקרבתו. לחץ על מטרה פגועה כדי לשלוח אותו אליה. לא מסתער בפקודת תקיפה — נשאר ומתקן.",
   u_truck_name:"משאית קציר", u_truck_desc:"קוצרת זהב אוטומטית.",
   u_heli_name:"מסוק קרב", u_heli_desc:"טס מעל מבנים ויחידות ומשגר רקטות. זהירות ממגדלי הגנה!",
   map_valley_name:"עמק ירוק", map_valley_desc:"אגמים, יער וציפורים. הבסיסים בפינות נגדיות.",
@@ -990,6 +1035,10 @@ he:{
   constructionCancelledLog:"בניית {0} בוטלה — הוחזרו {1}.",
   newTruckLog:"משאית קציר חדשה יצאה לעבודה.",
   siloPlacedLog:"משגר הטילים ייטען בעוד 20 שניות — בלחיצת שיגור אחת כל המשגרים המוכנים ישגרו יחד.",
+  antimissilePlacedLog:"סוללת האנטי־טילים מוכנה — היא תנסה ליירט טילים ענקיים מעל הבסיס (60% לכל סוללה).",
+  interceptLog:"סוללת האנטי־טילים יירטה טיל ענק באוויר!",
+  interceptMissLog:"המיירט החטיא — הטיל עדיין בדרך!",
+  foeInterceptLog:"{0} יירטו את הטיל הענק שלך!",
   heliFirstLog:"מסוק קרב ראשון באוויר! בחר אותו ושלח אותו לתקוף.",
   heliMoreLog:"מסוק קרב נוסף מוכן במנחת.",
   bazookaFirstLog:"חייל בזוקה ראשון מוכן — שלח אותו נגד טנקים ומסוקים!",
@@ -1051,6 +1100,7 @@ he:{
   cancelConstruction:"בטל בנייה",
   grenadeHint:"חיילי רימונים לא פוגעים במסוקים — שלח חיילי בזוקה או רובה!",
   repairOnWay:"רכב התיקון בדרך לתקן",
+  repairNoAttack:"רכב התיקון נשאר במקום — בודק מי צריך תיקון",
   launchedManyLog:"שוגרו {0} טילים ענקיים — מכל המשגרים המוכנים!",
   launchedOneLog:"טיל ענק שוגר!",
   attackMoveHint:"בחר יעד לתקיפה תוך תנועה",
@@ -1062,7 +1112,11 @@ he:{
   overWinMany:"כל היריבים הודחו — אתה האחרון שנשאר עם מבנים על מפת {0}. השטח שלך, מפקד.",
   overWinOne:"כל מבני האויב הושמדו. השטח שלך.",
   overLose:"האויב השמיד את כל המבנים שלך. בפעם הבאה: עוד מגדלים, רכב תיקון בבית, וצבא בבית.",
-  overStats:" זמן קרב: {0} · מבנים שבנית: {1} · זהב שנקצר: {2} · אויבים שהושמדו: {3}",
+  resTitle:"תוצאות הקרב", resStat:"נתון", resValue:"תוצאה",
+  resMap:"מפה", resMission:"משימה", resTime:"זמן קרב",
+  resBuilt:"מבנים שבנית", resEarned:"זהב שנקצר",
+  resKills:"אויבים שהושמדו", resIntercepts:"טילים שיורטו", resUnitsLeft:"יחידות שנותרו",
+  resBuildingsLeft:"מבנים שנותרו",
   modeAria:"מצב משחק", modeSkirmish:"קרב חופשי", modeCampaign:"קמפיין",
   chooseMission:"בחירת משימה", missionLabel:"משימה {0}",
   startMission:"התחל משימה {0}", objectiveLabel:"מטרה",
@@ -1077,7 +1131,7 @@ he:{
   objProgressTargets:"מטרות שנותרו: {0}", objProgressRivals:"יריבים שנותרו: {0}",
   missionCompleteTitle:"משימה {0} הושלמה!", missionFailedTitle:"המשימה נכשלה…",
   missionFailedText:"הבסיס נפל, מפקד. בפעם הבאה: עוד מגדלי הגנה, רכב תיקון בבית וצבא בבית — ואז נסה את המשימה שוב.",
-  nextMission:"המשימה הבאה", replayMission:"שחק שוב את המשימה", backToMenu:"חזרה לתפריט",
+  nextMission:"המשימה הבאה", replayMission:"שחק שוב את המשימה", backToMenu:"חזרה לתפריט הראשי",
   missionStartLog:"משימה {0}: {1} — {2}",
   missionWaveAlert:"תגבורת אויב מ{0} בדרך אליך! ({1} יחידות)",
   missionReinforceLog:"הגיעה תגבורת! {0} יחידות הצטרפו לצבא שלך.",
@@ -1104,7 +1158,7 @@ he:{
   m5_obj:"השמד את כל בתי הזיקוק ומפעלי הרובוטים של האויב.",
   m5_outro:"הייצור שלהם בהריסות. מתוך ייאוש, האויב בונה משגרי טילים בשלג…",
   m6_name:"חורף הטילים",
-  m6_brief:"משגרי הטילים של האויב בשדה השלג יכולים להרוס את הבסיס שלנו מהצד השני של המפה. עכשיו גם לך יש משגר טילים — בנה אחד, פזר את הכוחות, והשמד כל משגר של האויב לפני שהטילים יכריעו את המלחמה.",
+  m6_brief:"משגרי הטילים של האויב בשדה השלג יכולים להרוס את הבסיס שלנו מהצד השני של המפה. עכשיו גם לך יש משגר טילים — בנה אחד, פזר את הכוחות, והשמד כל משגר של האויב לפני שהטילים יכריעו את המלחמה. אפשר גם לבנות סוללות אנטי־טילים שמיירטות את הטילים שלהם באוויר.",
   m6_obj:"השמד את כל משגרי הטילים של האויב.",
   m6_outro:"המשגרים שותקים. כל הצבאות שנשארו מתכנסים להר הגעש לקרב האחרון.",
   m7_name:"טבעת האש",
@@ -1211,9 +1265,11 @@ var BUILDINGS = {
   radar:    {name:"מכ״ם",       cost:600,  time:9,  hp:500,  fw:2, fd:2, power:-40, need:"factory", desc:"פותח את המפה הקטנה, טנק כבד ומשגר טילים."},
   helipad:  {name:"מנחת מסוקים",cost:700,  time:9,  hp:600,  fw:2, fd:2, power:-30, need:"power", desc:"פותח את לשונית אוויר: ייצור מסוקי קרב."},
   turret:   {name:"מגדל הגנה",  cost:450,  time:7,  hp:600,  fw:1, fd:1, power:-20, need:"barracks", desc:"יורה אוטומטית על אויבים — גם על מסוקים.", weapon:{dmg:22,range:13,cd:0.85}},
-  silo:     {name:"משגר טילים", cost:1200, time:14, hp:650,  fw:2, fd:2, power:-50, need:"radar", desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות."}
+  silo:     {name:"משגר טילים", cost:1200, time:14, hp:650,  fw:2, fd:2, power:-50, need:"radar", desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות."},
+  antimissile:{name:"סוללת אנטי־טילים", cost:900, time:11, hp:550, fw:2, fd:2, power:-45, need:"radar",
+    desc:"מיירטת טילים ענקיים באוויר מעל הבסיס — 60% הצלחה לכל סוללה, טיל אחד בכל פעם. דורשת חשמל."}
 };
-var BUILD_ORDER = ["power","refinery","barracks","factory","armory","helipad","radar","turret","silo"];
+var BUILD_ORDER = ["power","refinery","barracks","factory","armory","helipad","radar","turret","silo","antimissile"];
 /* foot = soldier on foot; vs = damage multiplier by target class
    (foot / armor = vehicles & robots / air / building), so every
    soldier type has a job: bazooka vs armor+air, sniper vs foot,
@@ -1234,7 +1290,7 @@ var UNITS = {
   robot:   {name:"רובוט קרב", cost:380, time:6,   hp:230, dmg:16, range:8.5, cd:0.7,  speed:6.0, radius:0.8,  from:"factory", desc:"חזק נגד מבנים ויחידות."},
   tank:    {name:"טנק קל",    cost:650, time:9,   hp:380, dmg:30, range:10.5,cd:1.15, speed:5.4, radius:0.95, from:"factory", desc:"שריון ותותח מאוזנים."},
   heavy:   {name:"טנק כבד",   cost:1150,time:13,  hp:750, dmg:52, range:11.5,cd:1.5,  speed:4.1, radius:1.1,  from:"factory", need:"radar", splash:3.2, desc:"מפלצת עם נזק אזורי. דורש מכ״ם."},
-  repair:  {name:"רכב תיקון", cost:550, time:7,   hp:340, dmg:0,  range:0,   cd:1,    speed:6.4, radius:0.95, from:"factory", desc:"מתקן יחידות ומבנים פגועים בקרבתו. לחץ על מטרה פגועה כדי לשלוח אותו אליה."},
+  repair:  {name:"רכב תיקון", cost:550, time:7,   hp:340, dmg:0,  range:0,   cd:1,    speed:6.4, radius:0.95, from:"factory", desc:"מתקן יחידות ומבנים פגועים בקרבתו. לחץ על מטרה פגועה כדי לשלוח אותו אליה. לא מסתער בפקודת תקיפה — נשאר ומתקן."},
   truck:   {name:"משאית קציר",cost:700, time:9,   hp:320, dmg:0,  range:0,   cd:1,    speed:5.8, radius:0.95, from:"factory", desc:"קוצרת זהב אוטומטית."},
   heli:    {name:"מסוק קרב",  cost:950, time:10,  hp:300, dmg:24, range:11.5,cd:1.0,  speed:10.5,radius:0.95, from:"helipad", fly:true, splash:2.4, desc:"טס מעל מבנים ויחידות ומשגר רקטות. זהירות ממגדלי הגנה!"}
 };
@@ -1280,18 +1336,18 @@ var resetArmed=false, resetArmTimer=null;
 var CAMPAIGN=[
   {id:"m1", map:"valley", players:2, diff:"easy",
    credits:{me:3200,foe:2000}, aiWaveFirst:75,
-   lockB:["radar","helipad","silo"], lockU:["heavy","heli"], unlocks:[],
+   lockB:["radar","helipad","silo","antimissile"], lockU:["heavy","heli"], unlocks:[],
    objective:{kind:"destroyAll"},
    extra:{me:{units:[["robot",8,-8]]}}},
   {id:"m2", map:"desert", players:2, diff:"easy",
    credits:{me:3000,foe:2400}, aiWaveFirst:110,
-   lockB:["radar","silo"], lockU:["heavy"], unlocks:["helipad","heli"],
+   lockB:["radar","silo","antimissile"], lockU:["heavy"], unlocks:["helipad","heli"],
    objective:{kind:"earn", amount:10000},
    waves:[{at:150,side:"foe",units:["infantry","infantry","infantry","robot"]},
           {at:300,side:"foe",units:["infantry","infantry","bazooka","robot","robot"]}]},
   {id:"m3", map:"snow", players:2, diff:"normal",
    credits:{me:3200,foe:4200}, aiPassiveWaves:true,
-   lockB:["silo"], lockU:[], unlocks:["radar","heavy"],
+   lockB:["silo","antimissile"], lockU:[], unlocks:["radar","heavy"],
    objective:{kind:"survive", seconds:480},
    extra:{me:{buildings:[["factory",12,8],["power",-4,8],["turret",4,-11],["turret",12,-6]],
               units:[["bazooka",6,-10],["bazooka",8,-12],["infantry",3,-12],
@@ -1303,12 +1359,12 @@ var CAMPAIGN=[
           {at:420,side:"foe",units:["heavy","tank","tank","bazooka","bazooka","infantry","infantry"]}]},
   {id:"m4", map:"valley", players:3, diff:"normal",
    credits:{me:3400,foe:2600,foe2:2600}, aiWaveFirst:70,
-   lockB:["silo"], lockU:[], unlocks:[],
+   lockB:["silo","antimissile"], lockU:[], unlocks:[],
    objective:{kind:"destroyAll"},
    extra:{me:{units:[["robot",8,-8],["infantry",6,-12]]}}},
   {id:"m5", map:"desert", players:3, diff:"normal",
    credits:{me:3800,foe:3000,foe2:3000}, aiWaveFirst:75,
-   lockB:["silo"], lockU:[], unlocks:[],
+   lockB:["silo","antimissile"], lockU:[], unlocks:[],
    objective:{kind:"destroyTypes", types:["refinery","factory"]},
    extra:{me:{buildings:[["factory",12,8]],
               units:[["tank",10,4],["bazooka",6,-10]]},
@@ -1316,7 +1372,7 @@ var CAMPAIGN=[
           foe2:{buildings:[["factory",12,8],["turret",4,-11]]}}},
   {id:"m6", map:"snow", players:3, diff:"normal",
    credits:{me:4200,foe:3400,foe2:3400}, aiWaveFirst:80, siloDelay:170,
-   lockB:[], lockU:[], unlocks:["silo"],
+   lockB:[], lockU:[], unlocks:["silo","antimissile"],
    objective:{kind:"destroyTypes", types:["silo"]},
    extra:{me:{buildings:[["factory",12,8],["radar",-5,-7],["power",-4,8]],
               units:[["tank",10,4],["bazooka",6,-10],["bazooka",8,-12]]},
@@ -4100,6 +4156,34 @@ function buildingModel(type,side){
       cyl(g,0.06,0.06,1.7,p[0],0.85,p[1],steel,8);
       sph(g,0.17,p[0],1.82,p[1],M(0xe0bc62,0.3,0,0xd9a441,1.1),10,8);
     });
+  }else if(type==="antimissile"){
+    /* sky-watch battery: armored base, rotating launcher head with
+       four angled interceptor tubes and a small tracking dish */
+    box(g,3.3,1.5,3.1,0,1.0,0,concrete);
+    box(g,3.55,0.3,3.35,0,1.9,0,dark);
+    box(g,0.9,1.25,0.14,0,0.9,1.58,doorM);
+    [-1.15,1.15].forEach(function(x){
+      box(g,0.7,0.6,0.12,x,1.25,1.58,M(0xcfe8ff,0.25,0.1,0x9fd4ff,0.55));
+    });
+    var ahead=new THREE.Group(); ahead.position.set(0,2.05,0); g.add(ahead);
+    cyl(ahead,0.85,1.0,0.55,0,0.28,0,main,18);
+    [-0.52,0.52].forEach(function(x){
+      [-0.34,0.34].forEach(function(z){
+        var tube=cyl(ahead,0.17,0.2,1.9,x,1.05,z,M(0x47638c,0.45,0.45),12);
+        tube.rotation.x=0.62;
+        var cap=cyl(ahead,0.19,0.19,0.22,x,1.05+Math.cos(0.62)*0.95,
+          z+Math.sin(0.62)*0.95,M(col.accent,0.35,0.3,col.main,0.7),12);
+        cap.rotation.x=0.62;
+      });
+    });
+    var adish=new THREE.Mesh(new THREE.SphereGeometry(0.62,18,10,0,Math.PI*2,0,Math.PI/2.6),
+      new THREE.MeshStandardMaterial({color:0xe8eef6,roughness:0.35,metalness:0.5,side:THREE.DoubleSide}));
+    adish.position.set(1.25,2.5,-1.05); adish.rotation.x=Math.PI*0.72;
+    adish.castShadow=true; g.add(adish);
+    cyl(g,0.07,0.1,0.8,1.25,2.15,-1.05,steel,10);
+    var abl=sph(g,0.15,-1.45,2.35,-1.25,M(0x9fd4ff,0.3,0,0x3d8bff,1.6),10,8);
+    animBits.blinkers.push(abl.material);
+    g.userData.head=ahead; g.userData.topY=4.3;
   }
 
   /* ---- detail pass: trim, props, signage ---- */
@@ -4838,7 +4922,7 @@ function newGame(){
     placement:null, attackMoveArm:false, superArm:false,
     alarmT:0, lastAlert:{}, log:[], eliminated:{}, lastRepairLog:-99,
     ais:{}, mission:curMission(), missionFired:{},
-    stats:{kills:0, earned:0, built:0, heli:0}
+    stats:{kills:0, earned:0, built:0, heli:0, intercepts:0}
   };
   if(G.mission&&G.mission.credits)
     for(var cs in G.mission.credits) G.credits[cs]=G.mission.credits[cs];
@@ -4924,6 +5008,7 @@ function alertMsg(m,key,cooldown){
   var el=$("alert"); el.textContent=m; el.classList.add("show");
   var voice={baseAttack:"Warning. Base under attack.",truckAttack:"Harvester under attack.",
     wave:"Enemy forces approaching.",foeMissile:"Warning. Missile launched.",
+    intercept:"Missile intercepted.",
     lowPower:"Low power.",lostB:"Building lost.",heliDown:"Aircraft lost."}[key];
   if(voice){ alertSound(); eva(voice,"alert-"+key,9000,key==="baseAttack"||key==="foeMissile"); }
   clearTimeout(alertTimer);
@@ -5038,6 +5123,7 @@ function completeConstruction(b){
     readySound(); eva("Construction complete","build",4500);
     logMsg(t("constructionDoneLog",def.name));
     if(b.type==="silo") logMsg(t("siloPlacedLog"));
+    if(b.type==="antimissile") logMsg(t("antimissilePlacedLog"));
     if(b.type==="armory") logMsg(t("armoryReadyLog"));
     refreshBuildGrid();
   }else if(b.type==="helipad"){
@@ -5519,17 +5605,108 @@ function fireProjectile(from,target,dmg,splash,speed,arc){
     flight:kind==="grenade"?clamp(dist/15,0.5,1.05):(arc?2.6:0),
     arcH:kind==="grenade"?2.6+dist*0.3:26,rocket:isRocket});
 }
+/* ================= Anti-missile defense =================
+   A giant missile that enters the airspace over a base (within
+   AM_RANGE of its target point) is engaged by every powered
+   anti-missile battery covering that point: each battery fires one
+   interceptor with a random AM_CHANCE to hit, then needs
+   AM_COOLDOWN seconds before it can engage again — so one battery
+   stops a lone missile more often than not, extra batteries stack
+   their chances, and a big simultaneous volley still gets through. */
+var AM_RANGE=34, AM_CHANCE=0.6, AM_COOLDOWN=6;
+function skyExplosion(x,y,z){
+  spawnParticles(x,y,z,{n:30,color:0xffa02c,speed:9,up:3,s0:0.9,s1:2.6,life:0.9,additive:true});
+  spawnParticles(x,y,z,{n:18,color:0x3d3a38,speed:4,up:2,s0:1.2,s1:3.6,life:1.8,grav:-1.2,grow:2.6});
+  spawnParticles(x,y,z,{n:20,color:0xffe9a8,speed:13,up:4,s0:0.3,s1:0.7,life:0.5,additive:true});
+  flashLight.position.set(x,y,z); flashLight.intensity=180;
+  boomSound(false,x,z);
+}
+function spawnInterceptor(b,p,willHit){
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(0.22,10,8),
+    new THREE.MeshBasicMaterial({color:0xdff6ff}));
+  mesh.position.set(b.x,3.6,b.z); scene.add(mesh);
+  var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+    color:0x9fd4ff,transparent:true,opacity:0.9,depthWrite:false}));
+  glow.scale.set(1.7,1.7,1); glow.position.copy(mesh.position); scene.add(glow);
+  var ox=0,oy=0,oz=0;
+  if(!willHit){ /* a miss flies past the missile, visibly beside it */
+    var a=Math.random()*Math.PI*2;
+    ox=Math.cos(a)*rand(3.5,6); oz=Math.sin(a)*rand(3.5,6); oy=rand(1.5,4);
+  }
+  projectiles.push({mesh:mesh,glow:glow,kind:"interceptor",hunt:p,
+    willHit:willHit,x:b.x,y:3.6,z:b.z,lx:p.x,ly:p.y,lz:p.z,
+    ox:ox,oy:oy,oz:oz,speed:68,side:b.side,life:0,
+    splash:0,target:null,arc:false,rocket:false});
+  shotSound("turret",b.x,b.z);
+}
+function tryIntercept(p){
+  G.buildings.forEach(function(b){
+    if(b.type!=="antimissile"||b.side===p.side||b.hp<=0||b.constructing) return;
+    if(dist2(b.x,b.z,p.tx,p.tz)>AM_RANGE*AM_RANGE) return;
+    if((b.amCd||0)>G.time) return;
+    if(powerOf(b.side).low) return; /* no power, no interception */
+    b.amCd=G.time+AM_COOLDOWN;
+    b.amAimX=p.x; b.amAimZ=p.z; b.amAimUntil=G.time+1.6;
+    spawnInterceptor(b,p,Math.random()<AM_CHANCE);
+  });
+}
+function updateInterceptor(p,dt){
+  p.life+=dt;
+  var hunt=p.hunt, tx,ty,tz;
+  if(hunt&&!hunt.dead){
+    tx=hunt.x+p.ox; ty=hunt.y+p.oy; tz=hunt.z+p.oz;
+    p.lx=tx; p.ly=ty; p.lz=tz;
+  }else{ tx=p.lx; ty=p.ly; tz=p.lz; }
+  var dx=tx-p.x, dy=ty-p.y, dz=tz-p.z;
+  var d=Math.sqrt(dx*dx+dy*dy+dz*dz), step=p.speed*dt;
+  spawnParticles(p.x,p.y,p.z,{n:1,color:0xdff6ff,speed:0.4,up:0.2,
+    s0:0.4,s1:0.9,life:0.5,grav:0});
+  if(d>Math.max(step,1.3)&&p.life<=1.8){
+    p.x+=dx/d*step; p.y+=dy/d*step; p.z+=dz/d*step;
+    return false;
+  }
+  p.x=tx; p.y=ty; p.z=tz;
+  if(p.willHit&&hunt&&!hunt.dead){
+    hunt.dead=true; /* removed by the projectile loop, never lands */
+    scene.remove(hunt.mesh); scene.remove(hunt.glow);
+    skyExplosion(hunt.x,hunt.y,hunt.z);
+    if(p.side==="me"){
+      G.stats.intercepts=(G.stats.intercepts||0)+1;
+      alertMsg(t("interceptLog"),"intercept",4);
+      logMsg(t("interceptLog"));
+    }else if(hunt.side==="me"){
+      logMsg(t("foeInterceptLog",SIDE_INFO[p.side].name));
+    }
+  }else if(!p.willHit){
+    spawnParticles(p.x,p.y,p.z,{n:8,color:0xdfe7f2,speed:2.6,up:1.4,
+      s0:0.5,s1:1.2,life:0.5,grav:0});
+    if(p.side==="me"&&hunt&&!hunt.dead&&
+       G.time-(G.lastAmMissLog||-99)>6){
+      G.lastAmMissLog=G.time;
+      logMsg(t("interceptMissLog"));
+    }
+  }
+  return true;
+}
 function updateProjectiles(dt){
   for(var i=projectiles.length-1;i>=0;i--){
     var p=projectiles[i];
+    if(p.dead){ projectiles.splice(i,1); continue; }
     var done=false;
-    if(p.arc){
+    if(p.kind==="interceptor"){
+      done=updateInterceptor(p,dt);
+    }else if(p.arc){
       /* grenades gently track their mark so a moving squad still gets hit */
       if(p.kind==="grenade"&&p.target&&p.target.hp>0){
         var track=Math.min(1,dt*2.4);
         p.tx+=(p.target.x-p.tx)*track; p.tz+=(p.target.z-p.tz)*track;
       }
       p.t+=dt/p.flight;
+      if(p.kind==="missile"&&!p.amChecked&&
+         (dist2(p.x,p.z,p.tx,p.tz)<44*44||p.t>0.8)){
+        p.amChecked=true;
+        tryIntercept(p);
+      }
       var t=Math.min(p.t,1);
       p.x=p.sx+(p.tx-p.sx)*t; p.z=p.sz+(p.tz-p.sz)*t;
       p.y=p.sy+(0.6-p.sy)*t+Math.sin(t*Math.PI)*(p.arcH||26);
@@ -6218,6 +6395,18 @@ function updateBuildings(dt){
     /* a loaded silo shows its missile; an empty one is still reloading */
     if(b.type==="silo"&&b.group.userData.missile)
       b.group.userData.missile.visible=G.time>=b.readyAt;
+    /* anti-missile head scans the sky, and snaps toward an incoming
+       giant missile while its interceptor is away; low power stops it */
+    if(b.type==="antimissile"){
+      var ahead=b.group.userData.head;
+      if(ahead&&!powerOf(b.side).low){
+        if(b.amAimUntil&&G.time<b.amAimUntil){
+          var awant=Math.atan2(b.amAimX-b.x,b.amAimZ-b.z)-b.group.rotation.y;
+          awant=((awant+Math.PI*3)%(Math.PI*2))-Math.PI;
+          ahead.rotation.y+=(awant-ahead.rotation.y)*Math.min(1,dt*10);
+        }else ahead.rotation.y+=dt*0.55;
+      }
+    }
     /* turret fire */
     var def=BUILDINGS[b.type];
     if(def.weapon){
@@ -6287,7 +6476,7 @@ function updateBuildingAlarm(dt){
 var AI_PLAN=[
   {type:"factory",x:12,z:8},{type:"power",x:-4,z:8},{type:"turret",x:4,z:-11},
   {type:"radar",x:-5,z:-7},{type:"helipad",x:-4,z:-14},{type:"refinery",x:14,z:1},{type:"turret",x:12,z:-6},
-  {type:"power",x:-6,z:0},{type:"armory",x:-10,z:-12},{type:"silo",x:4,z:10},{type:"turret",x:8,z:-14},
+  {type:"power",x:-6,z:0},{type:"armory",x:-10,z:-12},{type:"silo",x:4,z:10},{type:"antimissile",x:-12,z:4},{type:"turret",x:8,z:-14},
   {type:"barracks",x:2,z:-15},{type:"power",x:18,z:-6}
 ];
 function aiArmy(side){
@@ -6350,6 +6539,7 @@ function aiSellCandidate(side,keepFactory,keepPower){
       :(power.cap-100>=power.use?16:72);
     else if(b.type==="refinery") score=n>1?18:null;
     else if(b.type==="silo") score=22;
+    else if(b.type==="antimissile") score=24;
     else if(b.type==="helipad") score=helis?46:27;
     else if(b.type==="radar") score=37;
     else if(b.type==="armory") score=32;
@@ -6523,7 +6713,7 @@ function aiRecover(side){
   /* once the plan is done, restore destroyed or sold tech when
      cash is spare, then expand instead of idling on gold */
   if(ai.buildIdx>=AI_PLAN.length){
-    var restore=["barracks","armory","radar","helipad","silo","turret"];
+    var restore=["barracks","armory","radar","helipad","silo","antimissile","turret"];
     for(var i=0;i<restore.length;i++){
       var rt=restore[i]; /* not "t" — that would shadow the translator */
       if(!hasSiteOrBuilding(side,rt)&&prereqMet(side,BUILDINGS[rt])&&
@@ -6534,6 +6724,10 @@ function aiRecover(side){
     if(credits>3000&&buildingsOf(side,"silo").length<3&&
        prereqMet(side,BUILDINGS.silo)){
       if(aiBuildNow(side,"silo")) return;
+    }
+    if(credits>2800&&buildingsOf(side,"antimissile").length<2&&
+       prereqMet(side,BUILDINGS.antimissile)){
+      if(aiBuildNow(side,"antimissile")) return;
     }
     if(credits>2600&&buildingsOf(side,"turret").length<5&&
        prereqMet(side,BUILDINGS.turret)){
@@ -7274,6 +7468,12 @@ function commandSelected(gp,attackMove){
       /* repair order: drive to the friendly and fix it */
       u.repairTarget=friendly; u.target=null; u.tx=null; u.tz=null;
       u.attackMove=false; u.holdT=0; u.path=null; u.pathGoal=null;
+    }else if(u.type==="repair"&&(foe||attackMove)){
+      /* an attack order never sends the repair vehicle charging at the
+         enemy: it stays where it is, looks around for whoever is
+         damaged and repairs them (a plain move order repositions it) */
+      u.target=null; u.tx=null; u.tz=null; u.attackMove=false;
+      u.holdT=0; u.scanT=0; u.path=null; u.pathGoal=null;
     }else if(foe&&u.type!=="truck"&&u.type!=="repair"&&
              !(foe.fly&&UNITS[u.type].canAir===false)){
       u.target=foe; u.tx=null; u.tz=null; u.attackMove=false;
@@ -7300,6 +7500,12 @@ function commandSelected(gp,attackMove){
   if(friendly&&hasRepair) setTimeout(function(){
     if(!G.placement&&!G.superArm&&!G.attackMoveArm) hintMsg(null);
   },1600);
+  if(hasRepair&&!friendly&&(foe||attackMove)){
+    hintMsg(t("repairNoAttack"));
+    setTimeout(function(){
+      if(!G.placement&&!G.superArm&&!G.attackMoveArm) hintMsg(null);
+    },2200);
+  }
 }
 function selectArmy(){
   var army=unitsOf("me").filter(function(u){return u.type!=="truck";});
@@ -7520,12 +7726,39 @@ function togglePause(){
   $("pauseBtn").textContent=G.paused?"▶":"❚❚";
   $("pauseBtn").classList.toggle("on",G.paused);
 }
+/* professional scoreboard on the game-over card: one row per stat,
+   labels and values in the current language */
+function renderResults(){
+  var place=G.mission
+    ?[t("resMission"),t("missionLabel",CAMPAIGN.indexOf(G.mission)+1)
+        +" — "+t(G.mission.id+"_name")]
+    :[t("resMap"),MAP.name];
+  var rows=[place,
+    [t("resTime"),fmtTime(G.time)],
+    [t("resBuilt"),String(G.stats.built)],
+    [t("resEarned"),money(G.stats.earned),"gold"],
+    [t("resKills"),String(G.stats.kills),"gold"],
+    [t("resUnitsLeft"),String(unitsOf("me").length)],
+    [t("resBuildingsLeft"),String(buildingsOf("me").length)]];
+  if(G.stats.intercepts)
+    rows.splice(5,0,[t("resIntercepts"),String(G.stats.intercepts),"gold"]);
+  var html="<caption>"+t("resTitle")+"</caption><thead><tr><th scope=\"col\">"
+    +t("resStat")+"</th><th scope=\"col\">"+t("resValue")
+    +"</th></tr></thead><tbody>";
+  rows.forEach(function(r){
+    html+="<tr><td class=\"k\">"+r[0]+"</td><td class=\"v"
+      +(r[2]?" "+r[2]:"")+"\">"+r[1]+"</td></tr>";
+  });
+  $("resTable").innerHTML=html+"</tbody>";
+}
 function gameOver(won){
   G.over=true;
   $("objective").hidden=true;
   $("overIcon").textContent=won?"🏆":"💥";
-  var stats=t("overStats",fmtTime(G.time),G.stats.built,
-    money(G.stats.earned),G.stats.kills);
+  $("overOverlay").classList.toggle("won",won);
+  renderResults();
+  /* the way back to the main menu is always offered, campaign or not */
+  $("menuBtn").hidden=false;
   if(G.mission){
     var idx=CAMPAIGN.indexOf(G.mission);
     campaignOverWon=won;
@@ -7540,19 +7773,17 @@ function gameOver(won){
     }
     $("overTitle").textContent=won
       ?t("missionCompleteTitle",idx+1):t("missionFailedTitle");
-    $("overText").textContent=(won?t(G.mission.id+"_outro")
-      :t("missionFailedText"))+stats;
+    $("overText").textContent=won?t(G.mission.id+"_outro")
+      :t("missionFailedText");
     $("nextBtn").hidden=!(won&&idx<CAMPAIGN.length-1);
-    $("menuBtn").hidden=false;
     $("againBtn").textContent=t("replayMission");
   }else{
     campaignOverWon=false;
     $("overTitle").textContent=won?t("overWinTitle"):t("overLoseTitle");
-    $("overText").textContent=(won
+    $("overText").textContent=won
       ? (players>2 ? t("overWinMany",MAP.name) : t("overWinOne"))
-      : t("overLose"))+stats;
+      : t("overLose");
     $("nextBtn").hidden=true;
-    $("menuBtn").hidden=true;
     $("againBtn").textContent=t("againBtn");
   }
   $("overOverlay").hidden=false;
