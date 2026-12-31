@@ -70,9 +70,9 @@
   #minimap.off{cursor:default;border-color:#54473a}
   #mapNote.off{color:#d8a08a}
   #mapNote{font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px;font-weight:600}
-  #tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 0}
+  #tabs{display:grid;grid-template-columns:1.3fr 1.05fr 1.05fr .55fr 1fr;gap:4px;padding:10px 12px 0}
   .tab{background:#1a2436;border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;
-    padding:9px 2px;font-family:"Rubik",sans-serif;font-weight:800;font-size:14px;color:var(--muted)}
+    padding:9px 1px;font-family:"Rubik",sans-serif;font-weight:800;font-size:12.5px;color:var(--muted);white-space:nowrap}
   .tab.on{background:#26334c;color:#fff;border-color:#4a628c;box-shadow:inset 0 3px 0 var(--red)}
   #buildGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#1c2739;
     border-top:1px solid #4a628c;margin:0 12px;border-radius:0 0 10px 10px}
@@ -90,6 +90,8 @@
     font-size:12px;min-width:21px;height:21px;border-radius:11px;display:none;align-items:center;justify-content:center;padding:0 5px}
   .bbtn:only-child{grid-column:1/-1}
   .bbtn.placing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(217,164,65,.45)}
+  .bbtn.done{opacity:1;border-color:rgba(217,164,65,.65)}
+  .bbtn .doneTxt{color:#a8c686;font-size:11px;font-weight:800;display:block}
   #queueBar{display:flex;gap:6px;align-items:center;padding:9px 12px 0;font-size:12.5px;color:var(--muted);font-weight:700;flex-wrap:wrap}
   #queueBar button{background:#1a2436;border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700}
   #superWrap{padding:12px}
@@ -437,6 +439,7 @@
       <button class="tab" data-tab="infantry" data-i18n="tabInfantry">Soldiers</button>
       <button class="tab" data-tab="vehicles" data-i18n="tabVehicles">Vehicles</button>
       <button class="tab" data-tab="air" data-i18n="tabAir">Air</button>
+      <button class="tab" data-tab="upgrades" data-i18n="tabUpgrades">Upgrades</button>
     </div>
     <div id="buildGrid"></div>
     <div id="queueBar"></div>
@@ -449,7 +452,7 @@
       <button data-lang="he" aria-pressed="false">עברית</button>
     </div>
     <div id="log"><h3 data-i18n="logTitle">Battle reports</h3><ul id="logList"></ul></div>
-    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
+    <p class="keys" data-i18n-html="keysHtml"><b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.</p>
   </aside>
 </div>
 
@@ -552,7 +555,7 @@
       <ul class="how">
         <li><span class="n">1</span><span data-i18n-html="how1"><b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.</span></li>
         <li><span class="n">2</span><span data-i18n-html="how2"><b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.</span></li>
-        <li><span class="n">3</span><span data-i18n-html="how3"><b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).</span></li>
+        <li><span class="n">3</span><span data-i18n-html="how3"><b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Build an Armory and research in the Upgrades tab: +30% damage and +40% armor for soldiers and for vehicles — existing units upgrade too. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).</span></li>
         <li><span class="n">4</span><span data-i18n-html="how4"><b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.</span></li>
         <li><span class="n">5</span><span data-i18n-html="how5"><b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!</span></li>
       </ul>
@@ -617,7 +620,7 @@ en:{
   selectArmy:"Select whole army", sellBuilding:"Sell building",
   zoomInAria:"Zoom camera in", zoomOutAria:"Zoom camera out",
   sideAria:"Build menu", minimapAria:"Minimap — click to move the camera",
-  tabBuildings:"Buildings", tabInfantry:"Soldiers", tabVehicles:"Vehicles", tabAir:"Air",
+  tabBuildings:"Buildings", tabInfantry:"Soldiers", tabVehicles:"Vehicles", tabAir:"Air", tabUpgrades:"Upgrades",
   logTitle:"Battle reports", language:"Language",
   heroAlt:"War on Land — tanks, helicopters and missile launchers across a green valley, desert, snow, a volcano, jungle, canyon, coast and a midnight ridge",
   heroTagHtml:"Real-time strategy — <b>build a base, harvest gold, destroy the enemy</b>",
@@ -641,18 +644,18 @@ en:{
   introAria:"War on Land intro video", watchIntro:"▶ Watch the intro",
   about1:"The game is real-time, Red Alert style: build a base, harvest gold with trucks, raise an army of soldiers, robots, tanks and attack helicopters — and destroy every enemy building before they destroy yours. Everything happens now, no turns. With cinematic war sound — cannon fire, explosions, radio reports and battle music — and natural, realistic battlefield colors. Speakers recommended.",
   about2:"And now eight living battlefields to choose from — and every one of them bigger than before: a green valley with lakes and birds, a golden desert with oases, a snowfield with a frozen lake, a volcano with boiling lava and embers in the air, plus four new maps: an emerald jungle, a red canyon, an azure coast around a lagoon, and a midnight ridge of glowing crystals. Battles of up to 4 players, you against up to three rivals in different colors who also fight each other — and a repair vehicle that fixes damaged units and buildings.",
-  about3:"And new soldiers from the barracks: bazooka troopers who blow up tanks and helicopters, long-range snipers, and grenadiers with area damage.",
+  about3:"And new soldiers from the barracks: bazooka troopers who blow up tanks and helicopters, long-range snipers, and grenadiers with area damage. Build an Armory to research stronger weapons and armor for your soldiers and vehicles.",
   about4:"And the rivals are smarter: destroy their harvester truck when they are broke and they will sell base buildings to fund a new truck, rebuild factories and refineries you destroyed, guard their trucks — and hold the giant missile until there is a target worth it.",
   about5:"And the maps grew again — every battlefield is now much larger: the bases start far apart, each base has its own gold field near home, and rich gold out in no-man's-land and in the center is worth expanding and fighting over.",
   how1:"<b>Economy:</b> Your truck is already harvesting gold from the nearby field and bringing it back to the refinery. More refineries and trucks = more money.",
   how2:"<b>Building:</b> Pick a building from the side menu, place it on the map near your base, and watch it being built right there. A building only works once construction finishes — and it can be attacked while building, so guard your sites. Watch your power — without enough power plants, production slows, turrets go silent and the map goes dark.",
-  how3:"<b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).",
+  how3:"<b>Army:</b> The barracks produces four soldier types — rifle, bazooka against tanks and helicopters, long-range sniper, and grenadier for area damage. The factory produces robots and tanks, and the helipad unlocks the “Air” tab — attack helicopters that fly over everything and launch rockets. Build an Armory and research in the Upgrades tab: +30% damage and +40% armor for soldiers and for vehicles — existing units upgrade too. Select units by dragging a box, and send them with a right-click (on mobile: tap the target).",
   how4:"<b>Careful:</b> The enemy builds, harvests and sends attack waves that grow stronger over time. Defense turrets (they shoot helicopters too!) and an army at home will save you — and every ready missile silo launches together with one launch press for a crushing blow. Note: a vehicle parked next to an enemy building will make the enemy send forces to attack it! And destroying a harvester truck is not enough — the rival will sell turrets and buildings to buy a new truck, so hit their factory and refinery too.",
   how5:"<b>Repair &amp; multiplayer:</b> The repair vehicle (in the Vehicles tab, from the factory) automatically repairs damaged units and buildings near it — or select it and click a damaged unit or building to send it to repair. The maps are big and the bases far apart, with a gold field near each base. In a 3–4 player battle the map grows even bigger, and each rival has its own color: Reds, Purples and Oranges. The last one left with buildings wins!",
   setPlayers:"<b>Players:</b> 2 — you against the Reds, on a big map. 3 — the Purples join too, and the map grows again. 4 — the Oranges as well, on an enormous battlefield. More players, bigger map, and all rivals also fight each other.",
   setDiff:"<b>Difficulty:</b> Easy — small, slow attack waves. Normal — a fair fight. Hard — a fast, rich enemy.",
   setGraphics:"<b>Graphics:</b> High — natural realistic colors and soft daylight. Medium — balanced, recommended on mobile. Low — fast, for weak phones. You can switch mid-battle too, with the ✦ button at the top.",
-  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
+  keysHtml:"<b>Select:</b> click a unit, or drag a selection box.<br><b>Order:</b> right-click (or another tap on mobile) on a target or terrain.<br><b>Camera:</b> arrow keys, mouse wheel to zoom, right-drag, or the minimap (once a Radar is built and powered). On mobile: two fingers, or the “Camera” button.<br><b>Air:</b> helicopters fly over buildings and units — but defense turrets and soldiers shoot them from the ground. Bazooka troopers are the strongest answer to helicopters and tanks.<br><b>Soldiers:</b> from the barracks — cheap rifle trooper, bazooka against tanks and helicopters, long-range sniper against soldiers, and grenadier with area damage against groups (but he cannot hit helicopters).<br><b>Armory:</b> build it from Buildings, then research in the Upgrades tab — soldier weapons &amp; armor, vehicle cannons &amp; armor. Existing units upgrade too, and upgraded units carry a gold ring.<br><b>Shortcuts:</b> A attack-move · S stop · Space pause · Esc cancel.<br><b>Sound:</b> ♪ cinematic war effects and voice reports · ♬ battle music.<br><b>Graphics:</b> the ✦ button at the top switches quality — High (natural realistic colors, soft daylight and sharp shadows), Medium or Low (fast).<br><b>Repair:</b> a repair vehicle from the factory automatically repairs damaged units and buildings near it. Select it and click a damaged target to send it to repair that target.<br><b>Map &amp; players:</b> the ↻ button at the top returns to the start screen, where you pick a map and player count (2–4) — the maps are big and the bases far apart, and more players means a bigger map.<br><b>Smart rival:</b> the computer sells base buildings to bring back a harvester truck, rebuilds destroyed factories, refineries and power plants, keeps money aside for a truck, guards its base and trucks, and launches missiles at force concentrations and economy buildings.",
   b_hq_name:"Command Center", b_hq_desc:"Heart of the base. Allows building structures.",
   b_power_name:"Power Plant", b_power_desc:"+100 power for the base.",
   b_refinery_name:"Refinery", b_refinery_desc:"Receives gold from trucks. Comes with a truck.",
@@ -662,6 +665,26 @@ en:{
   b_helipad_name:"Helicopter Pad", b_helipad_desc:"Unlocks the Air tab: attack helicopter production.",
   b_turret_name:"Defense Turret", b_turret_desc:"Fires automatically at enemies — helicopters too.",
   b_silo_name:"Missile Silo", b_silo_desc:"Every ready silo launches a giant missile together with one launch press. Reloads every 80 seconds.",
+  b_armory_name:"Armory", b_armory_desc:"Research upgrades: stronger weapons and armor for soldiers and vehicles. Open the Upgrades tab.",
+  up_infDmg_name:"Soldier Weapons", up_infDmg_desc:"+30% damage for all soldiers — rifle, bazooka, sniper, grenadier. Existing soldiers too.",
+  up_infArmor_name:"Soldier Armor", up_infArmor_desc:"+40% health for all soldiers, existing and new.",
+  up_vehDmg_name:"Vehicle Cannons", up_vehDmg_desc:"+30% damage for robots, tanks and attack helicopters.",
+  up_vehArmor_name:"Vehicle Armor", up_vehArmor_desc:"+40% health for robots, tanks, trucks, repair vehicles and helicopters.",
+  upClass_inf:"soldiers", upClass_veh:"vehicles and helicopters",
+  upgradeStartedLog:"Researching {0} in the Armory…",
+  upgradeDoneLog:"Upgrade complete: {0}! Your {1} are stronger now.",
+  upgradeCancelledLog:"Research cancelled: {0} — {1} refunded.",
+  enemyUpgradeLog:"{0} finished researching {1} — their forces are stronger!",
+  enemyArmoryLog:"{0} built an Armory — expect stronger soldiers and vehicles!",
+  armoryReadyLog:"Armory ready — open the Upgrades tab to research stronger soldiers and vehicles!",
+  upgradeResearched:"✓ Researched — active now",
+  upgradeResearching:"Researching… {0}%",
+  upgradeBusy:"Another research is already running",
+  researchingBar:"Researching {0} — {1}%",
+  researchPausedBar:"Research paused: {0} — rebuild the Armory",
+  cancelResearch:"Cancel research",
+  selArmoryStatus:"Upgrades {0}/{1}",
+  selResearching:"researching {0} {1}%",
   u_infantry_name:"Rifle Soldier", u_infantry_role:"General · cheap & fast",
   u_infantry_desc:"Cheap and fast, good in numbers and shoots helicopters too. Weak against armor.",
   u_bazooka_name:"Bazooka Soldier", u_bazooka_role:"Anti-tank & anti-helicopter",
@@ -852,7 +875,7 @@ he:{
   selectArmy:"בחר את כל הצבא", sellBuilding:"מכור מבנה",
   zoomInAria:"קרב מצלמה", zoomOutAria:"הרחק מצלמה",
   sideAria:"תפריט בנייה", minimapAria:"מפה קטנה — לחץ כדי להזיז את המצלמה",
-  tabBuildings:"מבנים", tabInfantry:"חיילים", tabVehicles:"רכבים", tabAir:"אוויר",
+  tabBuildings:"מבנים", tabInfantry:"חיילים", tabVehicles:"רכבים", tabAir:"אוויר", tabUpgrades:"שדרוגים",
   logTitle:"דיווחי קרב", language:"שפה",
   heroAlt:"War on Land — טנקים, מסוקים ומשגרי טילים בין עמק ירוק, מדבר, שלג, הר געש, ג׳ונגל, קניון, חוף ורכס חצות",
   heroTagHtml:"אסטרטגיה בלייב — <b>בנה בסיס, קצור זהב, השמד את האויב</b>",
@@ -876,18 +899,18 @@ he:{
   introAria:"סרטון הפתיחה של War on Land", watchIntro:"▶ צפה בסרטון הפתיחה",
   about1:"המשחק עבר לזמן אמת, בסגנון רד אלרט: בנה בסיס, קצור זהב עם משאיות, הקם צבא של חיילים, רובוטים, טנקים ומסוקי קרב — והשמד את כל מבני האויב לפני שהוא משמיד את שלך. הכול קורה עכשיו, בלי תורות. עם סאונד מלחמה קולנועי — ירי תותחים, פיצוצים, דיווחי קשר ומוזיקת קרב — וצבעי שדה קרב טבעיים וריאליסטיים. מומלץ עם רמקולים.",
   about2:"ועכשיו שמונה שדות קרב חיים לבחירה — וכולם גדולים מבעבר: עמק ירוק עם אגמים וציפורים, מדבר זהב עם נאות מדבר, שדה שלג עם אגם קפוא, הר געש עם לבה רותחת וגחלים באוויר, ועוד ארבע מפות חדשות: ג׳ונגל אזמרגדי, קניון אדום, חוף תכלת סביב לגונה, ורכס חצות עם גבישים זוהרים. קרבות של עד 4 שחקנים, אתה מול עד שלושה יריבים בצבעים שונים שגם נלחמים זה בזה — ורכב תיקון שמתקן יחידות ומבנים פגועים.",
-  about3:"ועכשיו גם חיילים חדשים מהצריף: חיילי בזוקה שמפוצצים טנקים ומסוקים, צלפים בטווח ארוך, וחיילי רימונים עם נזק אזורי.",
+  about3:"ועכשיו גם חיילים חדשים מהצריף: חיילי בזוקה שמפוצצים טנקים ומסוקים, צלפים בטווח ארוך, וחיילי רימונים עם נזק אזורי. בנה נשקייה כדי לחקור נשק ושריון חזקים יותר לחיילים ולרכבים.",
   about4:"והיריבים חכמים יותר: אם תשמיד להם את משאית הקציר ואין להם כסף, הם ימכרו מבנים מהבסיס כדי לממן משאית חדשה, יבנו מחדש מפעלים ובתי זיקוק שהרסת, יגנו על המשאיות שלהם — ויחכו עם הטיל הענק עד שתהיה מטרה שווה.",
   about5:"והמפות גדלו עוד — כל שדה קרב עכשיו גדול בהרבה: הבסיסים מתחילים רחוק זה מזה, לכל בסיס שדה זהב משלו ליד הבית, ובשטח ההפקר ובמרכז מחכה זהב עשיר ששווה להתרחב ולהילחם עליו.",
   how1:"<b>כלכלה:</b> המשאית שלך כבר קוצרת זהב מהשדה הקרוב ומחזירה אותו לבית הזיקוק. עוד בתי זיקוק ומשאיות = עוד כסף.",
   how2:"<b>בנייה:</b> בחר מבנה מהתפריט הצדדי, הצב אותו על המפה ליד הבסיס, והוא ייבנה שם מול העיניים. מבנה עובד רק כשהבנייה מסתיימת — ואפשר לתקוף אותו באמצע הבנייה, אז שמור על אתרי הבנייה. שים לב לחשמל — בלי מספיק תחנות כוח הייצור מאט, המגדלים שותקים והמפה כבית.",
-  how3:"<b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).",
+  how3:"<b>צבא:</b> צריף מייצר ארבעה סוגי חיילים — רובה, בזוקה נגד טנקים ומסוקים, צלף לטווח ארוך ורימונים לנזק אזורי. מפעל מייצר רובוטים וטנקים, ומנחת מסוקים פותח את לשונית ״אוויר״ — מסוקי קרב שטסים מעל הכול ומשגרים רקטות. בנה נשקייה וחקור בלשונית השדרוגים: +30% נזק ו־+40% שריון לחיילים ולרכבים — גם יחידות קיימות משתדרגות. בחר יחידות בגרירת מסגרת, ושלח אותן בקליק ימני (בנייד: הקשה על היעד).",
   how4:"<b>זהירות:</b> האויב בונה, קוצר ושולח גלי תקיפה שמתחזקים עם הזמן. מגדלי הגנה (הם גם יורים על מסוקים!) וצבא בבית יצילו אותך — וכל משגר טילים מוכן ישגר יחד בלחיצת שיגור אחת למכת מחץ. שים לב: רכב שצמוד למבנה אויב יגרום לאויב לשלוח כוחות לתקוף אותו! והרס משאית קציר לא מספיק — היריב ימכור מגדלים ומבנים כדי לקנות משאית חדשה, אז פגע גם במפעל ובבית הזיקוק שלו.",
   how5:"<b>תיקון וריבוי שחקנים:</b> רכב התיקון (בלשונית רכבים, מהמפעל) מתקן אוטומטית יחידות ומבנים פגועים בקרבתו — או בחר אותו ולחץ על יחידה או מבנה פגוע כדי לשלוח אותו לתקן. המפות גדולות והבסיסים רחוקים זה מזה, עם שדה זהב ליד כל בסיס. בקרב של 3–4 שחקנים המפה גדלה עוד יותר, וכל יריב בצבע משלו: אדומים, סגולים וכתומים. האחרון שנשאר עם מבנים מנצח!",
   setPlayers:"<b>שחקנים:</b> 2 — אתה מול האדומים, על מפה גדולה. 3 — גם הסגולים מצטרפים, והמפה גדלה עוד. 4 — גם הכתומים, על שדה קרב עצום. יותר שחקנים, מפה גדולה יותר, וכל היריבים נלחמים גם זה בזה.",
   setDiff:"<b>רמת קושי:</b> קל — גלי תקיפה קטנים ואיטיים. רגיל — קרב הוגן. קשה — אויב מהיר ועשיר.",
   setGraphics:"<b>גרפיקה:</b> גבוהה — צבעים טבעיים וריאליסטיים ואור יום רך. בינונית — מאוזנת, מומלץ בנייד. נמוכה — מהירה, לטלפונים חלשים. אפשר להחליף גם באמצע הקרב, בכפתור ✦ למעלה.",
-  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה (אחרי בניית מכ״ם עם חשמל מספיק). בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
+  keysHtml:"<b>בחירה:</b> לחיצה על יחידה, או גרירה למסגרת בחירה.<br><b>פקודה:</b> קליק ימני (או הקשה נוספת בנייד) על יעד או שטח.<br><b>מצלמה:</b> מקשי החצים, גלגלת לזום, גרירה עם קליק ימני, או המפה הקטנה (אחרי בניית מכ״ם עם חשמל מספיק). בנייד: שתי אצבעות, או כפתור ״מצלמה״.<br><b>אוויר:</b> מסוקים טסים מעל מבנים ויחידות — אבל מגדלי הגנה וחיילים יורים עליהם מהקרקע. חיילי בזוקה הם התשובה הכי חזקה למסוקים ולטנקים.<br><b>חיילים:</b> מהצריף — חייל רובה זול, חייל בזוקה נגד טנקים ומסוקים, צלף בטווח ארוך נגד חיילים, וחייל רימונים עם נזק אזורי לקבוצות (אבל הוא לא פוגע במסוקים).<br><b>נשקייה:</b> בונים אותה מלשונית מבנים, וחוקרים בלשונית שדרוגים — נשק ושריון לחיילים, תותחים ושריון לרכבים. גם יחידות קיימות משתדרגות, ויחידה משודרגת מסומנת בטבעת זהב.<br><b>קיצורים:</b> A תקוף־תנועה · S עצור · רווח השהיה · Esc ביטול.<br><b>סאונד:</b> ♪ אפקטי מלחמה קולנועיים ודיווחי קול · ♬ מוזיקת קרב.<br><b>גרפיקה:</b> כפתור ✦ למעלה מחליף איכות — גבוהה (צבעים טבעיים וריאליסטיים, אור יום רך וצללים חדים), בינונית או נמוכה (מהירה).<br><b>תיקון:</b> רכב תיקון מהמפעל מתקן אוטומטית יחידות ומבנים פגועים בקרבתו. בחר אותו ולחץ על מטרה פגועה כדי לשלוח אותו לתקן אותה.<br><b>מפה ושחקנים:</b> כפתור ↻ למעלה חוזר למסך הפתיחה, שם בוחרים מפה ומספר שחקנים (2–4) — המפות גדולות והבסיסים רחוקים, ויותר שחקנים, מפה גדולה יותר.<br><b>יריב חכם:</b> המחשב מוכר מבנים מהבסיס כדי להחזיר משאית קציר, בונה מחדש מפעל, בית זיקוק ותחנות כוח שהושמדו, שומר כסף בצד למשאית, מגן על הבסיס והמשאיות, ומשגר טילים על ריכוזי כוחות ומבני כלכלה.",
   b_hq_name:"מרכז פיקוד", b_hq_desc:"לב הבסיס. מאפשר בניית מבנים.",
   b_power_name:"תחנת כוח", b_power_desc:"+100 חשמל לבסיס.",
   b_refinery_name:"בית זיקוק", b_refinery_desc:"קולט זהב מהמשאיות. מגיע עם משאית.",
@@ -897,6 +920,26 @@ he:{
   b_helipad_name:"מנחת מסוקים", b_helipad_desc:"פותח את לשונית אוויר: ייצור מסוקי קרב.",
   b_turret_name:"מגדל הגנה", b_turret_desc:"יורה אוטומטית על אויבים — גם על מסוקים.",
   b_silo_name:"משגר טילים", b_silo_desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות.",
+  b_armory_name:"נשקייה", b_armory_desc:"מחקר שדרוגים: נשק ושריון חזקים יותר לחיילים ולרכבים. פתח את לשונית השדרוגים.",
+  up_infDmg_name:"נשק חיילים", up_infDmg_desc:"+30% נזק לכל החיילים — רובה, בזוקה, צלף ורימונים. גם לחיילים קיימים.",
+  up_infArmor_name:"שריון חיילים", up_infArmor_desc:"+40% חיים לכל החיילים, קיימים וחדשים.",
+  up_vehDmg_name:"תותחי רכבים", up_vehDmg_desc:"+30% נזק לרובוטים, טנקים ומסוקי קרב.",
+  up_vehArmor_name:"שריון רכבים", up_vehArmor_desc:"+40% חיים לרובוטים, טנקים, משאיות, רכבי תיקון ומסוקים.",
+  upClass_inf:"החיילים", upClass_veh:"הרכבים והמסוקים",
+  upgradeStartedLog:"חוקרים {0} בנשקייה…",
+  upgradeDoneLog:"השדרוג הושלם: {0}! עכשיו {1} חזקים יותר.",
+  upgradeCancelledLog:"המחקר בוטל: {0} — הוחזרו {1}.",
+  enemyUpgradeLog:"{0} סיימו לחקור {1} — הכוחות שלהם חזקים יותר!",
+  enemyArmoryLog:"{0} בנו נשקייה — צפה לחיילים ורכבים חזקים יותר!",
+  armoryReadyLog:"הנשקייה מוכנה — פתח את לשונית השדרוגים כדי לחקור חיילים ורכבים חזקים יותר!",
+  upgradeResearched:"✓ נחקר — פעיל עכשיו",
+  upgradeResearching:"במחקר… {0}%",
+  upgradeBusy:"מחקר אחר כבר רץ",
+  researchingBar:"במחקר {0} — {1}%",
+  researchPausedBar:"המחקר מושהה: {0} — בנה נשקייה מחדש",
+  cancelResearch:"בטל מחקר",
+  selArmoryStatus:"שדרוגים {0}/{1}",
+  selResearching:"במחקר {0} {1}%",
   u_infantry_name:"חייל רובה", u_infantry_role:"כללי · זול ומהיר",
   u_infantry_desc:"זול ומהיר, טוב במספרים ויורה גם על מסוקים. חלש נגד שריון.",
   u_bazooka_name:"חייל בזוקה", u_bazooka_role:"נגד טנקים ומסוקים",
@@ -1111,6 +1154,8 @@ function applyLang(l){
   if(typeof UNITS!=="undefined") for(var k2 in UNITS){
     UNITS[k2].name=t("u_"+k2+"_name"); UNITS[k2].desc=t("u_"+k2+"_desc");
     if(UNITS[k2].role!==undefined) UNITS[k2].role=t("u_"+k2+"_role"); }
+  if(typeof UPGRADES!=="undefined") for(var k7 in UPGRADES){
+    UPGRADES[k7].name=t("up_"+k7+"_name"); UPGRADES[k7].desc=t("up_"+k7+"_desc"); }
   if(typeof MAPS!=="undefined") for(var k3 in MAPS){
     MAPS[k3].name=t("map_"+k3+"_name"); MAPS[k3].desc=t("map_"+k3+"_desc"); }
   if(typeof SIDE_INFO!=="undefined") for(var k4 in SIDE_INFO)
@@ -1162,12 +1207,13 @@ var BUILDINGS = {
   refinery: {name:"בית זיקוק",  cost:700,  time:10, hp:700,  fw:3, fd:2, power:-25, need:"power", desc:"קולט זהב מהמשאיות. מגיע עם משאית.", freeTruck:true},
   barracks: {name:"צריף חיילים",cost:400,  time:8,  hp:550,  fw:2, fd:2, power:-20, need:"power", desc:"מייצר חיילי רובה, בזוקה, צלפים ורימונים."},
   factory:  {name:"מפעל רובוטים",cost:900, time:12, hp:850,  fw:3, fd:2, power:-35, need:"refinery", desc:"מייצר רובוטים, טנקים ומשאיות."},
+  armory:   {name:"נשקייה",     cost:800, time:10, hp:650,  fw:2, fd:2, power:-30, need:"barracks", desc:"מחקר שדרוגים: נשק ושריון חזקים יותר לחיילים ולרכבים. פתח את לשונית השדרוגים."},
   radar:    {name:"מכ״ם",       cost:600,  time:9,  hp:500,  fw:2, fd:2, power:-40, need:"factory", desc:"פותח את המפה הקטנה, טנק כבד ומשגר טילים."},
   helipad:  {name:"מנחת מסוקים",cost:700,  time:9,  hp:600,  fw:2, fd:2, power:-30, need:"power", desc:"פותח את לשונית אוויר: ייצור מסוקי קרב."},
   turret:   {name:"מגדל הגנה",  cost:450,  time:7,  hp:600,  fw:1, fd:1, power:-20, need:"barracks", desc:"יורה אוטומטית על אויבים — גם על מסוקים.", weapon:{dmg:22,range:13,cd:0.85}},
   silo:     {name:"משגר טילים", cost:1200, time:14, hp:650,  fw:2, fd:2, power:-50, need:"radar", desc:"כל משגר מוכן משגר טיל ענק יחד בלחיצת שיגור אחת. נטען מחדש כל 80 שניות."}
 };
-var BUILD_ORDER = ["power","refinery","barracks","factory","helipad","radar","turret","silo"];
+var BUILD_ORDER = ["power","refinery","barracks","factory","armory","helipad","radar","turret","silo"];
 /* foot = soldier on foot; vs = damage multiplier by target class
    (foot / armor = vehicles & robots / air / building), so every
    soldier type has a job: bazooka vs armor+air, sniper vs foot,
@@ -1193,6 +1239,23 @@ var UNITS = {
   heli:    {name:"מסוק קרב",  cost:950, time:10,  hp:300, dmg:24, range:11.5,cd:1.0,  speed:10.5,radius:0.95, from:"helipad", fly:true, splash:2.4, desc:"טס מעל מבנים ויחידות ומשגר רקטות. זהירות ממגדלי הגנה!"}
 };
 var UNIT_ORDER = {infantry:["infantry","bazooka","sniper","grenadier"], vehicles:["robot","tank","heavy","repair","truck"], air:["heli"]};
+/* Armory research: one upgrade at a time per side, researched in a
+   finished Armory. Damage upgrades multiply every shot the class
+   fires; armor upgrades raise max health of existing units too
+   (keeping their health fraction) and of every unit built later.
+   cls "inf" = soldiers on foot, "veh" = robots, tanks, trucks,
+   repair vehicles and attack helicopters. */
+var UPGRADES = {
+  infDmg:  {name:"נשק חיילים",   cost:600, time:18, cls:"inf", kind:"dmg",
+            desc:"+30% נזק לכל החיילים — רובה, בזוקה, צלף ורימונים. גם לחיילים קיימים."},
+  infArmor:{name:"שריון חיילים", cost:600, time:18, cls:"inf", kind:"armor",
+            desc:"+40% חיים לכל החיילים, קיימים וחדשים."},
+  vehDmg:  {name:"תותחי רכבים",  cost:900, time:22, cls:"veh", kind:"dmg",
+            desc:"+30% נזק לרובוטים, טנקים ומסוקי קרב."},
+  vehArmor:{name:"שריון רכבים",  cost:900, time:22, cls:"veh", kind:"armor",
+            desc:"+40% חיים לרובוטים, טנקים, משאיות, רכבי תיקון ומסוקים."}
+};
+var UPGRADE_ORDER = ["infDmg","infArmor","vehDmg","vehArmor"];
 var DIFF = {
   easy:  {label:"קל",   aiIncome:0.75, waveEvery:85, waveBase:3, waveGrow:1, aiBuild:1.5},
   normal:{label:"רגיל", aiIncome:1.0,  waveEvery:68, waveBase:4, waveGrow:1.4, aiBuild:1.0},
@@ -1515,11 +1578,11 @@ var mapId="valley", MAP=MAPS.valley;
    each with its own colour. Bigger battles get a bigger battlefield:
    the authored 104x68 map is scaled up, so bases, gold and terrain
    spread out while building footprints stay the same. Every size is
-   roughly a quarter wider and deeper than the previous generation of
-   maps, so the bases start far apart and there is real no-man's-land
-   to fight over. */
+   roughly a third wider and deeper than the previous generation of
+   maps, so the rival bases start far away and there is a wide
+   no-man's-land to cross and fight over. */
 var players=2, MAP_AREA=1, CAM_MAX=167;
-var WORLD_SIZES={2:[184,120],3:[236,156],4:[272,188]};
+var WORLD_SIZES={2:[240,156],3:[304,200],4:[352,242]};
 var SIDE_INFO={
   me:  {name:"אתה",      mini:"#77875a", unit:"#a9b47e"},
   foe: {name:"האדומים",  mini:"#9a4a3c", unit:"#c07a62"},
@@ -1553,7 +1616,7 @@ function setupMap(){
   var size=WORLD_SIZES[players];
   WORLD.w=size[0]; WORLD.d=size[1];
   MAP_AREA=(WORLD.w*WORLD.d)/(104*68);
-  CAM_MAX=Math.min(218,Math.round(118*Math.sqrt(MAP_AREA)));
+  CAM_MAX=Math.min(272,Math.round(118*Math.sqrt(MAP_AREA)));
   if(typeof NAV_CELL!=="undefined"){
     NAV_COLS=Math.floor(WORLD.w/NAV_CELL); NAV_ROWS=Math.floor(WORLD.d/NAV_CELL);
   }
@@ -1565,7 +1628,7 @@ function setupMap(){
   MAP.features.forEach(function(f){ f.x*=sx; f.z*=sz; f.rx*=sx; f.rz*=sz; });
   var oreBoost=players===2?1:(players===3?1.35:1.7);
   MAP.ore.forEach(function(o){ o.x*=sx; o.z*=sz; o.n=Math.round(o.n*oreBoost); });
-  var fogScale=Math.min(sm,2.05); MAP.fogNear*=fogScale; MAP.fogFar*=fogScale;
+  var fogScale=Math.min(sm,2.4); MAP.fogNear*=fogScale; MAP.fogFar*=fogScale;
   /* a home gold field in front of every base, at a fixed local offset
      that does not scale with the map — trucks keep their old trip
      length even though the bases are now far apart, and the scaled
@@ -2986,7 +3049,7 @@ function buildTerrain(){
   }
 
   /* scattered biome scenery */
-  var placed=0, guard=0, sceneryTarget=Math.min(305,Math.round(96*MAP_AREA));
+  var placed=0, guard=0, sceneryTarget=Math.min(390,Math.round(96*MAP_AREA));
   while(placed<sceneryTarget&&guard++<6800){
     var tx=rand(-WORLD.w/2+3,WORLD.w/2-3), tz=rand(-WORLD.d/2+3,WORLD.d/2-3);
     if(!clearSpot(tx,tz)) continue;
@@ -3248,7 +3311,7 @@ function buildTerrain(){
     return g;
   }
   var tuftGeo=own(tuftGeometry());
-  var tuftCap=Math.min(3600,Math.round(1100*MAP_AREA));
+  var tuftCap=Math.min(4700,Math.round(1100*MAP_AREA));
   var tuft=new THREE.InstancedMesh(tuftGeo,
     stdMat({color:0xffffff,roughness:0.95,side:THREE.DoubleSide,vertexColors:true}),tuftCap);
   var tuftH=mapId==="snow"?0.5:(mapId==="volcano"?0.55:
@@ -3286,7 +3349,7 @@ function buildTerrain(){
 
   /* scattered stones and ground clutter */
   var pebGeo=own(roughen(new THREE.DodecahedronGeometry(1,0),0.18));
-  var pebCap=Math.min(950,Math.round(340*MAP_AREA));
+  var pebCap=Math.min(1250,Math.round(340*MAP_AREA));
   var peb=new THREE.InstancedMesh(pebGeo,
     stdMat({color:0xffffff,roughness:0.97,flatShading:true}),pebCap);
   var pebBase=new THREE.Color(MAP.rock), pi2=0, pguard=0;
@@ -3993,6 +4056,21 @@ function buildingModel(type,side){
       animBits.blinkers.push(lamp.material);
     });
     g.userData.topY=2.9;
+  }else if(type==="armory"){
+    /* olive weapons warehouse: armored roller door with a gold
+       shield emblem, roof vent and amber beacon */
+    box(g,3.6,2.0,3.3,0,1.25,0,M(0x5c6650,0.62,0.22,null,0,"panel"));
+    box(g,3.85,0.32,3.55,0,2.42,0,dark);
+    box(g,3.7,0.22,3.4,0,2.66,0,M(0x49523f,0.7,0.18,null,0,"roof"));
+    box(g,1.9,1.7,0.16,0,1.08,1.69,doorM);
+    for(var ai2=0;ai2<4;ai2++) box(g,1.9,0.1,0.06,0,0.48+ai2*0.42,1.79,M(0x5c6650,0.55,0.3));
+    [-1.35,1.35].forEach(function(x){ box(g,0.62,0.6,0.12,x,1.62,1.69,win); });
+    box(g,0.95,0.62,0.95,-1.15,3.05,-0.85,steel);
+    cyl(g,0.3,0.3,0.2,-1.15,3.46,-0.85,dark,14);
+    cyl(g,0.24,0.3,1.0,1.3,3.2,-1.0,steel,12);
+    var ab=sph(g,0.15,1.3,3.82,-1.0,M(0xffc46b,0.3,0,0xd9a441,1.6),10,8);
+    animBits.blinkers.push(ab.material);
+    g.userData.topY=4.1;
   }else if(type==="turret"){
     cyl(g,0.95,1.15,1.5,0,0.95,0,concrete,18);
     cyl(g,1.0,1.0,0.3,0,1.82,0,dark,18);
@@ -4121,6 +4199,14 @@ function buildingModel(type,side){
     hose.rotation.x=Math.PI/2; hose.position.set(-1.75,0.36,1.25); hose.castShadow=true; g.add(hose);
     crate(g,-1.85,0.15,0.75,0.25);
     barrel(g,1.95,0.35,0xd63c3c);
+  }else if(type==="armory"){
+    /* ammo crates and barrels stacked by the door, hazard lintel */
+    crate(g,-2.15,1.55,0.85,0.25); crate(g,-2.05,0.65,0.7,-0.15);
+    crate(g,2.2,-1.5,0.8,-0.3);
+    barrel(g,2.25,1.5,0x55663f); barrel(g,2.25,0.72,0xb02a2a);
+    box(g,2.2,0.3,0.12,0,2.08,1.72,hazard);
+    sandbagRow(g,-1.85,2.5,3,0); sandbagRow(g,1.85,2.5,3,0);
+    floodPole(g,2.45,2.35,2.5,col.accent);
   }else if(type==="turret"){
     for(var si=0;si<9;si++){
       var sa=si/9*Math.PI*2;
@@ -4175,7 +4261,8 @@ function buildingModel(type,side){
             refinery:{w:4.6,d:3.2,x:-0.4,wy:1.72,roof:2.46},
             barracks:{w:3.5,d:3.3,x:0,wy:1.5,roof:2.16},
             factory:{w:5.2,d:3.4,x:0,wy:1.95,roof:2.76},
-            radar:{w:3.2,d:3.0,x:0,wy:1.35,roof:2.06}}[type];
+            radar:{w:3.2,d:3.0,x:0,wy:1.35,roof:2.06},
+            armory:{w:3.6,d:3.3,x:0,wy:1.55,roof:2.26}}[type];
   if(rect){
     /* foundation plinth + corner pillars */
     box(g,rect.w+0.36,0.44,rect.d+0.36,rect.x,0.44,0,M(0x6f7a88,0.85,0.12,null,0,"concrete"));
@@ -4305,6 +4392,21 @@ function buildingModel(type,side){
     /* fuel pump beside the barrels */
     box(g,0.55,0.95,0.45,1.95,0.82,-0.95,M(0xd63c3c,0.5,0.3,null,0,"panel"));
     box(g,0.36,0.3,0.06,1.95,1.05,-0.7,glassBlue);
+  }else if(type==="armory"){
+    /* gold shield with crossed rifles on the roller door */
+    torusAt(g,0.46,0.09,0,1.32,1.82,gold);
+    cyl(g,0.42,0.42,0.08,0,1.32,1.79,main,20).rotation.x=Math.PI/2;
+    [-0.62,0.62].forEach(function(rz){
+      var rifle=box(g,0.1,1.05,0.08,0,1.32,1.86,trim);
+      rifle.rotation.z=rz;
+      box(g,0.16,0.3,0.08,Math.sin(rz)*0.42,1.32-Math.cos(rz)*0.42,1.86,
+        M(0x8a6d42,0.8,0.05)).rotation.z=rz;
+    });
+    sph(g,0.13,0,1.32,1.9,gold,10,8);
+    /* glowing strip over the door + roof ammo boxes */
+    box(g,2.3,0.13,0.1,0,2.28,1.74,glow);
+    box(g,0.62,0.5,0.62,0.85,3.0,0.55,M(0x8a6d42,0.85,0,null,0,"panel")).rotation.y=0.2;
+    box(g,0.5,0.42,0.5,1.45,2.96,-0.15,M(0x55663f,0.8,0.05,null,0,"panel")).rotation.y=-0.25;
   }else if(type==="turret"){
     /* angled armor plates around the base */
     for(var ai=0;ai<6;ai++){
@@ -4730,6 +4832,8 @@ function newGame(){
     credits:{me:2600, foe:2600, foe2:2600, foe3:2600},
     buildings:[], units:[], ore:[], selected:[], selBuilding:null,
     queues:{infantry:[], vehicles:[], air:[]},
+    upgrades:{me:{done:{},research:null}, foe:{done:{},research:null},
+              foe2:{done:{},research:null}, foe3:{done:{},research:null}},
     buildProgress:{infantry:0, vehicles:0, air:0},
     placement:null, attackMoveArm:false, superArm:false,
     alarmT:0, lastAlert:{}, log:[], eliminated:{}, lastRepairLog:-99,
@@ -4800,7 +4904,7 @@ function newGame(){
       G.ore.push({x:x,z:z,amount:900,max:900,group:grp});
     }
   });
-  cam.x=MAP.me[0]*0.82; cam.z=MAP.me[1]*0.82; cam.dist=players>2?62:56;
+  cam.x=MAP.me[0]*0.87; cam.z=MAP.me[1]*0.87; cam.dist=players>2?62:56;
   minimapState=null; minimapNoteText="";
   var note=$("mapNote");
   if(note) note.textContent=t("mapNote",MAP.name,players);
@@ -4934,22 +5038,26 @@ function completeConstruction(b){
     readySound(); eva("Construction complete","build",4500);
     logMsg(t("constructionDoneLog",def.name));
     if(b.type==="silo") logMsg(t("siloPlacedLog"));
+    if(b.type==="armory") logMsg(t("armoryReadyLog"));
     refreshBuildGrid();
   }else if(b.type==="helipad"){
     alertMsg(t("helipadAlert",SIDE_INFO[b.side].name),"helipad-"+b.side,5);
     logMsg(t("helipadLog",SIDE_INFO[b.side].name));
+  }else if(b.type==="armory"){
+    logMsg(t("enemyArmoryLog",SIDE_INFO[b.side].name));
   }
   updateHUD();
 }
 function spawnUnit(type,side,x,z){
   var def=UNITS[type];
+  var maxHp=Math.round(def.hp*hpMultUpgrade(type,side));
   var grp=unitModel(type,side);
   grp.position.set(x,def.fly?FLY_ALT:0,z);
   var fwd0=sideFwd(side);
   grp.rotation.y=Math.atan2(fwd0.x,fwd0.z)+(side==="me"?0.6:-0.6);
   scene.add(grp);
   var e={id:nextId++,kind:"unit",type:type,side:side,x:x,z:z,
-    hp:def.hp,maxHp:def.hp,group:grp,radius:def.radius,selected:false,
+    hp:maxHp,maxHp:maxHp,group:grp,radius:def.radius,selected:false,
     tx:null,tz:null,target:null,attackMove:false,cooldown:rand(0,0.3),
     walkPhase:rand(0,6),moving:false,faceY:grp.rotation.y,
     cargo:0,harvestState:"idle",oreTarget:null,harvestT:0,homeRef:null,aggroT:rand(0,0.4),fly:!!def.fly,
@@ -4968,6 +5076,9 @@ function spawnUnit(type,side,x,z){
     grp.add(blob); e.blob=blob;
   }
   G.units.push(e);
+  if(hasUpgrade(side,upgradeClass(type)==="inf"?"infDmg":"vehDmg")||
+     hasUpgrade(side,upgradeClass(type)==="inf"?"infArmor":"vehArmor"))
+    addUpgradeBadge(e);
   if(type==="truck") assignHarvest(e);
   return e;
 }
@@ -4986,6 +5097,90 @@ function powerOf(side){
 }
 /* a finished, working building of this type (sites do not count) */
 function hasBuilding(side,type){ return workingBuildingsOf(side,type).length>0; }
+
+/* ================= Armory upgrades ================= */
+function techOf(side){
+  if(!G.upgrades) G.upgrades={};
+  if(!G.upgrades[side]) G.upgrades[side]={done:{},research:null};
+  return G.upgrades[side];
+}
+function hasUpgrade(side,id){ return !!(G&&techOf(side).done[id]); }
+function upgradeClass(type){ return UNITS[type].foot?"inf":"veh"; }
+function hpMultUpgrade(type,side){
+  return hasUpgrade(side,upgradeClass(type)==="inf"?"infArmor":"vehArmor")?1.4:1;
+}
+function dmgMultUpgrade(u){
+  if(!u||u.kind!=="unit") return 1;
+  return hasUpgrade(u.side,upgradeClass(u.type)==="inf"?"infDmg":"vehDmg")?1.3:1;
+}
+/* a slim gold ring under an upgraded unit, so the upgrade reads
+   on the battlefield at a glance */
+function addUpgradeBadge(u){
+  if(u.upBadge) return;
+  var ring=selRing(u.radius+0.16,0xf2b83b);
+  ring.visible=true; ring.material.opacity=0.5;
+  if(u.fly) ring.position.y=-FLY_ALT+0.09;
+  u.group.add(ring); u.upBadge=ring;
+}
+function startResearch(side,id){
+  var def=UPGRADES[id], tech=techOf(side);
+  if(!def||tech.done[id]||tech.research) return false;
+  if(!hasBuilding(side,"armory")||!canAfford(side,def.cost)) return false;
+  G.credits[side]-=def.cost;
+  tech.research={type:id,t:0};
+  if(side==="me"){
+    buildOrderSound();
+    logMsg(t("upgradeStartedLog",def.name));
+    refreshBuildGrid(); updateHUD();
+  }
+  return true;
+}
+function orderUpgrade(id){ if(!startResearch("me",id)) deniedSound(); }
+function cancelResearch(){
+  var tech=techOf("me");
+  if(!tech.research) return;
+  var def=UPGRADES[tech.research.type];
+  G.credits.me+=def.cost; tech.research=null;
+  cashSound(); logMsg(t("upgradeCancelledLog",def.name,money(def.cost)));
+  refreshBuildGrid(); updateHUD();
+}
+function completeResearch(side,id){
+  var def=UPGRADES[id], tech=techOf(side);
+  tech.done[id]=true; tech.research=null;
+  unitsOf(side).forEach(function(u){
+    if(upgradeClass(u.type)!==def.cls) return;
+    if(def.kind==="armor"){
+      u.maxHp=Math.round(u.maxHp*1.4);
+      u.hp=Math.min(u.maxHp,u.hp*1.4);
+      setHpBar(u);
+    }
+    addUpgradeBadge(u);
+  });
+  var arm=workingBuildingsOf(side,"armory")[0];
+  if(arm) spawnParticles(arm.x,2.6,arm.z,{n:22,color:0xf2b83b,speed:4,up:5,
+    s0:0.5,s1:1.3,life:0.9,additive:true});
+  if(side==="me"){
+    readySound(); eva("Upgrade complete.","upgrade",6000);
+    logMsg(t("upgradeDoneLog",def.name,
+      t(def.cls==="inf"?"upClass_inf":"upClass_veh")));
+    refreshBuildGrid();
+  }else{
+    logMsg(t("enemyUpgradeLog",SIDE_INFO[side].name,def.name));
+  }
+  updateHUD(); updateSelPanel();
+}
+function updateResearch(dt){
+  ["me","foe","foe2","foe3"].forEach(function(side){
+    var tech=techOf(side);
+    if(!tech.research) return;
+    /* research pauses while no finished Armory stands (destroyed
+       or sold) and crawls on low power, like production */
+    if(!hasBuilding(side,"armory")) return;
+    tech.research.t+=dt*(powerOf(side).low?0.45:1);
+    if(tech.research.t>=UPGRADES[tech.research.type].time)
+      completeResearch(side,tech.research.type);
+  });
+}
 
 /* ================= Placement ================= */
 function cellOf(v){ return Math.round(v/WORLD.cell); }
@@ -5903,7 +6098,7 @@ function updateUnit(u,dt){
         moveToward(u,t.x,t.z,dt,def.range+t.radius*0.85);
       }else if(u.cooldown<=0){
         u.cooldown=def.cd*rand(0.9,1.12);
-        fireProjectile(u,t,def.dmg,def.splash||0,
+        fireProjectile(u,t,def.dmg*dmgMultUpgrade(u),def.splash||0,
           def.projSpeed||(u.type==="heli"?30:36),def.proj==="grenade");
         muzzleFlash(u);
         if(u.type==="bazooka"){ /* backblast smoke behind the tube */
@@ -6092,7 +6287,7 @@ function updateBuildingAlarm(dt){
 var AI_PLAN=[
   {type:"factory",x:12,z:8},{type:"power",x:-4,z:8},{type:"turret",x:4,z:-11},
   {type:"radar",x:-5,z:-7},{type:"helipad",x:-4,z:-14},{type:"refinery",x:14,z:1},{type:"turret",x:12,z:-6},
-  {type:"power",x:-6,z:0},{type:"silo",x:4,z:10},{type:"turret",x:8,z:-14},
+  {type:"power",x:-6,z:0},{type:"armory",x:-10,z:-12},{type:"silo",x:4,z:10},{type:"turret",x:8,z:-14},
   {type:"barracks",x:2,z:-15},{type:"power",x:18,z:-6}
 ];
 function aiArmy(side){
@@ -6157,6 +6352,7 @@ function aiSellCandidate(side,keepFactory,keepPower){
     else if(b.type==="silo") score=22;
     else if(b.type==="helipad") score=helis?46:27;
     else if(b.type==="radar") score=37;
+    else if(b.type==="armory") score=32;
     if(score==null) return;
     score-=aiSellValue(b)/600; /* among near-equals, bigger refund first */
     if(score<bestScore){ bestScore=score; best=b; }
@@ -6327,7 +6523,7 @@ function aiRecover(side){
   /* once the plan is done, restore destroyed or sold tech when
      cash is spare, then expand instead of idling on gold */
   if(ai.buildIdx>=AI_PLAN.length){
-    var restore=["barracks","radar","helipad","silo","turret"];
+    var restore=["barracks","armory","radar","helipad","silo","turret"];
     for(var i=0;i<restore.length;i++){
       var rt=restore[i]; /* not "t" — that would shadow the translator */
       if(!hasSiteOrBuilding(side,rt)&&prereqMet(side,BUILDINGS[rt])&&
@@ -6473,6 +6669,14 @@ function updateAI(dt,side){
      countering what the enemy fields and keeping the truck reserve */
   if(ai.produceTimer<=0){
     ai.produceTimer=rand(4.5,7)*D.aiBuild;
+    /* armory research: one upgrade at a time, only with spare cash
+       beyond the truck reserve */
+    if(hasBuilding(side,"armory")&&!techOf(side).research){
+      var nextUp=["vehDmg","infDmg","vehArmor","infArmor"].filter(function(id){
+        return !techOf(side).done[id]; })[0];
+      if(nextUp&&G.credits[side]>=UPGRADES[nextUp].cost+aiReserve(side)+500)
+        startResearch(side,nextUp);
+    }
     var army=aiArmy(side).length;
     var cap=16+ai.wave*4;
     if(army<cap){
@@ -6658,6 +6862,16 @@ function updateHUD(){
   var qb=$("queueBar"), parts=[];
   var siteCount=sitesOf("me").length;
   if(siteCount) parts.push("<span>"+t("constructingBar",siteCount)+"</span>");
+  var research=techOf("me").research;
+  if(research){
+    var rdef=UPGRADES[research.type];
+    parts.push("<span>"+(hasBuilding("me","armory")
+      ?t("researchingBar",rdef.name,
+          Math.floor(clamp(research.t/rdef.time,0,1)*100))
+      :t("researchPausedBar",rdef.name))
+      +"</span><button data-cancel-research=\"1\">"
+      +t("cancelResearch")+"</button>");
+  }
   ["infantry","vehicles","air"].forEach(function(cat){
     var q=G.queues[cat];
     if(q.length) parts.push("<span>"+t("queueIn",t("queueCat_"+cat),q.length)+"</span><button data-cancel=\""+cat+"\">"+t("cancelLast")+"</button>");
@@ -6666,6 +6880,9 @@ function updateHUD(){
   qb.querySelectorAll("[data-cancel]").forEach(function(b){
     b.addEventListener("click",function(){ cancelQueue(b.getAttribute("data-cancel")); });
   });
+  qb.querySelectorAll("[data-cancel-research]").forEach(function(b){
+    b.addEventListener("click",function(){ cancelResearch(); });
+  });
   updateObjectiveHUD();
 }
 function refreshBuildGrid(){
@@ -6673,11 +6890,36 @@ function refreshBuildGrid(){
   var grid=$("buildGrid"); grid.innerHTML="";
   var items=[];
   if(activeTab==="buildings") items=BUILD_ORDER.map(function(t){return {type:t,def:BUILDINGS[t],cat:"building"};});
+  else if(activeTab==="upgrades") items=UPGRADE_ORDER.map(function(t){return {type:t,def:UPGRADES[t],cat:"upgrade"};});
   else items=UNIT_ORDER[activeTab].map(function(t){return {type:t,def:UNITS[t],cat:activeTab};});
   items.forEach(function(it){
     var def=it.def;
     var btn=document.createElement("button");
     btn.className="bbtn";
+    if(it.cat==="upgrade"){
+      var tech=techOf("me");
+      var done=!!tech.done[it.type];
+      var researching=!!tech.research&&tech.research.type===it.type;
+      var busy=!!tech.research&&!researching;
+      var hasArm=hasBuilding("me","armory");
+      if(done) btn.classList.add("done");
+      var status=done?t("upgradeResearched")
+        :researching?t("upgradeResearching",
+            Math.floor(clamp(tech.research.t/def.time,0,1)*100))
+        :!hasArm?t("requires",BUILDINGS.armory.name)
+        :busy?t("upgradeBusy"):"";
+      btn.innerHTML="<span class=\"nm\">★ "+def.name+"</span>"+
+        "<span class=\"ds\">"+def.desc+"</span>"+
+        (done?"":"<span class=\"pr\">"+money(def.cost)+"</span>")+
+        (status?"<span class=\""+(done?"doneTxt":"lock")+"\">"+status+"</span>":"")+
+        "<span class=\"prog\"></span>";
+      btn.disabled=done||researching||busy||!hasArm||!canAfford("me",def.cost);
+      btn.setAttribute("data-type",it.type);
+      btn.setAttribute("data-cat",it.cat);
+      btn.addEventListener("click",function(){ orderUpgrade(it.type); });
+      grid.appendChild(btn);
+      return;
+    }
     var needOk=prereqMet("me",def);
     var fromOk=it.cat==="building"||hasBuilding("me",def.from);
     var afford=canAfford("me",def.cost);
@@ -6717,6 +6959,16 @@ function updateQueueProgress(){
   document.querySelectorAll("#buildGrid .bbtn").forEach(function(btn){
     var type=btn.getAttribute("data-type"), cat=btn.getAttribute("data-cat");
     var prog=btn.querySelector(".prog");
+    if(cat==="upgrade"){
+      var tech=techOf("me"), udef=UPGRADES[type];
+      var done=!!tech.done[type];
+      var researching=!!tech.research&&tech.research.type===type;
+      prog.style.width=done?"100%"
+        :researching?clamp(tech.research.t/udef.time*100,0,100)+"%":"0%";
+      btn.disabled=done||!!tech.research||!hasBuilding("me","armory")
+        ||!canAfford("me",udef.cost);
+      return;
+    }
     if(cat==="building"){
       /* progress of the furthest-along site of this type */
       var sites=sitesOf("me",type), best=0;
@@ -6754,6 +7006,17 @@ function updateSelPanel(){
           Math.floor(buildFrac(b)*100),Math.ceil(b.hp),b.maxHp)
       :t("selHp",BUILDINGS[b.type].name,Math.ceil(b.hp),b.maxHp))+
       (b.side!=="me"?t("selOwned",SIDE_INFO[b.side].name):"");
+    if(b.type==="armory"&&b.side==="me"&&!b.constructing){
+      var atech=techOf("me");
+      var doneCount=UPGRADE_ORDER.filter(function(id){
+        return atech.done[id]; }).length;
+      title+=" · "+t("selArmoryStatus",doneCount,UPGRADE_ORDER.length);
+      if(atech.research)
+        title+=" · "+t("selResearching",
+          UPGRADES[atech.research.type].name,
+          Math.floor(clamp(atech.research.t
+            /UPGRADES[atech.research.type].time,0,1)*100));
+    }
     $("sellBtn").hidden=b.side!=="me"||b.type==="hq";
     $("sellBtn").textContent=b.constructing?t("cancelConstruction"):t("sellBuilding");
     $("attackMoveBtn").style.display="none"; $("stopBtn").style.display="none";
@@ -6761,6 +7024,11 @@ function updateSelPanel(){
     var counts={};
     G.selected.forEach(function(u){ counts[u.type]=(counts[u.type]||0)+1; });
     title=Object.keys(counts).map(function(t){return UNITS[t].name+" ×"+counts[t];}).join(" · ");
+    var upNames=UPGRADE_ORDER.filter(function(id){
+      return hasUpgrade("me",id)&&G.selected.some(function(u){
+        return upgradeClass(u.type)===UPGRADES[id].cls; });
+    }).map(function(id){ return "★ "+UPGRADES[id].name; });
+    if(upNames.length) title+=" · "+upNames.join(" · ");
     $("sellBtn").hidden=true;
     $("attackMoveBtn").style.display=""; $("stopBtn").style.display="";
   }
@@ -7315,6 +7583,7 @@ function animate(){
   if(dt>0){
     G.time+=dt;
     updateProduction(dt);
+    updateResearch(dt);
     aiSides().forEach(function(side){ updateAI(dt,side); });
     updateBuildingAlarm(dt);
     G.units.slice().forEach(function(u){ if(u.hp>0) updateUnit(u,dt); });
